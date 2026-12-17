@@ -84,7 +84,6 @@ function urgencias_core_schema_negocio() {
 			array_filter(
 				array(
 					urgencias_core_dato( 'instagram' ),
-					urgencias_core_dato( 'facebook' ),
 					urgencias_core_dato( 'resenas' ),
 				)
 			)
