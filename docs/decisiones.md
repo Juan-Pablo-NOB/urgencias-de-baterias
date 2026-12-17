@@ -4,6 +4,10 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ---
 
+## D-020 · Favicon con el logo completo (17/12/2026)
+**Decisión:** el favicon es el logo achicado (32, 180 y 192 px, generados con System.Drawing de Windows), no una versión simplificada. Si se carga un Ícono del sitio en Ajustes, WordPress usa ese.
+**Motivo:** pedido de Juan Pablo: aunque no se lea el texto, los colores y la forma del escudo identifican mejor la marca.
+
 ## D-019 · Descripción para Google = bajada de la maqueta (17/12/2026)
 **Decisión:** el texto es el de la maqueta, sin reescribir desde el estudio SEO. La meta descripción de cada página es su primer párrafo «lead» (recortado a 160 caracteres sin partir palabras); el título es «Página – Urgencias de Baterías».
 **Motivo:** pedido de Juan Pablo: la maqueta aprobada es la única fuente de texto. Si Leo edita la bajada, la descripción se actualiza sola.

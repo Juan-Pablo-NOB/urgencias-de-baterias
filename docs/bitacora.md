@@ -2,6 +2,14 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Segunda revisión visual
+- Header: el nombre del sitio también lleva al inicio. Favicon con el logo (D-020).
+- Home: columnas «Pasa / Complica / Se resuelve» con el mismo margen a cada lado de la línea; burbujas de localidades más chicas y separadas del párrafo; reseñas sin el margen derecho de más.
+- Hero de páginas con foto: las migas van arriba y la imagen (más angosta, 38 %) arranca a la altura del H1 y termina con los botones.
+- Contacto: más aire entre título, tarjetas y formulario; Instagram y Reseñas en Google uno debajo del otro.
+- Menú del celular más compacto (entra completo); footer con los enlaces legales en columna.
+- Con sesión iniciada, en el celular el header ya no deja ver contenido por encima (la barra de admin ahí no es fija).
+
 ## 17/12/2026 · Ajustes de la revisión visual de Juan Pablo
 - Menú: «Localidades» tenía la flecha afuera de la burbuja y sin relleno izquierdo (así arma WordPress los submenús); ahora la flecha va adentro y la burbuja queda centrada, igual que el resto.
 - Tarjetas: las grillas reservaban columnas vacías y no llegaban al borde. Ahora tienen tantas columnas como tarjetas (hasta 4), ocupan todo el ancho y bajan a una columna en el celular. Separación entre tarjetas: preset 60.
