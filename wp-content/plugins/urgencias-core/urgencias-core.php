@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Urgencias Core
- * Description:       Funciones del sitio de Urgencias de Baterías que no dependen del tema: formulario que abre WhatsApp, y más adelante schema, scripts de medición y banner de cookies.
+ * Description:       Funciones del sitio de Urgencias de Baterías que no dependen del tema: medición con Consent Mode v2, banner de cookies, datos estructurados, redirecciones y formulario que abre WhatsApp.
  * Version:           0.1.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
@@ -16,6 +16,11 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'URGENCIAS_CORE_VERSION', '0.1.0' );
 define( 'URGENCIAS_CORE_DIR', plugin_dir_path( __FILE__ ) );
+
+require_once URGENCIAS_CORE_DIR . 'inc/medicion.php';
+require_once URGENCIAS_CORE_DIR . 'inc/cookies.php';
+require_once URGENCIAS_CORE_DIR . 'inc/schema.php';
+require_once URGENCIAS_CORE_DIR . 'inc/redirecciones.php';
 
 /**
  * Número de WhatsApp en formato internacional, sin signos.

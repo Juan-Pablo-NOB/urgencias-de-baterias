@@ -1,0 +1,78 @@
+/**
+ * Banner de cookies. Usa las variables del tema con valores de respaldo,
+ * así el plugin se ve bien aunque cambie el tema.
+ */
+.urgencias-cookies {
+	position: fixed;
+	z-index: 100;
+	left: 16px;
+	bottom: 16px;
+	max-width: 420px;
+	padding: 20px 22px;
+	font-size: 0.92rem;
+	line-height: 1.5;
+	color: var(--wp--preset--color--contrast, #f1f5f5);
+	background: var(--wp--preset--color--surface, #111517);
+	border: 1px solid var(--wp--preset--color--line, #232a2d);
+	border-radius: 16px;
+	box-shadow: var(--wp--preset--shadow--card, 0 14px 34px rgba(0, 0, 0, 0.55));
+}
+
+.urgencias-cookies[hidden] {
+	display: none;
+}
+
+.urgencias-cookies p {
+	margin: 0 0 10px;
+}
+
+.urgencias-cookies__titulo {
+	font-weight: 700;
+	font-family: var(--wp--preset--font-family--heading, inherit);
+}
+
+.urgencias-cookies a {
+	color: var(--wp--preset--color--brand-light, #5fd3e3);
+}
+
+.urgencias-cookies__botones {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin-top: 14px;
+}
+
+/* Mismo peso visual para las dos opciones. */
+.urgencias-cookies button {
+	min-height: 44px;
+	padding: 10px 16px;
+	font: inherit;
+	font-weight: 700;
+	color: var(--wp--preset--color--contrast, #f1f5f5);
+	background: transparent;
+	border: 1.5px solid var(--wp--preset--color--contrast, #f1f5f5);
+	border-radius: 999px;
+	cursor: pointer;
+}
+
+.urgencias-cookies button:hover {
+	color: var(--wp--preset--color--base, #050607);
+	background: var(--wp--preset--color--contrast, #f1f5f5);
+}
+
+.urgencias-cookies:focus-visible,
+.urgencias-cookies button:focus-visible {
+	outline: 2px solid var(--wp--preset--color--brand-light, #5fd3e3);
+	outline-offset: 2px;
+}
+
+/* En el celular queda arriba de la barra fija de WhatsApp y Llamar. */
+@media (max-width: 760px) {
+
+	.urgencias-cookies {
+		right: 12px;
+		left: 12px;
+		bottom: 84px;
+		max-width: none;
+	}
+}
