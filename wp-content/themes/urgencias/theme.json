@@ -238,7 +238,14 @@
 			"ease": "cubic-bezier(0.2, 0.7, 0.2, 1)",
 			"heading-stretch": "118%",
 			"color": {
-				"whatsapp": "#25D366"
+				"whatsapp": "#25D366",
+				"cta-light": "#FF7A7E",
+				"ok": "#1FB25A",
+				"charge": "#3FD08A",
+				"star": "#F5B301",
+				"on-dark-muted": "#A9BBC0",
+				"on-dark-accent": "#7FE3F0",
+				"lead-hero": "#D6DEE0"
 			}
 		}
 	},
@@ -388,6 +395,15 @@
 			"name": "barra-movil",
 			"title": "Barra móvil de contacto",
 			"area": "uncategorized"
+		}
+	],
+	"customTemplates": [
+		{
+			"name": "page-legal",
+			"title": "Página legal",
+			"postTypes": [
+				"page"
+			]
 		}
 	]
 }

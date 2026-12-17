@@ -143,6 +143,12 @@ li[class*="has-icon-"] {
 .has-icon-arrow { --urgencias-icon: url(../icons/arrow.svg); }
 .has-icon-instagram { --urgencias-icon: url(../icons/instagram.svg); }
 .has-icon-facebook { --urgencias-icon: url(../icons/facebook.svg); }
+.has-icon-shield { --urgencias-icon: url(../icons/shield.svg); }
+.has-icon-calendar { --urgencias-icon: url(../icons/calendar.svg); }
+.has-icon-user { --urgencias-icon: url(../icons/user.svg); }
+.has-icon-recycle { --urgencias-icon: url(../icons/recycle.svg); }
+.has-icon-card { --urgencias-icon: url(../icons/card.svg); }
+.has-icon-bolt { --urgencias-icon: url(../icons/bolt.svg); }
 
 /* =========================================================
    4. HEADER
@@ -221,6 +227,20 @@ li[class*="has-icon-"] {
 		width: 44px !important;
 		height: 44px !important;
 	}
+}
+
+/* Entre 980 y 1119 px el menú completo y el botón no entran juntos:
+   el botón se oculta (el flotante verde sigue a mano). */
+@media (min-width: 980px) and (max-width: 1119px) {
+
+	.site-header .wp-block-buttons {
+		display: none;
+	}
+}
+
+.site-header .wp-block-navigation-item__content,
+.site-header .wp-block-button__link {
+	white-space: nowrap;
 }
 
 /* =========================================================

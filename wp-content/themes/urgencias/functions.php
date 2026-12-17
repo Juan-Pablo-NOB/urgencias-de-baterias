@@ -19,7 +19,7 @@ require_once get_theme_file_path( 'inc/contacto.php' );
  */
 function urgencias_setup() {
 	add_theme_support( 'editor-styles' );
-	add_editor_style( 'assets/css/theme.css' );
+	add_editor_style( array( 'assets/css/theme.css', 'assets/css/secciones.css' ) );
 
 	// Los patrones del directorio de WordPress no siguen este sistema visual.
 	remove_theme_support( 'core-block-patterns' );
@@ -34,6 +34,13 @@ function urgencias_enqueue_assets() {
 		'urgencias',
 		get_theme_file_uri( 'assets/css/theme.css' ),
 		array(),
+		URGENCIAS_VERSION
+	);
+
+	wp_enqueue_style(
+		'urgencias-secciones',
+		get_theme_file_uri( 'assets/css/secciones.css' ),
+		array( 'urgencias' ),
 		URGENCIAS_VERSION
 	);
 
@@ -115,3 +122,47 @@ function urgencias_pattern_categories() {
 	);
 }
 add_action( 'init', 'urgencias_pattern_categories' );
+
+/**
+ * URL de una imagen del tema (assets/images).
+ *
+ * @param string $archivo Nombre del archivo.
+ * @return string URL sin escapar (escapar al imprimir).
+ */
+function urgencias_img( $archivo ) {
+	return get_theme_file_uri( 'assets/images/' . $archivo );
+}
+
+/**
+ * Marca el documento con la clase «js» antes de pintar, así las animaciones
+ * de entrada solo ocultan contenido cuando el JS puede volver a mostrarlo.
+ */
+function urgencias_js_class() {
+	wp_print_inline_script_tag( "document.documentElement.classList.add('js');" );
+}
+add_action( 'wp_head', 'urgencias_js_class', 0 );
+
+/**
+ * La foto del hero es el LCP: se carga con prioridad alta y sin lazy.
+ *
+ * @param string $html  HTML del bloque.
+ * @param array  $block Datos del bloque.
+ * @return string
+ */
+function urgencias_hero_image_priority( $html, $block ) {
+	$clase = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+
+	if ( false === strpos( $clase, 'is-lcp' ) ) {
+		return $html;
+	}
+
+	$procesador = new WP_HTML_Tag_Processor( $html );
+	if ( $procesador->next_tag( 'img' ) ) {
+		$procesador->remove_attribute( 'loading' );
+		$procesador->set_attribute( 'fetchpriority', 'high' );
+		$procesador->set_attribute( 'decoding', 'async' );
+	}
+
+	return $procesador->get_updated_html();
+}
+add_filter( 'render_block_core/image', 'urgencias_hero_image_priority', 10, 2 );
