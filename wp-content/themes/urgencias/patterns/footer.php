@@ -99,7 +99,7 @@ $urgencias_localidades = array(
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph -->
-		<p><a href="/politica-de-privacidad/"><?php esc_html_e( 'Política de privacidad', 'urgencias' ); ?></a> · <a href="/politica-de-cookies/"><?php esc_html_e( 'Política de cookies', 'urgencias' ); ?></a> · <a href="/terminos-y-condiciones/"><?php esc_html_e( 'Términos y condiciones', 'urgencias' ); ?></a></p>
+		<p><a href="/politica-de-privacidad/"><?php esc_html_e( 'Política de privacidad', 'urgencias' ); ?></a> · <a href="/politica-de-cookies/"><?php esc_html_e( 'Política de cookies', 'urgencias' ); ?></a> · <a href="/terminos-y-condiciones/"><?php esc_html_e( 'Términos y condiciones', 'urgencias' ); ?></a> · <a href="/politica-de-cookies/" data-urgencias-cookies><?php esc_html_e( 'Preferencias de cookies', 'urgencias' ); ?></a></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph -->
