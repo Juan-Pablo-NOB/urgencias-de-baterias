@@ -4,6 +4,10 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ---
 
+## D-014 · La Home vive en el tema, no en la base de datos (17/12/2026)
+**Decisión:** la portada es la plantilla `templates/front-page.html`, compuesta por patrones de sección (`patterns/hero-home.php`, `marcas.php`, `resenas.php`…). Los datos de contacto y las URLs salen de PHP; el texto queda en bloques editables.
+**Motivo:** queda versionada en Git (el repo es parte del portfolio), se despliega con el tema sin exportar contenido, y sigue editable desde el Editor del sitio. Si el cliente la edita ahí, WordPress guarda su copia y el archivo queda como respaldo.
+
 ## D-013 · Garantía de Sermat y dirección confirmadas (17/12/2026)
 **Decisión:** Sermat tiene 12 meses de garantía, como dice la maqueta (el sitio viejo decía 18). La dirección Colombia 835, Rosario se muestra en el footer y va en el schema `address`.
 **Motivo:** confirmado por el cliente. La dirección coincide con la ficha de Google, y el nombre, la dirección y el teléfono iguales en todos lados (NAP) suman al SEO local.

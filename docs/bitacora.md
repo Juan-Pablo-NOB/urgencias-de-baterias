@@ -2,6 +2,17 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Home
+- La Home es la plantilla `front-page.html` armada con 10 patrones de sección (D-014). Textos literales de la maqueta; reseñas reales de Google en bloques Cita.
+- Píldora de estado que pasa a «Fuera de horario · llamanos igual» fuera de 8 a 23 h, calculado con la hora de Argentina y no la del visitante.
+- La foto del hero es el LCP: un filtro de `render_block` le saca el `loading="lazy"` y le pone `fetchpriority="high"` (marcada con la clase `is-lcp`).
+- Animaciones de entrada con IntersectionObserver. El contenido solo se oculta si el JS marcó `<html class="js">`: sin JS se ve todo.
+- Plantillas page, page-legal y 404.
+- **Detalles corregidos en la verificación:** el header no entraba entre 980 y 1119 px (el botón de WhatsApp se oculta ahí; queda el flotante), la línea de marcas se partía en columnas en el celular (era flex) y los íconos de los diferenciales no quedaban centrados por especificidad CSS.
+- Verificado en 1280, 1024 y 375 px, sin errores en consola y PHPCS limpio.
+
+**Siguiente:** páginas internas (Servicios, Auxilio, Contacto) y las 8 localidades con patrones sincronizados.
+
 ## 17/12/2026 · Header, footer y CTAs fijos
 - Sitio local en LocalWP (`urgencias-de-baterias.local`, WordPress 7.2, PHP 8.2) con el tema enlazado por junction.
 - `WP_DEVELOPMENT_MODE = 'theme'` en el `wp-config.php` local: sin él, WordPress cachea la lista de patrones y los nuevos no aparecen. No va a producción.
