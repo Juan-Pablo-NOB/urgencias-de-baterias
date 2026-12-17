@@ -70,6 +70,17 @@ function urgencias_enqueue_assets() {
 		urgencias_version( 'assets/css/maqueta.css' )
 	);
 
+	// Con «path», WordPress los imprime en línea dentro del <head> (ver
+	// urgencias_limite_css_en_linea): sin pedidos que bloqueen la pintura.
+	foreach ( array(
+		'urgencias'           => 'theme.css',
+		'urgencias-secciones' => 'secciones.css',
+		'urgencias-paginas'   => 'paginas.css',
+		'urgencias-maqueta'   => 'maqueta.css',
+	) as $urgencias_handle => $urgencias_css ) {
+		wp_style_add_data( $urgencias_handle, 'path', get_theme_file_path( 'assets/css/' . $urgencias_css ) );
+	}
+
 	wp_enqueue_script(
 		'urgencias',
 		get_theme_file_uri( 'assets/js/theme.js' ),
@@ -84,10 +95,22 @@ function urgencias_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'urgencias_enqueue_assets' );
 
 /**
+ * Todo el CSS del sitio (~75 KB, ~15 KB comprimido) va en línea: PageSpeed
+ * marcaba los 6 archivos como bloqueo de renderización. El límite por
+ * defecto de WordPress (20 KB) solo alcanzaba para los de los bloques.
+ *
+ * @return int Bytes.
+ */
+function urgencias_limite_css_en_linea() {
+	return 120000;
+}
+add_filter( 'styles_inline_size_limit', 'urgencias_limite_css_en_linea' );
+
+/**
  * Precarga las fuentes que se usan arriba del pliegue.
  */
 function urgencias_preload_fonts() {
-	$fonts = array( 'archivo-variable-latin.woff2', 'figtree-variable-latin.woff2' );
+	$fonts = array( 'archivo-latin-500-800.woff2', 'figtree-latin-400-700.woff2' );
 
 	foreach ( $fonts as $font ) {
 		printf(

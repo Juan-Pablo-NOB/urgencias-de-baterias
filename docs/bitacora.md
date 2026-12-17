@@ -14,6 +14,8 @@ Punto de partida (Home, celular): rendimiento 68, accesibilidad 93, prácticas 1
 - Resultado (Lighthouse 12 desde la compu, antes de vaciar la CDN): accesibilidad y prácticas 100 en todo; compu 87–100; celular 82–97. La CDN de Hostinger todavía servía las fotos viejas y la caché de 7 días.
 - SEO 66–69 es solo por el «no indexar» del modo revisión.
 - Ojo para medir: el TBT varía mucho entre corridas en la misma compu; repetir antes de sacar conclusiones.
+- Con la CDN vaciada, **PageSpeed oficial (Home, celular): 97 · 100 · 100 · 66**. Desde acá se mide con PageSpeed, no desde la compu.
+- Últimos ajustes: todo el CSS en línea (`path` + `styles_inline_size_limit`, sin pedidos que bloqueen la pintura) y fuentes recortadas con `bin/fuentes.js` (Archivo 88 → 48 KB, Figtree 20 → 17 KB; nuevos nombres porque la caché es de un año).
 
 ## 17/12/2026 · Primera revisión en Hostinger
 - Banner de cookies: Aceptar a la izquierda y Rechazar a la derecha.

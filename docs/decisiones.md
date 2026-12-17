@@ -99,3 +99,8 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ## D-001 · Migración de DonWeb SitioSimple a WordPress en Hostinger (nov. 2026)
 **Motivo:** el constructor no exporta contenido, no permite separar páginas con SEO propio ni controlar el código. Plazo duro: vencimiento del plan el 28/02/2027.
+
+## D-024 · Rendimiento: sin desenfoque, CSS en línea y fuentes recortadas (17/12/2026)
+**Decisión:** se quita el `backdrop-filter` del header y de la barra móvil (fondo casi opaco), todo el CSS va en línea en el `<head>`, las fotos se sirven con srcset y las fuentes se recortan a los pesos, anchos y caracteres que usa el sitio.
+**Por qué:** el objetivo es 100 en PageSpeed. El desenfoque sumaba ~450 ms de bloqueo en celular; los 6 CSS externos bloqueaban la pintura; las fotos y la fuente de títulos eran lo más pesado de la carga.
+**Costo:** el header pierde el efecto vidrio (sobre fondo oscuro casi no se nota); cada HTML pesa ~15 KB más comprimido porque el CSS no se cachea aparte; si Leo escribe un símbolo raro fuera del set, ese carácter sale con la fuente de respaldo.

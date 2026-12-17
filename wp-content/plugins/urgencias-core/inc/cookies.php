@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function urgencias_core_assets() {
 	wp_enqueue_style( 'urgencias-core', plugins_url( 'assets/urgencias-core.css', URGENCIAS_CORE_DIR . 'urgencias-core.php' ), array(), (string) filemtime( URGENCIAS_CORE_DIR . 'assets/urgencias-core.css' ) );
+	wp_style_add_data( 'urgencias-core', 'path', URGENCIAS_CORE_DIR . 'assets/urgencias-core.css' ); // En línea, si el tema lo permite.
 	wp_enqueue_script(
 		'urgencias-core',
 		plugins_url( 'assets/urgencias-core.js', URGENCIAS_CORE_DIR . 'urgencias-core.php' ),
