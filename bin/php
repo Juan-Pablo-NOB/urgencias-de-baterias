@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Ejecuta el PHP que trae LocalWP (no hace falta instalar PHP en Windows).
+# Uso: bin/php vendor/bin/phpcs   ·   bin/composer install
+P="${LOCAL_PHP_DIR:-$HOME/AppData/Local/Programs/local/resources/extraResources/lightning-services/php-8.2.29+0/bin/win64}"
+exec "$P/php.exe" -d extension_dir="$P/ext" -d extension=openssl -d extension=mbstring \
+  -d extension=curl -d extension=fileinfo -d memory_limit=512M "$@"

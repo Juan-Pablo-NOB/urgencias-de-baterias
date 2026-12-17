@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Composer con el PHP de LocalWP.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+exec "$DIR/php" "$HOME/AppData/Local/Programs/local/resources/extraResources/bin/composer/composer.phar" "$@"
