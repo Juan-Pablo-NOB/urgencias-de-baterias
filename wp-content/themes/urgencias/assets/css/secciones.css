@@ -140,7 +140,8 @@ p.ico::before {
 }
 
 .hero h1 {
-	font-size: clamp(2.3rem, 4.4vw, 3.5rem);
+	/* Dos renglones en escritorio: «Baterías a domicilio» / «en Rosario y alrededores». */
+	font-size: clamp(2rem, 3.2vw, 2.8rem);
 }
 
 .hero h1 .accent {
@@ -964,37 +965,40 @@ p.brandline::before {
 }
 
 /* =========================================================
-   Secciones imagen + texto (todas, menos los héroes)
-   La imagen es más angosta (40 %) y arranca a la misma altura que el
-   H2: el rótulo de arriba sale de la columna y queda justo encima.
+   REGLA DE ALINEACIÓN (todo el sitio, escritorio)
+   En cualquier fila de columnas, lo que está al costado de un título
+   arranca a la misma altura que el título. El rótulo (eyebrow) o la
+   píldora que va arriba del título sale de la columna y queda encima.
    ========================================================= */
 @media (min-width: 782px) {
 
-	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image):not(.is-media) {
-		align-items: flex-start;
+	main .wp-block-columns:has(> .wp-block-column > :is(.eyebrow, .status):first-child) {
+		align-items: flex-start !important;
 	}
 
-	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image):not(.is-media) > .wp-block-column {
-		align-self: flex-start;
+	main .wp-block-columns:has(> .wp-block-column > :is(.eyebrow, .status):first-child) > .wp-block-column {
+		align-self: flex-start !important;
 	}
 
-	main .wp-block-columns:not(.is-media) > .wp-block-column:has(> figure.wp-block-image) {
-		flex: 0 0 40% !important;
-	}
-
-	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image):not(.is-media) > .wp-block-column:has(> .eyebrow:first-child) {
+	main .wp-block-columns > .wp-block-column:has(> :is(.eyebrow, .status):first-child) {
 		position: relative;
 	}
 
-	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image):not(.is-media) .eyebrow:first-child {
+	main .wp-block-columns > .wp-block-column > :is(.eyebrow, .status):first-child {
 		position: absolute;
 		bottom: 100%;
 		left: 0;
 		margin: 0 0 1rem;
+		white-space: nowrap;
 	}
 
-	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image):not(.is-media) .eyebrow:first-child + h2 {
+	main .wp-block-columns > .wp-block-column > :is(.eyebrow, .status):first-child + :is(h1, h2) {
 		margin-top: 0;
+	}
+
+	/* Imagen + texto: foto más angosta y con la misma proporción. */
+	main .wp-block-columns:not(.is-media) > .wp-block-column:has(> figure.wp-block-image):not(.hero__media) {
+		flex: 0 0 40% !important;
 	}
 }
 
@@ -1008,7 +1012,7 @@ p.brandline::before {
    quedan parejas y ninguna se hace gigante. */
 @media (min-width: 782px) {
 
-	main .wp-block-columns:not(.is-media) > .wp-block-column > figure.wp-block-image img {
+	main .wp-block-columns:not(.is-media) > .wp-block-column:not(.hero__media) > figure.wp-block-image img {
 		width: 100%;
 		height: auto;
 		aspect-ratio: 5 / 4 !important;
@@ -1031,4 +1035,56 @@ p.brandline::before {
 
 .phero .is-media.wp-block-columns {
 	column-gap: var(--wp--preset--spacing--75) !important;
+}
+
+/* Hero en el celular: píldora, título, texto y botones entran en la
+   primera pantalla (desde 360 × 640), arriba de la barra fija. La línea
+   de marcas pasa debajo de los botones. */
+@media (max-width: 600px) {
+
+	.hero {
+		padding-top: 12px !important;
+	}
+
+	.hero .wp-block-columns > .wp-block-column:first-child {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.hero .status {
+		align-self: flex-start;
+		margin-bottom: 0;
+	}
+
+	.hero .wp-block-column > * + * {
+		margin-top: 11px !important;
+	}
+
+	.hero h1 {
+		margin-top: 16px !important;
+	}
+
+	.hero .brandline,
+	.hero .wp-block-column > .wp-block-list {
+		order: 1;
+	}
+
+	.hero .wp-block-buttons {
+		gap: 10px;
+	}
+
+	.hero .wp-block-button__link {
+		padding-block: 12px;
+	}
+}
+
+@media (max-width: 400px) {
+
+	.hero h1 {
+		font-size: 1.8rem;
+	}
+
+	.hero .lead {
+		line-height: 1.55;
+	}
 }

@@ -36,6 +36,21 @@
 			{ threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
 		);
 		revealables.forEach( ( el ) => io.observe( el ) );
+
+		// Red de seguridad: lo que ya está en pantalla al cargar se muestra
+		// aunque el observador no llegue a dispararse (pestaña en segundo
+		// plano, navegadores viejos). Así el H1 nunca queda invisible.
+		const alto = window.innerHeight;
+		revealables.forEach( ( el ) => {
+			if ( el.getBoundingClientRect().top < alto ) {
+				el.classList.add( 'is-in' );
+			}
+		} );
+		window.setTimeout( () => revealables.forEach( ( el ) => {
+			if ( el.getBoundingClientRect().top < window.innerHeight ) {
+				el.classList.add( 'is-in' );
+			}
+		} ), 1500 );
 	}
 
 	// 3 · Píldora de estado.

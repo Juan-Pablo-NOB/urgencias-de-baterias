@@ -622,3 +622,16 @@
 	margin-top: var(--wp--preset--spacing--40);
 	font-size: var(--wp--preset--font-size--large);
 }
+
+/* Hero de página: las migas van arriba y el rótulo o la píldora del H1
+   (que sale de la columna por la regla de alineación) necesita su lugar. */
+@media (min-width: 782px) {
+
+	.phero .crumbs + .wp-block-columns:has(> .wp-block-column > .status:first-child) {
+		margin-top: calc(38px + 1rem + 18px) !important;
+	}
+
+	.phero .crumbs + .wp-block-columns:has(> .wp-block-column > .eyebrow:first-child) {
+		margin-top: calc(1.6em + 1rem + 18px) !important;
+	}
+}
