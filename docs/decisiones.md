@@ -4,6 +4,10 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ---
 
+## D-012 · Menú del núcleo y datos de contacto centralizados (17/12/2026)
+**Decisión:** el header usa el bloque Navegación del núcleo (con su menú móvil y accesibilidad de teclado) en lugar de un menú propio en JS. Teléfono, WhatsApp, email, redes y dirección viven en `inc/contacto.php` y los patrones los leen de ahí.
+**Motivo:** menos código propio que mantener y un solo lugar para cambiar un dato de contacto. La dirección del footer se mantiene como en la maqueta; si coincide con la ficha de Google, se suma al schema.
+
 ## D-011 · Favicon simplificado (17/12/2026)
 **Contexto:** el escudo del logo tiene texto en arco y detalles que a 16–32 px se vuelven una mancha.
 **Decisión:** favicon propio con los elementos reconocibles del logo (círculo rojo con aro blanco, batería y rayo turquesa), en SVG para navegadores modernos y PNG 512 para el ícono del sitio de WordPress.

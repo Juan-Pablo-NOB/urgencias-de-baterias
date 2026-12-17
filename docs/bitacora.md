@@ -2,6 +2,17 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Header, footer y CTAs fijos
+- Sitio local en LocalWP (`urgencias-de-baterias.local`, WordPress 7.2, PHP 8.2) con el tema enlazado por junction.
+- `WP_DEVELOPMENT_MODE = 'theme'` en el `wp-config.php` local: sin él, WordPress cachea la lista de patrones y los nuevos no aparecen. No va a producción.
+- Estilos de elementos y botones en theme.json; variaciones Contorno, CTA con pulso y Banda destacada.
+- Header sticky con Navegación del núcleo, submenú de localidades y menú móvil a pantalla completa desde 980 px.
+- **Bug resuelto:** el `backdrop-filter` del header crea un nuevo bloque contenedor y encerraba el menú móvil (`position: fixed`) dentro del header. El desenfoque pasó a un `::before`.
+- Footer de 4 columnas (2 en tablet), barra móvil WhatsApp + Llamar y WhatsApp flotante en escritorio.
+- Verificado en 1280, 768 y 375 px.
+
+**A confirmar:** el footer de la maqueta muestra la dirección «Colombia 835, Rosario». Si es la misma que la ficha de Google, va también en el schema (D-012).
+
 ## 17/12/2026 · Inicio del desarrollo
 - Repositorio público en GitHub.
 - PHPCS con WordPress Coding Standards, usando el PHP y Composer que trae LocalWP (`bin/php`, `bin/composer`): no hace falta instalar PHP en Windows.

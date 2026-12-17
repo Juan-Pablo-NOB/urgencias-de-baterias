@@ -67,14 +67,15 @@ Sin constructores visuales, sin temas comerciales, sin jQuery en el front y con 
 
 ## Cómo correrlo en local
 
-1. Crear en LocalWP el sitio `urgenciasdebaterias.local`.
+1. Crear en LocalWP el sitio `urgencias-de-baterias.local`.
 2. Enlazar el tema y el plugin del repositorio a la instalación (PowerShell, una vez):
    ```powershell
-   $wp = "$env:USERPROFILE\Local Sites\urgenciasdebaterias\app\public\wp-content"
+   $wp = "$env:USERPROFILE\Local Sites\<carpeta-del-sitio>\app\public\wp-content"
    cmd /c mklink /J "$wp\themes\urgencias" "<repo>\wp-content\themes\urgencias"
    cmd /c mklink /J "$wp\plugins\urgencias-core" "<repo>\wp-content\plugins\urgencias-core"
    ```
-3. Activar el tema **Urgencias** y el plugin **Urgencias Core**.
+3. En el `wp-config.php` local, agregar `define( 'WP_DEVELOPMENT_MODE', 'theme' );` para que WordPress no cachee los patrones mientras se desarrolla.
+4. Activar el tema **Urgencias** y el plugin **Urgencias Core**.
 
 ### Calidad de código
 

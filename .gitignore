@@ -9,6 +9,10 @@ Marca/ComentariosGoogle/
 Marca/*script*.txt
 
 # --- Secretos y entorno ---
+# Accesos y contraseñas anotados a mano
+*login*.txt
+*credencial*
+*password*
 .env
 *.env
 wp-config.php
