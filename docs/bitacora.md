@@ -2,6 +2,19 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Lighthouse en el sitio temporal
+Punto de partida (Home, celular): rendimiento 68, accesibilidad 93, prácticas 100, SEO 66.
+- **Bloqueo del hilo:** el culpable era el `backdrop-filter` del header y la barra móvil (con él 460 ms de TBT, sin él 10 ms, medido aislando cada sospechoso). Reemplazado por fondo casi opaco.
+- **Pintura principal:** el hero arrancaba invisible hasta que corría el JS de las animaciones. Ahora sube solo con CSS y se ve desde el primer cuadro.
+- **Imágenes:** `bin/imagenes.js` (sharp) recomprime los originales (portada 178 → 45 KB, técnico 311 → 88 KB) y genera variantes 400/640/960; `urgencias_srcset_tema()` arma srcset y sizes. Logo del header de 320 px a 104 px.
+- **Caché:** `config/htaccess-cache.conf` (un año, immutable) agregado al `.htaccess` de Hostinger.
+- Sin el script de emojis de WordPress.
+- **Accesibilidad:** cinta de localidades a 3,56:1, enlace del pie subrayado, rótulo de WhatsApp de Contacto en blanco pleno.
+- **Datos estructurados:** AutomotiveBusiness en todas, BreadcrumbList y FAQPage en las internas; preguntas del schema = preguntas visibles. Sin reseñas.
+- Resultado (Lighthouse 12 desde la compu, antes de vaciar la CDN): accesibilidad y prácticas 100 en todo; compu 87–100; celular 82–97. La CDN de Hostinger todavía servía las fotos viejas y la caché de 7 días.
+- SEO 66–69 es solo por el «no indexar» del modo revisión.
+- Ojo para medir: el TBT varía mucho entre corridas en la misma compu; repetir antes de sacar conclusiones.
+
 ## 17/12/2026 · Primera revisión en Hostinger
 - Banner de cookies: Aceptar a la izquierda y Rechazar a la derecha.
 - Placa del tema (`screenshot.png`, 1200 × 900) con el logo, para que se reconozca en Apariencia › Temas.

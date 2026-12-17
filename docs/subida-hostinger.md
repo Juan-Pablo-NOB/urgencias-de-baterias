@@ -56,6 +56,11 @@ Tiene que terminar con `Success: Contenido cargado.` y listar 5 patrones sincron
 
 Las imágenes vienen dentro del tema y el contenido las llama con rutas relativas (`/wp-content/themes/urgencias/…`), así que sirven igual con la URL temporal y con el dominio real, sin search-replace.
 
+## 5 bis · Caché de archivos estáticos
+Agregar el contenido de `config/htaccess-cache.conf` al principio de `public_html/.htaccess` (antes de `# BEGIN WordPress`). Después de cambiar imágenes o reglas de caché: hPanel › Rendimiento › **CDN › Vaciar caché**, si no la CDN sigue sirviendo lo viejo.
+
+Las imágenes del tema se preparan en local con `node bin/imagenes.js` (recomprime y genera variantes para el srcset) y se commitean.
+
 ## 6 · Revisión en la URL temporal
 - [ ] Las 15 páginas abren (Home, Servicios, Auxilio, Contacto, 8 localidades, 3 legales) y una URL inventada da la página 404.
 - [ ] Menú de escritorio y del celular (entran todos los renglones), barra fija de WhatsApp y Llamar, botón flotante.
