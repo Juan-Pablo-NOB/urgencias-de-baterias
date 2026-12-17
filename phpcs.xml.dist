@@ -2,8 +2,8 @@
 <ruleset name="Urgencias de Baterías">
 	<description>WordPress Coding Standards para el tema y el plugin.</description>
 
-	<file>wp-content/themes/urgencias</file>
-	<file>wp-content/plugins/urgencias-core</file>
+	<!-- Tema y plugin propios (wp-content solo tiene código del proyecto). -->
+	<file>wp-content</file>
 
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
