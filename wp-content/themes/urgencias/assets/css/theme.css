@@ -219,7 +219,16 @@ li[class*="has-icon-"] {
 	margin-right: auto;
 }
 
+/* El logo no se achica cuando el nombre necesita lugar: sin esto la fila
+   flexible le sacaba ancho (max-width: 100 %) y quedaba ovalado. */
+.brand .brand__logo {
+	flex: none;
+}
+
 .brand .wp-block-image img {
+	max-width: none;
+	aspect-ratio: 1;
+	object-fit: contain;
 	transition: transform 0.5s var(--wp--custom--ease);
 }
 
