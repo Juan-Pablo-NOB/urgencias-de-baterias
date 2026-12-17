@@ -12,8 +12,8 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)">
-	<!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"clamp(28px, 5vw, 72px)"}}}} -->
-	<div class="wp-block-columns alignwide are-vertically-aligned-center">
+	<!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"is-quienes","style":{"spacing":{"blockGap":{"left":"clamp(28px, 5vw, 72px)"}}}} -->
+	<div class="wp-block-columns alignwide are-vertically-aligned-center is-quienes">
 		<!-- wp:column {"verticalAlignment":"center","className":"reveal"} -->
 		<div class="wp-block-column is-vertically-aligned-center reveal">
 			<!-- wp:image {"aspectRatio":"16/10","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"media"} -->

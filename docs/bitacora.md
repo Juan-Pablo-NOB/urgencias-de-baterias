@@ -2,6 +2,13 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Primera revisión en Hostinger
+- Banner de cookies: Aceptar a la izquierda y Rechazar a la derecha.
+- Placa del tema (`screenshot.png`, 1200 × 900) con el logo, para que se reconozca en Apariencia › Temas.
+- Quiénes somos (Home, compu): foto más chica (36 %) y apaisada 16:10, para que se lean el logo y el nombre de la camioneta. En el celular no cambia.
+- Header: al bajar se achicaba a 64 px con el logo de 52 y quedaba pegado a los bordes. Ahora el logo tiene siempre 12 px arriba y abajo.
+- Menú del celular: la burbuja de la página activa tiene aire a los costados (12 px).
+
 ## 17/12/2026 · Sitio en Hostinger con URL temporal
 - Plan Business con SSH y WP-CLI 2.12 (PHP 8.3). Acceso por llave SSH propia de este proyecto.
 - Sitio temporal creado por Juan Pablo en hPanel. Limpieza: usuario `admin` borrado (contenido reasignado a su usuario), plugins y temas de Hostinger fuera, entrada y página de ejemplo borradas.

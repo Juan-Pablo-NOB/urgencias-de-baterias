@@ -41,8 +41,8 @@ function urgencias_core_banner_cookies() {
 			<a href="<?php echo esc_url( home_url( '/politica-de-cookies/' ) ); ?>"><?php esc_html_e( 'Política de cookies', 'urgencias-core' ); ?></a>
 		</p>
 		<div class="urgencias-cookies__botones">
-			<button type="button" data-cookies="no"><?php esc_html_e( 'Rechazar', 'urgencias-core' ); ?></button>
 			<button type="button" data-cookies="si"><?php esc_html_e( 'Aceptar', 'urgencias-core' ); ?></button>
+			<button type="button" data-cookies="no"><?php esc_html_e( 'Rechazar', 'urgencias-core' ); ?></button>
 		</div>
 	</div>
 	<?php
