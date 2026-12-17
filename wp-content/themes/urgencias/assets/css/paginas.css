@@ -616,3 +616,9 @@
 .is-layout-grid:has(> .ccard) {
 	margin-top: var(--wp--preset--spacing--60);
 }
+
+/* Título de la ficha de llegada: es H2 (sigue al H1) con tamaño de H3. */
+.phero h2.ficha-titulo {
+	margin-top: var(--wp--preset--spacing--40);
+	font-size: var(--wp--preset--font-size--large);
+}

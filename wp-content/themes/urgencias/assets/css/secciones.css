@@ -382,7 +382,7 @@ p.brandline::before {
 }
 
 .pas > .wp-block-column:last-child .tag {
-	color: var(--wp--preset--color--cta);
+	color: var(--wp--custom--color--cta-light); /* el rojo del CTA no llega a 4,5:1 en letra chica */
 }
 
 .pas p:not(.tag) {
@@ -961,4 +961,57 @@ p.brandline::before {
 /* Burbujas de localidades: separadas del párrafo de arriba. */
 .lead + .chips {
 	margin-top: var(--wp--preset--spacing--50);
+}
+
+/* =========================================================
+   Secciones imagen + texto (todas, menos los héroes)
+   La imagen es más angosta (40 %) y arranca a la misma altura que el
+   H2: el rótulo de arriba sale de la columna y queda justo encima.
+   ========================================================= */
+@media (min-width: 782px) {
+
+	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image):not(.is-media) {
+		align-items: flex-start;
+	}
+
+	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image):not(.is-media) > .wp-block-column {
+		align-self: flex-start;
+	}
+
+	main .wp-block-columns:not(.is-media) > .wp-block-column:has(> figure.wp-block-image) {
+		flex: 0 0 40% !important;
+	}
+
+	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image):not(.is-media) > .wp-block-column:has(> .eyebrow:first-child) {
+		position: relative;
+	}
+
+	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image):not(.is-media) .eyebrow:first-child {
+		position: absolute;
+		bottom: 100%;
+		left: 0;
+		margin: 0 0 1rem;
+	}
+
+	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image):not(.is-media) .eyebrow:first-child + h2 {
+		margin-top: 0;
+	}
+}
+
+/* El mismo aire entre cada H2 y lo que le sigue, en todo el sitio. */
+:is(h2, h1).wp-block-heading + :is(p, ul, ol),
+.section-head > h2.wp-block-heading + p {
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+/* Todas las fotos de imagen + texto con la misma proporción (5:4):
+   quedan parejas y ninguna se hace gigante. */
+@media (min-width: 782px) {
+
+	main .wp-block-columns:not(.is-media) > .wp-block-column > figure.wp-block-image img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 5 / 4 !important;
+		object-fit: cover;
+	}
 }

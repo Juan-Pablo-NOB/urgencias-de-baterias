@@ -176,3 +176,57 @@ function urgencias_hero_image_priority( $html, $block ) {
 	return $procesador->get_updated_html();
 }
 add_filter( 'render_block_core/image', 'urgencias_hero_image_priority', 10, 2 );
+
+/**
+ * Ruta pedida, normalizada con barra final (ej. «/contacto/»).
+ *
+ * @return string
+ */
+function urgencias_ruta_actual() {
+	$uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
+	return trailingslashit( (string) wp_parse_url( $uri, PHP_URL_PATH ) );
+}
+
+/**
+ * Marca la página actual en el menú. Los enlaces del menú son
+ * personalizados (URLs cortas), y WordPress solo marca los que apuntan a
+ * una página por ID: acá se compara la ruta. Suma «current-menu-item» y
+ * aria-current="page" al enlace, y «current-menu-ancestor» a Localidades.
+ *
+ * @param string $html  HTML del bloque.
+ * @param array  $block Bloque parseado.
+ * @return string
+ */
+function urgencias_menu_actual( $html, $block ) {
+	$actual = urgencias_ruta_actual();
+	$ruta   = static function ( $url ) {
+		return trailingslashit( (string) wp_parse_url( (string) $url, PHP_URL_PATH ) );
+	};
+
+	if ( 'core/navigation-link' === $block['blockName'] && ! empty( $block['attrs']['url'] ) && $ruta( $block['attrs']['url'] ) === $actual ) {
+		$p = new WP_HTML_Tag_Processor( $html );
+		if ( $p->next_tag( 'li' ) ) {
+			$p->add_class( 'current-menu-item' );
+		}
+		if ( $p->next_tag( 'a' ) ) {
+			$p->set_attribute( 'aria-current', 'page' );
+		}
+		return $p->get_updated_html();
+	}
+
+	if ( 'core/navigation-submenu' === $block['blockName'] ) {
+		foreach ( $block['innerBlocks'] as $hijo ) {
+			if ( ! empty( $hijo['attrs']['url'] ) && $ruta( $hijo['attrs']['url'] ) === $actual ) {
+				$p = new WP_HTML_Tag_Processor( $html );
+				if ( $p->next_tag( 'li' ) ) {
+					$p->add_class( 'current-menu-ancestor' );
+				}
+				return $p->get_updated_html();
+			}
+		}
+	}
+
+	return $html;
+}
+add_filter( 'render_block_core/navigation-link', 'urgencias_menu_actual', 10, 2 );
+add_filter( 'render_block_core/navigation-submenu', 'urgencias_menu_actual', 10, 2 );

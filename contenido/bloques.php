@@ -430,7 +430,7 @@ function urgencias_b_hero( $miga, $h1, $lead, $lado = '', $extra = array() ) {
 	);
 
 	$migas  = urgencias_b_p( '<a href="/">Inicio</a> / ' . $miga, 'crumbs reveal' );
-	$foto   = false !== strpos( $lado, '<!-- wp:image' );
+	$foto   = false !== strpos( $lado, '<!-- wp:image' ) && false === strpos( $lado, '<!-- wp:heading' );
 	$texto  = $lado ? '' : $migas;
 	$texto .= $extra['antes'];
 	$texto .= urgencias_b_h( $h1, 1, 'reveal' );

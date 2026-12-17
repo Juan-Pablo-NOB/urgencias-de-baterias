@@ -225,7 +225,7 @@ function urgencias_contenido_localidad( $slug, $refs ) {
 
 	// Hero con la ficha de llegada.
 	$ficha  = urgencias_b_imagen( 'tecnico-urgencias-de-baterias-rosario.webp', $d['hero_alt'], '16/9', 'is-lcp' );
-	$ficha .= urgencias_b_h( $d['llegada_titulo'], 3 );
+	$ficha .= urgencias_b_h( $d['llegada_titulo'], 2, 'ficha-titulo' );
 	$ficha .= urgencias_b_p( $d['llegada_texto'], 'muted' );
 
 	$c = urgencias_b_hero(
