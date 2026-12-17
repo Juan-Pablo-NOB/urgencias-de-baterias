@@ -118,6 +118,27 @@ p.ico::before {
 .js .reveal-d2 { transition-delay: 0.16s; }
 .js .reveal-d3 { transition-delay: 0.24s; }
 
+/* El hero está a la vista al cargar: no arranca invisible esperando al JS
+   (eso atrasaba casi 3 s la pintura principal en celular). Solo sube con
+   CSS, visible desde el primer cuadro. */
+.js .hero .reveal {
+	opacity: 1;
+	transform: none;
+	transition: none;
+	animation: urgencias-subir 0.8s var(--wp--custom--ease) both;
+}
+
+.js .hero .reveal-d1 { animation-delay: 0.08s; }
+.js .hero .reveal-d2 { animation-delay: 0.16s; }
+.js .hero .reveal-d3 { animation-delay: 0.24s; }
+
+@keyframes urgencias-subir {
+
+	from {
+		transform: translateY(26px);
+	}
+}
+
 /* Línea de luz turquesa-roja al pie de los heroes. */
 .hero-line {
 	position: relative;
@@ -706,7 +727,7 @@ p.brandline::before {
 	white-space: nowrap;
 	color: transparent;
 	-webkit-text-stroke: 1.2px var(--wp--preset--color--muted);
-	opacity: 0.45;
+	opacity: 0.6; /* 3,56:1: mínimo AA para texto grande (0,45 daba 2,44:1) */
 }
 
 .marquee span::after {
@@ -949,6 +970,7 @@ p.brandline::before {
 	.js .reveal {
 		opacity: 1;
 		transform: none;
+		animation: none;
 	}
 
 	.charge::before {

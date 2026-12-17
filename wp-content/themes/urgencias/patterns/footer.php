@@ -30,7 +30,7 @@ $urgencias_localidades = array(
 		<!-- wp:column {"width":"30%"} -->
 		<div class="wp-block-column" style="flex-basis:30%">
 			<!-- wp:image {"width":"72px","height":"72px","sizeSlug":"full","linkDestination":"none"} -->
-			<figure class="wp-block-image size-full is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo.png' ) ); ?>" alt="<?php esc_attr_e( 'Urgencias de Baterías', 'urgencias' ); ?>" style="width:72px;height:72px" loading="lazy"/></figure>
+			<figure class="wp-block-image size-full is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-128.webp' ) ); ?>" alt="<?php esc_attr_e( 'Urgencias de Baterías', 'urgencias' ); ?>" style="width:72px;height:72px" loading="lazy"/></figure>
 			<!-- /wp:image -->
 
 			<!-- wp:paragraph -->

@@ -172,6 +172,22 @@ function urgencias_js_class() {
 add_action( 'wp_head', 'urgencias_js_class', 0 );
 
 /**
+ * Sin el script de emojis de WordPress: los navegadores actuales ya los
+ * muestran y así se ahorra un pedido más antes de la pintura principal.
+ */
+function urgencias_sin_emojis() {
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+	remove_action( 'admin_print_styles', 'print_emoji_styles' );
+	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+	add_filter( 'emoji_svg_url', '__return_false' );
+}
+add_action( 'init', 'urgencias_sin_emojis' );
+
+/**
  * La foto del hero es el LCP: se carga con prioridad alta y sin lazy.
  *
  * @param string $html  HTML del bloque.
@@ -195,6 +211,50 @@ function urgencias_hero_image_priority( $html, $block ) {
 	return $procesador->get_updated_html();
 }
 add_filter( 'render_block_core/image', 'urgencias_hero_image_priority', 10, 2 );
+
+/**
+ * Fotos del tema con srcset: si existen las variantes NOMBRE-400/640/960.webp
+ * (bin/imagenes.js), el navegador elige la más chica que le alcanza en vez
+ * de bajar el original entero.
+ *
+ * @param string $html HTML del bloque.
+ * @return string
+ */
+function urgencias_srcset_tema( $html ) {
+	$procesador = new WP_HTML_Tag_Processor( $html );
+	if ( ! $procesador->next_tag( 'img' ) || $procesador->get_attribute( 'srcset' ) ) {
+		return $html;
+	}
+
+	$src = (string) $procesador->get_attribute( 'src' );
+	if ( ! preg_match( '#/themes/urgencias/assets/images/([a-z0-9-]+)\.webp$#', $src, $m ) ) {
+		return $html;
+	}
+
+	$dir     = get_theme_file_path( 'assets/images/' );
+	$medidas = wp_getimagesize( $dir . $m[1] . '.webp' );
+	if ( ! $medidas ) {
+		return $html;
+	}
+
+	$base     = substr( $src, 0, -5 );
+	$opciones = array();
+	foreach ( array( 400, 640, 960 ) as $ancho ) {
+		if ( file_exists( $dir . $m[1] . '-' . $ancho . '.webp' ) ) {
+			$opciones[] = $base . '-' . $ancho . '.webp ' . $ancho . 'w';
+		}
+	}
+	if ( ! $opciones ) {
+		return $html;
+	}
+	$opciones[] = $src . ' ' . $medidas[0] . 'w';
+
+	$procesador->set_attribute( 'srcset', implode( ', ', $opciones ) );
+	$procesador->set_attribute( 'sizes', '(max-width: 860px) calc(100vw - 36px), 40vw' );
+
+	return $procesador->get_updated_html();
+}
+add_filter( 'render_block_core/image', 'urgencias_srcset_tema', 20 );
 
 /**
  * Ruta pedida, normalizada con barra final (ej. «/contacto/»).

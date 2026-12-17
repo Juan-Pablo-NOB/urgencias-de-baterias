@@ -189,16 +189,15 @@ li[class*="has-icon-"] {
 	transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-/* El desenfoque va en un pseudo-elemento: un backdrop-filter en el
-   header encerraría al menú móvil (position: fixed) dentro de él. */
+/* Fondo casi opaco, sin backdrop-filter: el desenfoque recalculaba cada
+   cuadro al hacer scroll y sumaba ~450 ms de bloqueo en celular
+   (Lighthouse). Sobre fondo oscuro la diferencia no se nota. */
 .site-header::before {
 	content: "";
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background: color-mix(in srgb, var(--wp--preset--color--base) 82%, transparent);
-	-webkit-backdrop-filter: saturate(1.4) blur(14px);
-	backdrop-filter: saturate(1.4) blur(14px);
+	background: color-mix(in srgb, var(--wp--preset--color--base) 94%, transparent);
 }
 
 .site-header.is-scrolled {
@@ -413,6 +412,13 @@ li[class*="has-icon-"] {
 	color: var(--wp--preset--color--contrast);
 }
 
+/* Enlace dentro de un párrafo: subrayado para distinguirlo del texto
+   (WCAG 1.4.1, no depender solo del color). */
+.site-footer p a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
 .site-footer a:hover {
 	color: var(--wp--preset--color--brand-light);
 }
@@ -481,9 +487,7 @@ li[class*="has-icon-"] {
 		z-index: 60;
 		margin: 0;
 		padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-		background: color-mix(in srgb, var(--wp--preset--color--base) 92%, transparent);
-		-webkit-backdrop-filter: blur(12px);
-		backdrop-filter: blur(12px);
+		background: color-mix(in srgb, var(--wp--preset--color--base) 96%, transparent);
 		border-top: 1px solid var(--wp--preset--color--line);
 	}
 
