@@ -76,6 +76,16 @@ Sin constructores visuales, sin temas comerciales, sin jQuery en el front y con 
    ```
 3. Activar el tema **Urgencias** y el plugin **Urgencias Core**.
 
+### Calidad de código
+
+Los scripts de `bin/` usan el PHP y el Composer que trae LocalWP, así que no hace falta instalar PHP aparte (Git Bash):
+
+```bash
+bin/composer install      # instala PHPCS + WordPress Coding Standards
+bin/php vendor/bin/phpcs  # revisa el tema y el plugin
+bin/php vendor/bin/phpcbf # corrige lo automático
+```
+
 ---
 
 Desarrollado por **Juan Pablo Righi** · [Tu Profesión Online](https://tuprofesiononline.com)

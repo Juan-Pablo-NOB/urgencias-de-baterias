@@ -4,6 +4,11 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ---
 
+## D-011 · Favicon simplificado (17/12/2026)
+**Contexto:** el escudo del logo tiene texto en arco y detalles que a 16–32 px se vuelven una mancha.
+**Decisión:** favicon propio con los elementos reconocibles del logo (círculo rojo con aro blanco, batería y rayo turquesa), en SVG para navegadores modernos y PNG 512 para el ícono del sitio de WordPress.
+**Motivo:** la pestaña del navegador y el acceso directo del celular son los lugares donde más se ve el ícono.
+
 ## D-010 · Banner de cookies propio con Consent Mode v2 (17/12/2026)
 **Contexto:** el sitio usa GTM y GA4, y la maqueta tiene política de cookies.
 **Decisión:** banner propio en el plugin (Aceptar y Rechazar con el mismo peso), consentimiento `denied` por defecto y `update` al aceptar.
