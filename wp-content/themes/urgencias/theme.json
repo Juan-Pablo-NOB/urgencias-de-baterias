@@ -1,0 +1,132 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"color": {
+			"custom": false,
+			"customDuotone": false,
+			"customGradient": false,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{ "slug": "base", "name": "Negro", "color": "#050607" },
+				{ "slug": "surface", "name": "Superficie", "color": "#111517" },
+				{ "slug": "contrast", "name": "Tinta", "color": "#F1F5F5" },
+				{ "slug": "muted", "name": "Apagado", "color": "#9CA9AD" },
+				{ "slug": "line", "name": "Borde", "color": "#232A2D" },
+				{ "slug": "brand", "name": "Turquesa", "color": "#18A7BC" },
+				{ "slug": "brand-light", "name": "Turquesa claro", "color": "#5FD3E3" },
+				{ "slug": "brand-soft", "name": "Turquesa profundo", "color": "#0E2A30" },
+				{ "slug": "night", "name": "Noche", "color": "#0A1C21" },
+				{ "slug": "cta", "name": "Rojo CTA", "color": "#E0262B" },
+				{ "slug": "cta-hover", "name": "Rojo CTA oscuro", "color": "#BF1C21" },
+				{ "slug": "white", "name": "Blanco", "color": "#FFFFFF" }
+			]
+		},
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1160px"
+		},
+		"shadow": {
+			"defaultPresets": false,
+			"presets": [
+				{
+					"slug": "card",
+					"name": "Tarjeta",
+					"shadow": "0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px rgba(0, 0, 0, 0.55)"
+				}
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [ "px", "rem", "%", "vw" ],
+			"spacingSizes": [
+				{ "slug": "20", "name": "2XS", "size": "0.5rem" },
+				{ "slug": "30", "name": "XS", "size": "0.75rem" },
+				{ "slug": "40", "name": "S", "size": "1rem" },
+				{ "slug": "50", "name": "M", "size": "1.5rem" },
+				{ "slug": "60", "name": "L", "size": "clamp(1.5rem, 3vw, 2.5rem)" },
+				{ "slug": "70", "name": "XL", "size": "clamp(2.5rem, 5vw, 4.5rem)" },
+				{ "slug": "80", "name": "Sección", "size": "clamp(4rem, 9vw, 7rem)" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "heading",
+					"name": "Archivo",
+					"fontFamily": "Archivo, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Archivo",
+							"fontStyle": "normal",
+							"fontWeight": "500 800",
+							"fontStretch": "100% 125%",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/archivo-variable-latin.woff2" ]
+						}
+					]
+				},
+				{
+					"slug": "body",
+					"name": "Figtree",
+					"fontFamily": "Figtree, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Figtree",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/figtree-variable-latin.woff2" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "x-small", "name": "Eyebrow", "size": "0.8rem", "fluid": false },
+				{ "slug": "small", "name": "Chica", "size": "0.9rem", "fluid": { "min": "0.88rem", "max": "0.92rem" } },
+				{ "slug": "medium", "name": "Cuerpo", "size": "1.0625rem", "fluid": false },
+				{ "slug": "lead", "name": "Bajada", "size": "1.22rem", "fluid": { "min": "1.05rem", "max": "1.22rem" } },
+				{ "slug": "large", "name": "H3", "size": "1.18rem", "fluid": false },
+				{ "slug": "x-large", "name": "H2", "size": "2.6rem", "fluid": { "min": "1.7rem", "max": "2.6rem" } },
+				{ "slug": "xx-large", "name": "H1", "size": "4.4rem", "fluid": { "min": "2.3rem", "max": "4.4rem" } }
+			]
+		},
+		"custom": {
+			"radius": {
+				"default": "18px",
+				"small": "10px",
+				"pill": "999px"
+			},
+			"ease": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+			"heading-stretch": "118%"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|contrast"
+		},
+		"spacing": {
+			"blockGap": "var:preset|spacing|50",
+			"padding": {
+				"left": "clamp(18px, 4vw, 32px)",
+				"right": "clamp(18px, 4vw, 32px)"
+			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|body",
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.6"
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Encabezado", "area": "header" },
+		{ "name": "footer", "title": "Pie", "area": "footer" }
+	]
+}

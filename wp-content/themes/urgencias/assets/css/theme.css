@@ -1,0 +1,38 @@
+/**
+ * Estilos que theme.json no cubre.
+ * Regla: solo variables de theme.json (--wp--preset--* y --wp--custom--*),
+ * nunca colores ni tamaños sueltos.
+ */
+
+/* Titulares: Archivo en ancho expandido, como la cartelería automotriz. */
+:where(h1, h2, h3, .wp-block-heading) {
+	font-stretch: var(--wp--custom--heading-stretch);
+	text-wrap: balance;
+}
+
+:root {
+	color-scheme: dark;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Foco visible en todo el sitio (WCAG 2.4.7). */
+:focus-visible {
+	outline: 3px solid var(--wp--preset--color--brand);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}
