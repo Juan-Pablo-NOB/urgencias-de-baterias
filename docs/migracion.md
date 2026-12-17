@@ -17,8 +17,8 @@ Versión de trabajo del plan (el original es `PLAN-MIGRACION-URGENCIAS-DE-BATERI
 ## Fase 2 · Subida a Hostinger (mediados de enero)
 Paso a paso: [subida-hostinger.md](subida-hostinger.md). Paquetes: `bin/empaquetar`.
 
-- [ ] Nuevo sitio WordPress en el plan compartido, con dominio temporal.
-- [ ] Subir tema y plugin (zip) y el contenido.
+- [x] Nuevo sitio WordPress en el plan Business, con dominio temporal (17/12/2026).
+- [x] Subir tema y plugin (zip) y el contenido: 5 patrones sincronizados y 14 páginas, todas responden 200.
 - [ ] Revisión en la URL temporal: páginas, formulario de WhatsApp, botones, móvil, PageSpeed, **banner de cookies (aceptar y rechazar), Tag Assistant (GTM y GA4) y Rich Results Test (schema)**.
 
 ## Fase 3 · Lanzamiento, cambio de DNS (primera semana de febrero)

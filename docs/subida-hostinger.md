@@ -13,6 +13,12 @@ El sitio viejo de DonWeb sigue online todo este tiempo: nada de esto lo toca.
 
 Las contraseñas (WordPress, SSH, base de datos) las elige y guarda el titular o Juan Pablo en su gestor: **nunca van al repo ni al chat**.
 
+## Lo que aprendimos en la primera subida (17/12/2026)
+- Hostinger crea WordPress solo: usuario `admin` con contraseña al azar, tema «Ipsum» y cuatro plugins propios. Se entra con el botón **Panel de administración** de hPanel (sin contraseña), se crea un usuario propio y después `wp user delete 1 --reassign=<ID nuevo> --yes`.
+- El plan tiene `proc_open` deshabilitado: **`wp config` y `wp plugin delete` no funcionan**. El modo revisión se agrega editando `wp-config.php` (sed o Administrador de archivos) y los plugins se borran eliminando su carpeta después de desactivarlos.
+- Los plugins `hostinger-preview-domain` y `hostinger-auto-updates` son must-use: no se tocan.
+- Acceso SSH por llave (`~/.ssh/hostinger_urgencias`, alias `hostinger-urgencias` en `~/.ssh/config`). La llave privada nunca va al repo.
+
 ## 1 · Crear el WordPress
 1. hPanel › Sitios web › **Agregar sitio web** › WordPress.
 2. Elegir **dominio temporal** (no conectar todavía urgenciasdebaterias.com).
@@ -33,12 +39,7 @@ En el escritorio de WordPress:
 ## 4 · Modo revisión (sin medición)
 Para que las visitas de prueba no ensucien las estadísticas de Leo, el plugin solo imprime GA4 y GTM en `production` (D-017). Por SSH, dentro de la carpeta del sitio:
 
-```bash
-cd ~/domains/<dominio-temporal>/public_html
-wp config set WP_ENVIRONMENT_TYPE staging
-```
-
-(Sin SSH: Administrador de archivos › `wp-config.php`, antes de «That's all, stop editing!», agregar `define( 'WP_ENVIRONMENT_TYPE', 'staging' );`.)
+Administrador de archivos (o sed por SSH) › `wp-config.php`, antes de «That's all, stop editing!», agregar `define( 'WP_ENVIRONMENT_TYPE', 'staging' );`. (`wp config set` no anda en este plan.)
 
 ## 5 · Tema, plugin y contenido
 1. **Apariencia › Temas › Añadir nuevo › Subir tema:** `urgencias.zip`. Activar.

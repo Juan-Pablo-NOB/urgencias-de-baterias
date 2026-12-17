@@ -2,6 +2,13 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Sitio en Hostinger con URL temporal
+- Plan Business con SSH y WP-CLI 2.12 (PHP 8.3). Acceso por llave SSH propia de este proyecto.
+- Sitio temporal creado por Juan Pablo en hPanel. Limpieza: usuario `admin` borrado (contenido reasignado a su usuario), plugins y temas de Hostinger fuera, entrada y página de ejemplo borradas.
+- Ajustes: Buenos Aires, fecha en castellano, enlaces `/%postname%/`, sin indexar y modo revisión (`WP_ENVIRONMENT_TYPE` staging: no carga GA4 ni GTM).
+- Tema, plugin y contenido subidos con `bin/empaquetar` + scp + seed. Las 15 páginas dan 200, la 404 anda, ninguna URL del sitio local.
+- El plan bloquea `proc_open`: `wp config` y `wp plugin delete` fallan; se resolvió editando `wp-config.php` y borrando carpetas. Anotado en [subida-hostinger.md](subida-hostinger.md).
+
 ## 17/12/2026 · Preparación de la subida a Hostinger
 - Juan Pablo revisó el editor: ninguna página con bloques no válidos. Fase 1 cerrada.
 - `bin/empaquetar`: arma tema, plugin y contenido en `dist/` con `git archive` (solo lo commiteado; se niega si hay cambios sin commitear).
