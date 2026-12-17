@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Devuelve un dato de contacto.
  *
- * @param string $clave Clave del dato (telefono, telefono_visible, email, whatsapp_msg, instagram, facebook, resenas, direccion, horario).
+ * @param string $clave Clave del dato (telefono, telefono_visible, email, whatsapp_msg, instagram, resenas, direccion, horario).
  * @return string
  */
 function urgencias_contacto( $clave ) {
@@ -25,7 +25,6 @@ function urgencias_contacto( $clave ) {
 			'email'            => 'garribatrosario@gmail.com',
 			'whatsapp_msg'     => 'Hola, necesito una batería. Mi auto es ... y estoy en ...',
 			'instagram'        => 'https://www.instagram.com/urgenciasde.baterias/',
-			'facebook'         => 'https://www.facebook.com/profile.php?id=61555695550427',
 			'resenas'          => 'https://www.google.com/maps?cid=8244598756776345452',
 			'direccion'        => 'Colombia 835, Rosario',
 			'horario'          => 'Todos los días de 8 a 23 h, feriados incluidos',

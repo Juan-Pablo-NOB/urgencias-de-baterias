@@ -124,7 +124,6 @@ function urgencias_contenido_contacto() {
 					urgencias_b_lista(
 						array(
 							'<a href="' . esc_url( urgencias_contacto( 'instagram' ) ) . '" rel="noopener">Instagram · @urgenciasde.baterias</a>',
-							'<a href="' . esc_url( urgencias_contacto( 'facebook' ) ) . '" rel="noopener">Facebook</a>',
 							'<a href="' . esc_url( urgencias_contacto( 'resenas' ) ) . '" rel="noopener">Reseñas en Google</a>',
 						),
 						'chips is-plain'

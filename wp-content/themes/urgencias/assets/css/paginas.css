@@ -90,7 +90,8 @@
 .check {
 	display: grid;
 	gap: 12px;
-	margin: 0 0 1em;
+	margin-inline: 0;
+	margin-bottom: 1em;
 	padding: 0;
 	list-style: none;
 }

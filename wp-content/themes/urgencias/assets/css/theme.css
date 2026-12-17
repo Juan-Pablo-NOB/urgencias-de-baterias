@@ -491,3 +491,38 @@ li[class*="has-icon-"] {
 		flex-basis: calc(50% - 18px) !important;
 	}
 }
+
+/* Localidades: la flecha queda dentro de la misma burbuja que el texto,
+   con el mismo relleno que el resto de los enlaces del menú. */
+@media (min-width: 980px) {
+
+	.site-header .wp-block-navigation .wp-block-navigation-submenu {
+		position: relative;
+	}
+
+	.site-header .wp-block-navigation .wp-block-navigation-submenu__toggle.wp-block-navigation-item__content {
+		padding: 10px 34px 10px 14px;
+	}
+
+	/* El desplegable no ocupa lugar en la fila: si no, empuja la burbuja. */
+	.site-header .wp-block-navigation .wp-block-navigation-submenu > .wp-block-navigation__submenu-container {
+		position: absolute;
+		top: 100%;
+	}
+
+	.site-header .wp-block-navigation .wp-block-navigation-submenu > .wp-block-navigation__submenu-icon {
+		position: absolute;
+		top: 50%;
+		right: 14px;
+		margin: 0;
+		transform: translateY(-50%);
+		pointer-events: none;
+	}
+
+	.site-header .wp-block-navigation .wp-block-navigation-submenu:hover > .wp-block-navigation-submenu__toggle,
+	.site-header .wp-block-navigation .wp-block-navigation-submenu__toggle[aria-expanded="true"],
+	.site-header .wp-block-navigation .current-menu-ancestor > .wp-block-navigation-submenu__toggle {
+		background: var(--wp--preset--color--brand-soft);
+		color: var(--wp--preset--color--brand-light);
+	}
+}

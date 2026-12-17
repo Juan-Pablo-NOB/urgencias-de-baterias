@@ -33,7 +33,7 @@ $urgencias_diferenciales = array(
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:group {"layout":{"type":"grid","minimumColumnWidth":"12.5rem"},"style":{"spacing":{"blockGap":"clamp(16px, 2.4vw, 24px)"}}} -->
+		<!-- wp:group {"layout":{"type":"grid","minimumColumnWidth":"12.5rem","columnCount":4},"style":{"spacing":{"blockGap":"var:preset|spacing|60"}}} -->
 		<div class="wp-block-group">
 			<?php foreach ( $urgencias_diferenciales as $urgencias_i => $urgencias_item ) : ?>
 			<!-- wp:group {"className":"card reveal reveal-d<?php echo (int) $urgencias_i; ?>","layout":{"type":"default"}} -->

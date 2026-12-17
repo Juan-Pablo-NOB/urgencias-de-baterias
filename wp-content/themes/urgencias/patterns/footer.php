@@ -84,7 +84,6 @@ $urgencias_localidades = array(
 				<!-- wp:list-item {"className":"has-icon-pin"} --><li class="has-icon-pin"><a href="<?php echo esc_url( urgencias_contacto( 'resenas' ) ); ?>" rel="noopener"><?php echo esc_html( urgencias_contacto( 'direccion' ) ); ?></a></li><!-- /wp:list-item -->
 				<!-- wp:list-item {"className":"has-icon-clock"} --><li class="has-icon-clock"><?php echo esc_html( urgencias_contacto( 'horario' ) ); ?></li><!-- /wp:list-item -->
 				<!-- wp:list-item {"className":"has-icon-instagram"} --><li class="has-icon-instagram"><a href="<?php echo esc_url( urgencias_contacto( 'instagram' ) ); ?>" rel="noopener">@urgenciasde.baterias</a></li><!-- /wp:list-item -->
-				<!-- wp:list-item {"className":"has-icon-facebook"} --><li class="has-icon-facebook"><a href="<?php echo esc_url( urgencias_contacto( 'facebook' ) ); ?>" rel="noopener">Facebook</a></li><!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->
 		</div>

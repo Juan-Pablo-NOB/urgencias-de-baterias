@@ -356,13 +356,19 @@ function urgencias_b_tarjeta( $icono, $titulo, $texto, $nivel = 3 ) {
  * @return string
  */
 function urgencias_b_grilla( $inner, $minimo = '16rem' ) {
+	// Tantas columnas como tarjetas (hasta 4): así ocupan todo el ancho y en
+	// pantallas chicas bajan solas según el mínimo.
+	$tarjetas = count( array_filter( wp_list_pluck( parse_blocks( $inner ), 'blockName' ) ) );
+
 	return urgencias_b_grupo(
 		$inner,
 		array(
 			'layout' => array(
 				'type'               => 'grid',
 				'minimumColumnWidth' => $minimo,
+				'columnCount'        => max( 1, min( 4, $tarjetas ) ),
 			),
+			'style'  => array( 'spacing' => array( 'blockGap' => 'var:preset|spacing|60' ) ),
 		)
 	);
 }

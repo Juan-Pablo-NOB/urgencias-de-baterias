@@ -60,7 +60,7 @@ $urgencias_marcas = array(
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:group {"layout":{"type":"grid","minimumColumnWidth":"17rem"},"style":{"spacing":{"blockGap":"clamp(16px, 2.4vw, 24px)"}}} -->
+		<!-- wp:group {"layout":{"type":"grid","minimumColumnWidth":"16rem","columnCount":3},"style":{"spacing":{"blockGap":"var:preset|spacing|60"}}} -->
 		<div class="wp-block-group">
 			<?php foreach ( $urgencias_marcas as $urgencias_i => $urgencias_marca ) : ?>
 				<?php $urgencias_clases = trim( 'card brandcard reveal reveal-d' . $urgencias_i . ' ' . $urgencias_marca['clase'] ); ?>

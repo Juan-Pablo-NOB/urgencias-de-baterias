@@ -130,7 +130,7 @@
 				{
 					"slug": "80",
 					"name": "Sección",
-					"size": "clamp(4rem, 9vw, 7rem)"
+					"size": "clamp(4.5rem, 10vw, 8.5rem)"
 				}
 			]
 		},
