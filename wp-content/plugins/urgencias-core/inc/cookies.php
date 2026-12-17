@@ -15,12 +15,12 @@ defined( 'ABSPATH' ) || exit;
  * Encola el JS y el CSS del banner y de los eventos de contacto.
  */
 function urgencias_core_assets() {
-	wp_enqueue_style( 'urgencias-core', plugins_url( 'assets/urgencias-core.css', URGENCIAS_CORE_DIR . 'urgencias-core.php' ), array(), URGENCIAS_CORE_VERSION );
+	wp_enqueue_style( 'urgencias-core', plugins_url( 'assets/urgencias-core.css', URGENCIAS_CORE_DIR . 'urgencias-core.php' ), array(), (string) filemtime( URGENCIAS_CORE_DIR . 'assets/urgencias-core.css' ) );
 	wp_enqueue_script(
 		'urgencias-core',
 		plugins_url( 'assets/urgencias-core.js', URGENCIAS_CORE_DIR . 'urgencias-core.php' ),
 		array(),
-		URGENCIAS_CORE_VERSION,
+		(string) filemtime( URGENCIAS_CORE_DIR . 'assets/urgencias-core.js' ),
 		array(
 			'strategy'  => 'defer',
 			'in_footer' => true,

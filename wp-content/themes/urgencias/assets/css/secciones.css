@@ -1015,3 +1015,20 @@ p.brandline::before {
 		object-fit: cover;
 	}
 }
+
+/* Imagen + texto: más aire entre la foto y el texto, y el texto con el
+   mismo ancho que el título (no se estira más que el H2). */
+@media (min-width: 782px) {
+
+	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image):not(.is-media) {
+		column-gap: var(--wp--preset--spacing--75) !important;
+	}
+
+	main .wp-block-columns:has(> .wp-block-column > figure.wp-block-image) > .wp-block-column:not(:has(> figure.wp-block-image)) > :is(h2, p, ul) {
+		max-width: 34rem;
+	}
+}
+
+.phero .is-media.wp-block-columns {
+	column-gap: var(--wp--preset--spacing--75) !important;
+}

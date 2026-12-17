@@ -27,6 +27,18 @@ function urgencias_setup() {
 add_action( 'after_setup_theme', 'urgencias_setup' );
 
 /**
+ * Versión de un archivo del tema según su fecha de modificación: cada
+ * cambio obliga al navegador (y a Cloudflare) a bajar el archivo nuevo.
+ *
+ * @param string $archivo Ruta relativa al tema.
+ * @return string
+ */
+function urgencias_version( $archivo ) {
+	$ruta = get_theme_file_path( $archivo );
+	return file_exists( $ruta ) ? (string) filemtime( $ruta ) : URGENCIAS_VERSION;
+}
+
+/**
  * Hoja de estilos y JS del front.
  */
 function urgencias_enqueue_assets() {
@@ -34,28 +46,28 @@ function urgencias_enqueue_assets() {
 		'urgencias',
 		get_theme_file_uri( 'assets/css/theme.css' ),
 		array(),
-		URGENCIAS_VERSION
+		urgencias_version( 'assets/css/theme.css' )
 	);
 
 	wp_enqueue_style(
 		'urgencias-secciones',
 		get_theme_file_uri( 'assets/css/secciones.css' ),
 		array( 'urgencias' ),
-		URGENCIAS_VERSION
+		urgencias_version( 'assets/css/secciones.css' )
 	);
 
 	wp_enqueue_style(
 		'urgencias-paginas',
 		get_theme_file_uri( 'assets/css/paginas.css' ),
 		array( 'urgencias-secciones' ),
-		URGENCIAS_VERSION
+		urgencias_version( 'assets/css/paginas.css' )
 	);
 
 	wp_enqueue_script(
 		'urgencias',
 		get_theme_file_uri( 'assets/js/theme.js' ),
 		array(),
-		URGENCIAS_VERSION,
+		urgencias_version( 'assets/js/theme.js' ),
 		array(
 			'strategy'  => 'defer',
 			'in_footer' => true,

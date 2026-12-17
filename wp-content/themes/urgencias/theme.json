@@ -128,6 +128,11 @@
 					"size": "clamp(2.5rem, 5vw, 4.5rem)"
 				},
 				{
+					"slug": "75",
+					"name": "Columnas",
+					"size": "clamp(3rem, 7vw, 6.5rem)"
+				},
+				{
 					"slug": "80",
 					"name": "Sección",
 					"size": "clamp(4.5rem, 10vw, 8.5rem)"
