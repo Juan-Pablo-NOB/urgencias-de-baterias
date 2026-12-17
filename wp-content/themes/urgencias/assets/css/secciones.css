@@ -665,6 +665,10 @@ p.brandline::before {
 	mask: url(../icons/pin.svg) center / contain no-repeat;
 }
 
+.chips.is-plain a::before {
+	display: none;
+}
+
 .chips a:hover {
 	border-color: var(--wp--preset--color--brand);
 	color: var(--wp--preset--color--brand-light);

@@ -1,0 +1,573 @@
+/**
+ * Componentes de las páginas internas (Servicios, Auxilio, Contacto,
+ * localidades y legales). Solo variables de theme.json.
+ *
+ *  1. Hero de página y migas      2. Listas con tilde
+ *  3. Caja lateral y resumen      4. Preguntas frecuentes (Detalles)
+ *  5. Descargada vs. agotada      6. Tarjetas de contacto
+ *  7. Pasos en vertical           8. Legales
+ *  9. Celular
+ */
+
+/* =========================================================
+   1. HERO DE PÁGINA
+   ========================================================= */
+.phero {
+	padding-block: clamp(40px, 6vw, 80px) clamp(40px, 6vw, 72px);
+}
+
+.phero h1 {
+	font-size: clamp(2.1rem, 5.2vw, 3.7rem);
+}
+
+/* Barra roja que se dibuja bajo el H1. */
+.phero h1::after {
+	content: "";
+	display: block;
+	width: 0;
+	height: 4px;
+	margin-top: 20px;
+	border-radius: 4px;
+	background: linear-gradient(90deg, var(--wp--preset--color--cta), var(--wp--custom--color--cta-light));
+	animation: urgencias-bar 1.1s 0.5s var(--wp--custom--ease) forwards;
+}
+
+@keyframes urgencias-bar {
+
+	to {
+		width: 88px;
+	}
+}
+
+.phero .lead {
+	color: var(--wp--custom--color--lead-hero);
+}
+
+.crumbs {
+	margin-bottom: 18px;
+	font-size: 0.86rem;
+	color: var(--wp--preset--color--muted);
+}
+
+.crumbs a {
+	color: inherit;
+}
+
+/* Píldora de localidad: pin en lugar del punto verde. */
+.status.is-local::before {
+	width: 16px;
+	height: 16px;
+	border-radius: 0;
+	background: var(--wp--preset--color--cta);
+	-webkit-mask: url(../icons/pin.svg) center / contain no-repeat;
+	mask: url(../icons/pin.svg) center / contain no-repeat;
+	animation: none;
+}
+
+/* Tarjeta «batería descargada» sobre la foto de Auxilio. */
+.charge.is-low::before {
+	background-image: linear-gradient(90deg, var(--wp--custom--color--charge), var(--wp--custom--color--charge));
+	animation: urgencias-recharge 5s 1s infinite;
+}
+
+@keyframes urgencias-recharge {
+
+	0%,
+	15% {
+		background-size: 8% calc(100% - 6px);
+		background-image: linear-gradient(90deg, var(--wp--preset--color--cta), var(--wp--preset--color--cta));
+	}
+
+	70%,
+	100% {
+		background-size: calc(100% - 6px) calc(100% - 6px);
+	}
+}
+
+/* =========================================================
+   2. LISTAS CON TILDE (y con alerta)
+   ========================================================= */
+.check {
+	display: grid;
+	gap: 12px;
+	margin: 0 0 1em;
+	padding: 0;
+	list-style: none;
+}
+
+.check li {
+	position: relative;
+	padding-left: 34px;
+}
+
+.check li::before,
+.check li::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 0;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+}
+
+.check li::before {
+	background: var(--wp--preset--color--brand-soft);
+}
+
+.check li::after {
+	background: var(--wp--preset--color--brand-light);
+	-webkit-mask: url(../icons/check.svg) center / 14px no-repeat;
+	mask: url(../icons/check.svg) center / 14px no-repeat;
+}
+
+.check.is-warn li::before {
+	background: color-mix(in srgb, var(--wp--preset--color--cta) 22%, var(--wp--preset--color--base));
+}
+
+.check.is-warn li::after {
+	background: var(--wp--custom--color--cta-light);
+	-webkit-mask-image: url(../icons/alert.svg);
+	mask-image: url(../icons/alert.svg);
+}
+
+/* =========================================================
+   3. CAJA LATERAL Y RESUMEN
+   ========================================================= */
+.asidebox {
+	padding: 26px;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--default);
+}
+
+.asidebox h3 {
+	font-size: 1.1rem;
+}
+
+.asidebox .wp-block-image {
+	margin-bottom: 18px;
+}
+
+.asidebox .wp-block-image img {
+	border-radius: 12px;
+}
+
+@media (min-width: 782px) {
+
+	.is-sticky {
+		position: sticky;
+		top: 96px;
+	}
+}
+
+/* Pares dato · valor como lista. */
+.kv {
+	display: grid;
+	gap: 10px;
+	margin: 0 0 20px;
+	padding: 0;
+	font-size: 0.95rem;
+	list-style: none;
+}
+
+.kv li {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: 8px;
+	border-bottom: 1px dashed var(--wp--preset--color--line);
+}
+
+.kv li span {
+	color: var(--wp--preset--color--muted);
+}
+
+.kv li strong {
+	text-align: right;
+}
+
+/* Tarjeta que es un enlace (resumen de servicios). */
+.card-link a {
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+}
+
+.card-link a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.card-link {
+	position: relative;
+}
+
+.card-link h3 {
+	margin: 0;
+	font-size: 1.1rem;
+}
+
+/* =========================================================
+   4. PREGUNTAS FRECUENTES (bloque Detalles)
+   ========================================================= */
+.faq {
+	display: grid;
+	gap: 12px;
+	max-width: 860px;
+}
+
+.faq .wp-block-details {
+	margin: 0;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 14px;
+	transition: border-color 0.3s;
+}
+
+.faq .wp-block-details[open] {
+	border-color: var(--wp--preset--color--cta);
+}
+
+.faq summary {
+	position: relative;
+	padding: 20px 60px 20px 22px;
+	font-family: var(--wp--preset--font-family--heading);
+	font-stretch: 108%;
+	font-weight: 700;
+	font-size: 1.05rem;
+	list-style: none;
+	cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.faq summary::before,
+.faq summary::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 22px;
+	width: 22px;
+	height: 22px;
+	margin-top: -11px;
+	border-radius: 50%;
+	transition: transform 0.3s var(--wp--custom--ease);
+}
+
+.faq summary::before {
+	background: var(--wp--preset--color--brand-soft);
+}
+
+.faq summary::after {
+	background: var(--wp--preset--color--brand-light);
+	-webkit-mask: url(../icons/plus.svg) center / 13px no-repeat;
+	mask: url(../icons/plus.svg) center / 13px no-repeat;
+}
+
+.faq [open] summary {
+	color: var(--wp--preset--color--white);
+}
+
+.faq [open] summary::after {
+	transform: rotate(45deg);
+}
+
+.faq .wp-block-details > :not(summary) {
+	margin: 0;
+	padding: 0 22px 20px;
+	color: var(--wp--preset--color--muted);
+}
+
+/* =========================================================
+   5. DESCARGADA VS. AGOTADA (Auxilio)
+   ========================================================= */
+.versus {
+	overflow: hidden;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--default);
+}
+
+.versus > .wp-block-column {
+	padding: clamp(22px, 3vw, 32px);
+}
+
+.versus > .wp-block-column + .wp-block-column {
+	background: color-mix(in srgb, var(--wp--preset--color--cta) 6%, var(--wp--preset--color--base));
+	border-left: 1px solid var(--wp--preset--color--line);
+}
+
+.meter {
+	height: 8px;
+	margin: 14px 0 18px;
+	overflow: hidden;
+	border-radius: 99px;
+	background: var(--wp--preset--color--line);
+}
+
+.meter::before {
+	content: "";
+	display: block;
+	width: 0;
+	height: 100%;
+	border-radius: inherit;
+	transition: width 1.4s var(--wp--custom--ease);
+}
+
+.meter.is-low::before {
+	background: var(--wp--custom--color--star);
+}
+
+.meter.is-dead::before {
+	background: var(--wp--preset--color--cta);
+}
+
+.is-in .meter.is-low::before {
+	width: 28%;
+}
+
+.is-in .meter.is-dead::before {
+	width: 6%;
+}
+
+/* =========================================================
+   6. TARJETAS DE CONTACTO
+   ========================================================= */
+.ccard {
+	margin: 0;
+}
+
+.ccard a {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	height: 100%;
+	padding: 26px;
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--default);
+	transition: transform 0.3s var(--wp--custom--ease), box-shadow 0.3s, background-color 0.3s;
+}
+
+.ccard a:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--wp--preset--shadow--card);
+	color: var(--wp--preset--color--contrast);
+}
+
+.ccard a::before {
+	content: "";
+	width: 26px;
+	height: 26px;
+	margin-bottom: 10px;
+	background: var(--wp--preset--color--brand-light);
+	-webkit-mask: var(--urgencias-icon) center / contain no-repeat;
+	mask: var(--urgencias-icon) center / contain no-repeat;
+}
+
+.ccard small {
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	opacity: 0.75;
+}
+
+.ccard strong {
+	font-family: var(--wp--preset--font-family--heading);
+	font-stretch: 115%;
+	font-size: 1.25rem;
+	word-break: break-word;
+}
+
+.ccard em {
+	font-style: normal;
+	color: var(--wp--preset--color--muted);
+}
+
+.ccard.is-main a {
+	background: var(--wp--preset--color--cta);
+	border-color: var(--wp--preset--color--cta);
+	color: var(--wp--preset--color--white);
+}
+
+.ccard.is-main a:hover {
+	background: var(--wp--preset--color--cta-hover);
+}
+
+.ccard.is-main a::before {
+	background: var(--wp--preset--color--white);
+}
+
+.ccard.is-main em {
+	color: var(--wp--preset--color--white);
+}
+
+/* =========================================================
+   7. PASOS EN VERTICAL (Auxilio tiene 4; localidades, columna angosta)
+   ========================================================= */
+.steps.is-vertical {
+	flex-direction: column;
+}
+
+.steps.is-vertical::before,
+.steps.is-vertical::after {
+	top: 28px;
+	bottom: 28px;
+	left: 27px;
+	right: auto;
+	width: 2px;
+	height: auto;
+}
+
+.steps.is-vertical::after {
+	height: 0;
+	background: linear-gradient(180deg, var(--wp--preset--color--brand), var(--wp--preset--color--cta));
+	transition: height 1.6s var(--wp--custom--ease);
+}
+
+.steps.is-vertical.is-in::after {
+	width: 2px;
+	height: calc(100% - 56px);
+}
+
+.steps.is-vertical .step {
+	padding-left: 76px;
+}
+
+.steps.is-vertical .step::before {
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+/* =========================================================
+   8. LEGALES
+   ========================================================= */
+.legal-title {
+	font-size: clamp(2rem, 4.4vw, 3rem);
+}
+
+.legal__body h2 {
+	margin-top: 2em;
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.legal__body table {
+	width: 100%;
+	font-size: 0.92rem;
+	border-collapse: collapse;
+}
+
+.legal__body th,
+.legal__body td {
+	padding: 10px 12px;
+	text-align: left;
+	border: 1px solid var(--wp--preset--color--line);
+}
+
+/* =========================================================
+   9. CELULAR
+   ========================================================= */
+@media (max-width: 781px) {
+
+	.versus > .wp-block-column + .wp-block-column {
+		border-top: 1px solid var(--wp--preset--color--line);
+		border-left: 0;
+	}
+
+	.phero {
+		padding-block: 22px 40px;
+	}
+
+	.phero h1 {
+		font-size: 2rem;
+	}
+
+	.crumbs {
+		margin-bottom: 12px;
+	}
+
+	.faq summary {
+		padding: 16px 52px 16px 16px;
+		font-size: 1rem;
+	}
+
+	.faq .wp-block-details > :not(summary) {
+		padding: 0 16px 16px;
+	}
+
+	.ccard a {
+		padding: 20px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.phero h1::after {
+		width: 88px;
+	}
+}
+
+/* Títulos H2 dentro de tarjetas (zonas, garantía, horario): tamaño de tarjeta. */
+.card > h2.wp-block-heading {
+	font-size: var(--wp--preset--font-size--large);
+}
+
+/* Formulario que abre WhatsApp (bloque del plugin urgencias-core). */
+.form-wa {
+	display: grid;
+	gap: 14px;
+}
+
+.form-wa p {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+}
+
+.form-wa label {
+	font-size: 0.92rem;
+	font-weight: 600;
+}
+
+.form-wa input,
+.form-wa select {
+	padding: 14px 16px;
+	font: inherit;
+	color: var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--base);
+	border: 1.5px solid var(--wp--preset--color--line);
+	border-radius: 12px;
+	transition: border-color 0.2s, background-color 0.2s;
+}
+
+.form-wa input:focus-visible,
+.form-wa select:focus-visible {
+	outline: 2px solid var(--wp--preset--color--brand-light);
+	outline-offset: 2px;
+	border-color: var(--wp--preset--color--brand);
+	background: var(--wp--preset--color--surface);
+}
+
+.form-wa__row {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 14px;
+}
+
+.form-wa button {
+	cursor: pointer;
+}
+
+@media (max-width: 480px) {
+
+	.form-wa__row {
+		grid-template-columns: 1fr;
+	}
+}

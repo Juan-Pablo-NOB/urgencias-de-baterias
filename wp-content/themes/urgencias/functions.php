@@ -19,7 +19,7 @@ require_once get_theme_file_path( 'inc/contacto.php' );
  */
 function urgencias_setup() {
 	add_theme_support( 'editor-styles' );
-	add_editor_style( array( 'assets/css/theme.css', 'assets/css/secciones.css' ) );
+	add_editor_style( array( 'assets/css/theme.css', 'assets/css/secciones.css', 'assets/css/paginas.css' ) );
 
 	// Los patrones del directorio de WordPress no siguen este sistema visual.
 	remove_theme_support( 'core-block-patterns' );
@@ -41,6 +41,13 @@ function urgencias_enqueue_assets() {
 		'urgencias-secciones',
 		get_theme_file_uri( 'assets/css/secciones.css' ),
 		array( 'urgencias' ),
+		URGENCIAS_VERSION
+	);
+
+	wp_enqueue_style(
+		'urgencias-paginas',
+		get_theme_file_uri( 'assets/css/paginas.css' ),
+		array( 'urgencias-secciones' ),
 		URGENCIAS_VERSION
 	);
 

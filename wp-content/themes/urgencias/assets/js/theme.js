@@ -47,7 +47,7 @@
 		} ).format( new Date() )
 	);
 	if ( hora < 8 || hora >= 23 ) {
-		document.querySelectorAll( '.status' ).forEach( ( el ) => {
+		document.querySelectorAll( '.status:not(.is-local)' ).forEach( ( el ) => {
 			el.classList.add( 'is-closed' );
 			el.textContent = 'Fuera de horario · llamanos igual';
 		} );

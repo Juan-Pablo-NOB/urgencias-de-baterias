@@ -149,6 +149,14 @@ li[class*="has-icon-"] {
 .has-icon-recycle { --urgencias-icon: url(../icons/recycle.svg); }
 .has-icon-card { --urgencias-icon: url(../icons/card.svg); }
 .has-icon-bolt { --urgencias-icon: url(../icons/bolt.svg); }
+.has-icon-check { --urgencias-icon: url(../icons/check.svg); }
+.has-icon-alert { --urgencias-icon: url(../icons/alert.svg); }
+.has-icon-battery { --urgencias-icon: url(../icons/battery.svg); }
+.has-icon-search { --urgencias-icon: url(../icons/search.svg); }
+.has-icon-building { --urgencias-icon: url(../icons/building.svg); }
+.has-icon-warn { --urgencias-icon: url(../icons/warn.svg); }
+.has-icon-tools { --urgencias-icon: url(../icons/tools.svg); }
+.has-icon-chat { --urgencias-icon: url(../icons/chat.svg); }
 
 /* =========================================================
    4. HEADER
