@@ -29,7 +29,8 @@ Traspaso del diseño aprobado al desarrollo en Code. Tema de bloques propio + pl
 
 ### Dato a confirmar con Leo antes de publicar
 
-- **Garantía de Sermat:** el sitio actual dice **18 meses**; la maqueta dice **12 meses** (en Servicios y en las 8 localidades). Va en el patrón sincronizado, así que se corrige en un solo lugar.
+- ~~Garantía de Sermat~~ → **confirmado: 12 meses**, como en la maqueta (17/12/2026).
+- ~~Dirección~~ → **confirmado: Colombia 835, Rosario**, la misma de la ficha de Google (17/12/2026).
 - **Enlaces oficiales de Moura, Sermat y Pioneiro** (opcional, marcado en la maqueta).
 
 ---
@@ -138,7 +139,7 @@ Los bloques repetidos se reemplazan por **patrones sincronizados cortos con over
 
 | Patrón | Reemplaza | Contenido (corto) | Override por página |
 |---|---|---|---|
-| **Confianza y garantía** | «Señales de que tu batería está por fallar» + «Por qué elegirnos en X» + «Baterías con garantía escrita y todos los medios de pago» | Tres líneas: Moura 18 meses · Sermat [confirmar] · Pioneiro 12 meses (EFB) · los 4 medios de pago · retiro y reciclaje. Enlace «Ver el detalle en Servicios» | Título («Garantía escrita en Funes») |
+| **Confianza y garantía** | «Señales de que tu batería está por fallar» + «Por qué elegirnos en X» + «Baterías con garantía escrita y todos los medios de pago» | Tres líneas: Moura 18 meses · Sermat 12 meses · Pioneiro 12 meses (EFB) · los 4 medios de pago · retiro y reciclaje. Enlace «Ver el detalle en Servicios» | Título («Garantía escrita en Funes») |
 | **Cómo trabajamos** | «Cómo trabajamos en X» (3 pasos idénticos) | Los 3 pasos | Paso 3 («Viajamos hasta Funes…») |
 | **CTA localidad** | «¿Necesitás baterías a domicilio en X?» | Texto + botones WhatsApp/Llamar | Título |
 
@@ -187,7 +188,7 @@ Resultado: cada localidad baja de ~9 bloques repetidos a 3 patrones sincronizado
 
 ### 6.1 Datos estructurados
 
-- **`AutomotiveBusiness`** en todas las páginas: `name` «Urgencias de Baterías», `telephone`, `email`, `url`, `logo`, `image`, `openingHoursSpecification` (lunes a domingo, 08:00–23:00), `paymentAccepted` («Tarjeta de crédito, Tarjeta de débito, Efectivo, Transferencia bancaria»), `areaServed` (Rosario + las 8 localidades como `City`), `sameAs` (Instagram, Facebook, Google Maps). Sin `address` visible: es empresa de área de servicio.
+- **`AutomotiveBusiness`** en todas las páginas: `name` «Urgencias de Baterías», `telephone`, `email`, `url`, `logo`, `image`, `openingHoursSpecification` (lunes a domingo, 08:00–23:00), `paymentAccepted` («Tarjeta de crédito, Tarjeta de débito, Efectivo, Transferencia bancaria»), `areaServed` (Rosario + las 8 localidades como `City`), `sameAs` (Instagram, Facebook, Google Maps). `address` con Colombia 835, Rosario (S2000, Santa Fe, AR), igual que en la ficha de Google y en el footer.
 - **`FAQPage`** generado automáticamente a partir de los bloques Detalles de cada página (resumen = pregunta, contenido = respuesta). Así no se carga la FAQ dos veces.
 - **`BreadcrumbList`** de dos niveles en las páginas internas.
 

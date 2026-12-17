@@ -11,7 +11,7 @@ La entrada más reciente arriba.
 - Footer de 4 columnas (2 en tablet), barra móvil WhatsApp + Llamar y WhatsApp flotante en escritorio.
 - Verificado en 1280, 768 y 375 px.
 
-**A confirmar:** el footer de la maqueta muestra la dirección «Colombia 835, Rosario». Si es la misma que la ficha de Google, va también en el schema (D-012).
+**Confirmado por el cliente:** garantía de Sermat 12 meses y dirección Colombia 835, Rosario, que va también en el schema (D-013).
 
 ## 17/12/2026 · Inicio del desarrollo
 - Repositorio público en GitHub.
@@ -30,7 +30,7 @@ La entrada más reciente arriba.
 - Plan de migración actualizado: [migracion.md](migracion.md).
 - Repositorio Git inicializado con README, CLAUDE.md y documentación.
 
-**Pendiente del cliente:** garantía de Sermat, scripts activos, enlaces oficiales de las marcas.
+**Pendiente del cliente:** scripts activos, enlaces oficiales de las marcas.
 **Pendiente propio:** logo recortado, favicon simplificado e imagen Open Graph (Canva).
 
 ## Noviembre 2026 · Estudio SEO, plan de migración y maqueta

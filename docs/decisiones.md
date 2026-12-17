@@ -4,9 +4,13 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ---
 
+## D-013 · Garantía de Sermat y dirección confirmadas (17/12/2026)
+**Decisión:** Sermat tiene 12 meses de garantía, como dice la maqueta (el sitio viejo decía 18). La dirección Colombia 835, Rosario se muestra en el footer y va en el schema `address`.
+**Motivo:** confirmado por el cliente. La dirección coincide con la ficha de Google, y el nombre, la dirección y el teléfono iguales en todos lados (NAP) suman al SEO local.
+
 ## D-012 · Menú del núcleo y datos de contacto centralizados (17/12/2026)
 **Decisión:** el header usa el bloque Navegación del núcleo (con su menú móvil y accesibilidad de teclado) en lugar de un menú propio en JS. Teléfono, WhatsApp, email, redes y dirección viven en `inc/contacto.php` y los patrones los leen de ahí.
-**Motivo:** menos código propio que mantener y un solo lugar para cambiar un dato de contacto. La dirección del footer se mantiene como en la maqueta; si coincide con la ficha de Google, se suma al schema.
+**Motivo:** menos código propio que mantener y un solo lugar para cambiar un dato de contacto. La dirección del footer se mantiene como en la maqueta (ver D-013).
 
 ## D-011 · Favicon simplificado (17/12/2026)
 **Contexto:** el escudo del logo tiene texto en arco y detalles que a 16–32 px se vuelven una mancha.
