@@ -2,6 +2,16 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Plugin: medición, cookies, datos estructurados y redirecciones
+- Scripts de Leo (GA4 `G-ZFBBB3CQZB` + GTM) tal como los entregó, precedidos por Consent Mode v2 en «denegado». Solo en producción (D-017).
+- Banner de cookies propio: Aceptar y Rechazar con el mismo peso, elección guardada 6 meses, accesible con teclado, arriba de la barra del celular. Enlace «Preferencias de cookies» en el footer para cambiar la elección.
+- Eventos `click_whatsapp` y `click_llamar` al dataLayer, con la página y dónde estaba el botón (header, barra o contenido).
+- JSON-LD: AutomotiveBusiness con dirección, horario, zonas, pagos, marcas y redes; BreadcrumbList; FAQPage armado solo a partir de los bloques Detalles de cada página.
+- Redirecciones 301 de `/auth/facebook/redirect` y `/auth/google/redirect` al inicio.
+- Probado: redirecciones con curl, JSON-LD parseado (Funes: 3 preguntas), scripts ausentes en local y correctos forzando producción, banner en el celular.
+
+**Pendiente:** títulos y descripciones para Google de cada página (estudio SEO, sección 4).
+
 ## 17/12/2026 · Páginas internas, localidades y formulario de WhatsApp
 - Sin botones de contacto ni barra móvil en legales y 404, a pedido del cliente (D-016).
 - 14 páginas cargadas desde el repo con `bin/seed-paginas.php` (D-015): Servicios, Auxilio, Contacto, las 8 localidades y las 3 legales. `bin/wp` usa el WP-CLI que trae LocalWP.

@@ -56,7 +56,7 @@ Sin constructores visuales, sin temas comerciales, sin jQuery en el front y con 
 ├── bin/                       ← PHP, Composer y WP-CLI de LocalWP + script que carga las páginas
 └── wp-content/
     ├── themes/urgencias/      ← tema de bloques (en desarrollo)
-    └── plugins/urgencias-core/← plugin del sitio (en desarrollo)
+    └── plugins/urgencias-core/← plugin: medición, cookies, schema, redirecciones, formulario
 ```
 
 ## Proceso

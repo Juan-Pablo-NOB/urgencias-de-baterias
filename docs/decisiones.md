@@ -4,6 +4,10 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ---
 
+## D-017 · Medición solo en producción y consentimiento antes que los scripts (17/12/2026)
+**Decisión:** los scripts de GA4 y GTM del cliente se imprimen solo cuando `wp_get_environment_type()` es `production` (en local y staging no cargan). Antes de ellos va el consentimiento por defecto en «denegado»; si la persona ya aceptó, se actualiza a «concedido» en el mismo paso. La verificación de Search Console por meta se conserva.
+**Motivo:** las pruebas no ensucian las estadísticas de Leo, y GA4 no deja cookies hasta que la persona elige (Consent Mode v2 avanzado: sigue midiendo sin cookies si rechaza).
+
 ## D-016 · Sin botones de contacto en legales ni en la 404 (17/12/2026)
 **Decisión:** las páginas legales y la de error 404 no llevan los botones de WhatsApp y Llamar, ni la barra fija del celular. El menú (con su botón de WhatsApp en escritorio) sigue igual.
 **Motivo:** pedido del cliente: son páginas de consulta o de error, no de venta.
