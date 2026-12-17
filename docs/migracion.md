@@ -10,11 +10,13 @@ Versión de trabajo del plan (el original es `PLAN-MIGRACION-URGENCIAS-DE-BATERI
 - [ ] Cuenta de Hostinger del titular del dominio + acceso compartido con rol Admin.
 
 ## Fase 1 · Desarrollo en local (diciembre a enero)
-- [ ] Sitio en LocalWP (`urgenciasdebaterias.local`).
-- [ ] Tema de bloques y plugin según [produccion.md](produccion.md), un commit por paso.
-- [ ] Contenido real, imágenes WebP, revisión de accesibilidad y móvil.
+- [x] Sitio en LocalWP (`urgencias-de-baterias.local`).
+- [x] Tema de bloques y plugin según [produccion.md](produccion.md), un commit por paso.
+- [x] Contenido real, imágenes WebP, revisión de accesibilidad y móvil. Sitio espejo de la maqueta (D-023), revisado por Juan Pablo el 17/12/2026.
 
 ## Fase 2 · Subida a Hostinger (mediados de enero)
+Paso a paso: [subida-hostinger.md](subida-hostinger.md). Paquetes: `bin/empaquetar`.
+
 - [ ] Nuevo sitio WordPress en el plan compartido, con dominio temporal.
 - [ ] Subir tema y plugin (zip) y el contenido.
 - [ ] Revisión en la URL temporal: páginas, formulario de WhatsApp, botones, móvil, PageSpeed, **banner de cookies (aceptar y rechazar), Tag Assistant (GTM y GA4) y Rich Results Test (schema)**.

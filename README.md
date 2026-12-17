@@ -2,7 +2,7 @@
 
 Rediseño completo de [urgenciasdebaterias.com](https://urgenciasdebaterias.com/), un servicio de venta, colocación y auxilio de baterías a domicilio en Rosario (Santa Fe, Argentina), y migración desde un constructor cerrado (DonWeb SitioSimple) a WordPress en Hostinger con **tema de bloques y plugin desarrollados desde cero**.
 
-> Estado: **en desarrollo** · diseño aprobado por el cliente (diciembre 2026) · lanzamiento previsto: febrero 2027.
+> Estado: **desarrollo terminado en local** (espejo de la maqueta aprobada, revisado en celular, tablet y escritorio) · siguiente paso: subida a Hostinger con URL temporal · lanzamiento previsto: febrero 2027.
 
 ---
 
@@ -49,13 +49,14 @@ Sin constructores visuales, sin temas comerciales, sin jQuery en el front y con 
 │   ├── produccion.md          ← sistema visual → theme.json, patrones, plantillas y plugin
 │   ├── decisiones.md          ← registro de decisiones técnicas y de producto
 │   ├── migracion.md           ← plan de migración DonWeb → Hostinger, paso a paso
+│   ├── subida-hostinger.md    ← cómo instalar tema, plugin y contenido en Hostinger
 │   └── bitacora.md            ← avance del proyecto, por fecha
 ├── Diseno/                    ← maqueta HTML aprobada (navegable)
 ├── Marca/                     ← logo y fotos del cliente
 ├── contenido/                 ← texto de las 14 páginas como código (bloques del núcleo)
-├── bin/                       ← PHP, Composer y WP-CLI de LocalWP + script que carga las páginas
+├── bin/                       ← PHP, Composer y WP-CLI de LocalWP, carga de páginas y empaquetado
 └── wp-content/
-    ├── themes/urgencias/      ← tema de bloques (en desarrollo)
+    ├── themes/urgencias/      ← tema de bloques
     └── plugins/urgencias-core/← plugin: medición, cookies, schema, redirecciones, formulario
 ```
 
@@ -65,7 +66,7 @@ Sin constructores visuales, sin temas comerciales, sin jQuery en el front y con 
 2. **Diseño** de la maqueta en HTML/CSS con el sistema visual (paleta del logo, Archivo + Figtree) y aprobación del cliente.
 3. **Paquete de producción** ([docs/produccion.md](docs/produccion.md)): traducción del diseño a `theme.json`, patrones de bloques y responsabilidades entre tema y plugin.
 4. **Desarrollo** en local con un commit por paso (ver el historial de Git).
-5. **Migración** con URL temporal, cambio de DNS a Cloudflare, SSL y transferencia del dominio ([docs/migracion.md](docs/migracion.md)).
+5. **Migración** con URL temporal, cambio de DNS a Cloudflare, SSL y transferencia del dominio ([docs/migracion.md](docs/migracion.md)). Los paquetes salen de Git con `bin/empaquetar` ([docs/subida-hostinger.md](docs/subida-hostinger.md)).
 
 ## Cómo correrlo en local
 

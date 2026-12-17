@@ -2,6 +2,13 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Preparación de la subida a Hostinger
+- Juan Pablo revisó el editor: ninguna página con bloques no válidos. Fase 1 cerrada.
+- `bin/empaquetar`: arma tema, plugin y contenido en `dist/` con `git archive` (solo lo commiteado; se niega si hay cambios sin commitear).
+- Las imágenes del contenido pasan a rutas relativas a la raíz: el mismo contenido sirve en local, en la URL temporal y en el dominio real.
+- Bug local corregido: la estructura de enlaces permanentes estaba guardada como `/C:/Program Files/Git/%postname%/` (Git Bash convierte los argumentos que empiezan con `/` en rutas de Windows). Las páginas andaban, las entradas no. Para pasarle rutas a WP-CLI desde Git Bash, mejor `bin/wp eval` con el valor dentro del PHP.
+- Guía [subida-hostinger.md](subida-hostinger.md). Probado: el seed corre desde el zip extraído en otra carpeta.
+
 ## 17/12/2026 · Menú del celular, CTA final y footer
 - Logo del header: ya no se deforma al cambiar el ancho. La fila flexible le sacaba ancho y mantenía el alto; ahora no se encoge (`flex: none`) y es siempre cuadrado. Medido de 320 a 1440 px.
 - Menú del celular compacto: los 13 renglones (hasta Contacto) entran en 375 × 667 sin que los tape la barra fija. Las reglas del tema perdían contra las de WordPress (el relleno salía en 0 y en 8/16 px); ahora van con `.site-header` delante.
