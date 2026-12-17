@@ -16,6 +16,8 @@ Las contraseñas (WordPress, SSH, base de datos) las elige y guarda el titular o
 ## Lo que aprendimos en la primera subida (17/12/2026)
 - Hostinger crea WordPress solo: usuario `admin` con contraseña al azar, tema «Ipsum» y cuatro plugins propios. Se entra con el botón **Panel de administración** de hPanel (sin contraseña), se crea un usuario propio y después `wp user delete 1 --reassign=<ID nuevo> --yes`.
 - El plan tiene `proc_open` deshabilitado: **`wp config` y `wp plugin delete` no funcionan**. El modo revisión se agrega editando `wp-config.php` (sed o Administrador de archivos) y los plugins se borran eliminando su carpeta después de desactivarlos.
+- Hostinger pone **el dominio temporal como título del sitio**: hay que cambiarlo (`wp option update blogname "Urgencias de Baterías"`), si no aparece en la pestaña y en Google.
+- En el dominio temporal Hostinger bloquea a Googlebot por `robots.txt`: la Prueba de resultados enriquecidos falla por URL. Se prueba pegando el código fuente (pestaña CÓDIGO).
 - Los plugins `hostinger-preview-domain` y `hostinger-auto-updates` son must-use: no se tocan.
 - Acceso SSH por llave (`~/.ssh/hostinger_urgencias`, alias `hostinger-urgencias` en `~/.ssh/config`). La llave privada nunca va al repo.
 
