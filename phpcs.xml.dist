@@ -2,8 +2,11 @@
 <ruleset name="Urgencias de Baterías">
 	<description>WordPress Coding Standards para el tema y el plugin.</description>
 
-	<!-- Tema y plugin propios (wp-content solo tiene código del proyecto). -->
+	<!-- Tema y plugin propios (wp-content solo tiene código del proyecto),
+	     contenido de las páginas y el script que lo carga. -->
 	<file>wp-content</file>
+	<file>contenido</file>
+	<file>bin/seed-paginas.php</file>
 
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
@@ -34,5 +37,10 @@
 				<element value="urgencias"/>
 			</property>
 		</properties>
+	</rule>
+
+	<!-- «editor.asset.php» es la convención de WordPress para dependencias de scripts. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>*.asset.php</exclude-pattern>
 	</rule>
 </ruleset>

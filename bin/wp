@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# WP-CLI con el PHP y la base de datos del sitio de LocalWP.
+# Uso: bin/wp option get home   ·   bin/wp eval-file bin/seed-paginas.php
+# El puerto de MySQL lo asigna LocalWP (pestaña Database del sitio): LOCAL_MYSQL_PORT lo cambia.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+PHAR="$HOME/AppData/Local/Programs/local/resources/extraResources/bin/wp-cli/wp-cli.phar"
+SITE="${LOCAL_WP_PATH:-$HOME/Local Sites/urgencias-de-bateras/app/public}"
+exec "$DIR/php" -d extension=mysqli -d mysqli.default_port="${LOCAL_MYSQL_PORT:-10011}" \
+  "$PHAR" --path="$SITE" "$@"
