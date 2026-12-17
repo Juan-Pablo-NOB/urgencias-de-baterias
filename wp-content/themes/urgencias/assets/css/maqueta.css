@@ -620,11 +620,11 @@ main h2.indice-titulo.wp-block-heading + .wp-block-group.is-layout-grid:has(> .c
    de la camioneta. En el celular queda como está. */
 @media (min-width: 861px) {
 
-	main .wp-block-columns.is-quienes > .wp-block-column:has(> figure.wp-block-image) {
+	main .wp-block-columns.is-quienes:not(.is-media) > .wp-block-column:has(> figure.wp-block-image):not(.hero__media) {
 		flex: 0 0 36% !important;
 	}
 
-	main .wp-block-columns.is-quienes > .wp-block-column > figure.wp-block-image img {
+	main .wp-block-columns.is-quienes:not(.is-media) > .wp-block-column:not(.hero__media) > figure.wp-block-image img {
 		aspect-ratio: 16 / 10 !important;
 		object-position: 60% 50%;
 	}
