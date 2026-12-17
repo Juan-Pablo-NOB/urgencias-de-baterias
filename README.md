@@ -52,6 +52,8 @@ Sin constructores visuales, sin temas comerciales, sin jQuery en el front y con 
 │   └── bitacora.md            ← avance del proyecto, por fecha
 ├── Diseno/                    ← maqueta HTML aprobada (navegable)
 ├── Marca/                     ← logo y fotos del cliente
+├── contenido/                 ← texto de las 14 páginas como código (bloques del núcleo)
+├── bin/                       ← PHP, Composer y WP-CLI de LocalWP + script que carga las páginas
 └── wp-content/
     ├── themes/urgencias/      ← tema de bloques (en desarrollo)
     └── plugins/urgencias-core/← plugin del sitio (en desarrollo)
@@ -76,6 +78,12 @@ Sin constructores visuales, sin temas comerciales, sin jQuery en el front y con 
    ```
 3. En el `wp-config.php` local, agregar `define( 'WP_DEVELOPMENT_MODE', 'theme' );` para que WordPress no cachee los patrones mientras se desarrolla.
 4. Activar el tema **Urgencias** y el plugin **Urgencias Core**.
+5. Cargar las páginas y los patrones sincronizados (crea solo lo que falta):
+   ```bash
+   bin/wp eval-file bin/seed-paginas.php             # crea
+   bin/wp eval-file bin/seed-paginas.php actualizar  # pisa con lo del repo
+   ```
+   `bin/wp` usa el WP-CLI de LocalWP; el puerto de MySQL del sitio se cambia con `LOCAL_MYSQL_PORT`.
 
 ### Calidad de código
 
@@ -83,7 +91,7 @@ Los scripts de `bin/` usan el PHP y el Composer que trae LocalWP, así que no ha
 
 ```bash
 bin/composer install      # instala PHPCS + WordPress Coding Standards
-bin/php vendor/bin/phpcs  # revisa el tema y el plugin
+bin/php vendor/bin/phpcs  # revisa tema, plugin y contenido
 bin/php vendor/bin/phpcbf # corrige lo automático
 ```
 

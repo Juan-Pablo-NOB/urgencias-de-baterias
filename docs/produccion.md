@@ -101,11 +101,11 @@ Desactivar `defaultPalette`, `defaultGradients`, `custom` (colores sueltos) y `c
 |---|---|
 | `parts/header.html` | Logo, Navegación (submenú «Localidades» con enlace personalizado `#`), botón WhatsApp. Sticky + desenfoque por CSS |
 | `parts/footer.html` | 4 columnas: marca + texto, páginas, localidades, contacto + redes (Instagram, Facebook, reseñas) + legales. Año dinámico (no fijo como hoy: «2025») |
-| `parts/barra-movil.html` | Barra fija inferior en móvil: WhatsApp (rojo) + Llamar (ghost). Se incluye en todas las plantillas |
+| `parts/barra-movil.html` | Barra fija inferior en móvil: WhatsApp (rojo) + Llamar (ghost). Va en todas las plantillas **menos legales y 404** (D-016) |
 | `templates/front-page.html` | Home |
 | `templates/page.html` | Páginas internas con hero de página + migas |
 | `templates/page-legal.html` | Legales: ancho de contenido, sin CTAs grandes |
-| `templates/404.html` | Mensaje breve + botones WhatsApp/Llamar + enlaces a Servicios y Contacto |
+| `templates/404.html` | Mensaje breve + enlaces a Inicio, Servicios y Contacto, **sin botones de contacto** (D-016) |
 | `templates/index.html` | Respaldo obligatorio |
 | `templates/single.html` / `archive.html` | Para el blog futuro (sección 6 del estudio SEO); se dejan mínimos ahora |
 

@@ -4,6 +4,15 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ---
 
+## D-016 · Sin botones de contacto en legales ni en la 404 (17/12/2026)
+**Decisión:** las páginas legales y la de error 404 no llevan los botones de WhatsApp y Llamar, ni la barra fija del celular. El menú (con su botón de WhatsApp en escritorio) sigue igual.
+**Motivo:** pedido del cliente: son páginas de consulta o de error, no de venta.
+
+## D-015 · El contenido de las páginas es código y se carga con un script (17/12/2026)
+**Contexto:** la Home vive en el tema (D-014), pero las otras 14 páginas tienen que ser páginas reales de WordPress para que Leo pueda editarlas.
+**Decisión:** el texto de cada página está en `contenido/*.php` (con ayudantes que escriben bloques del núcleo) y `bin/seed-paginas.php` lo carga con WP-CLI: crea las páginas y los 3 patrones sincronizados de las localidades, con anulaciones para el nombre de cada una (D-008). Sin `actualizar` nunca pisa una página existente. Las localidades se generaron a partir de la maqueta para copiar el texto exacto.
+**Motivo:** el contenido queda versionado y revisable en Git, el sitio se puede reconstruir desde cero en local o en Hostinger con un comando, y después de publicado se edita normalmente desde el editor.
+
 ## D-014 · La Home vive en el tema, no en la base de datos (17/12/2026)
 **Decisión:** la portada es la plantilla `templates/front-page.html`, compuesta por patrones de sección (`patterns/hero-home.php`, `marcas.php`, `resenas.php`…). Los datos de contacto y las URLs salen de PHP; el texto queda en bloques editables.
 **Motivo:** queda versionada en Git (el repo es parte del portfolio), se despliega con el tema sin exportar contenido, y sigue editable desde el Editor del sitio. Si el cliente la edita ahí, WordPress guarda su copia y el archivo queda como respaldo.

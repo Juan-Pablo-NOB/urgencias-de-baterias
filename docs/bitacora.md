@@ -2,6 +2,18 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Páginas internas, localidades y formulario de WhatsApp
+- Sin botones de contacto ni barra móvil en legales y 404, a pedido del cliente (D-016).
+- 14 páginas cargadas desde el repo con `bin/seed-paginas.php` (D-015): Servicios, Auxilio, Contacto, las 8 localidades y las 3 legales. `bin/wp` usa el WP-CLI que trae LocalWP.
+- Localidades: 3 patrones sincronizados (Cómo trabajamos, Garantía, CTA) con anulaciones; cada página cambia solo el título y el paso 3. Se sacaron de las localidades las preguntas genéricas (ahora están en Servicios) y se sumó una pregunta local por página.
+- Legales convertidas automáticamente de la maqueta a bloques (títulos, párrafos, listas y la tabla de cookies).
+- Plugin `urgencias-core` creado con su primer bloque: **formulario que abre WhatsApp** (bloque dinámico, JS sin dependencias, sin compilación). No guarda datos y manda el evento `form_whatsapp` al dataLayer.
+- Estilos nuevos en `paginas.css`: hero de página, migas, listas con tilde, caja lateral, preguntas frecuentes con el bloque Detalles, comparativa descargada/agotada, tarjetas de contacto.
+- PHPCS ahora revisa también `contenido/` y el script de carga: sin errores.
+- Verificado en 1024 y 375 px: un solo H1 por página, sin desbordes, anulaciones funcionando y formulario armando el mensaje exacto de la maqueta.
+
+**Pendiente:** abrir las páginas en el editor con sesión iniciada para confirmar que no hay avisos de bloque inválido.
+
 ## 17/12/2026 · Home
 - La Home es la plantilla `front-page.html` armada con 10 patrones de sección (D-014). Textos literales de la maqueta; reseñas reales de Google en bloques Cita.
 - Píldora de estado que pasa a «Fuera de horario · llamanos igual» fuera de 8 a 23 h, calculado con la hora de Argentina y no la del visitante.
