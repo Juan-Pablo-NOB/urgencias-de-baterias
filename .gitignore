@@ -1,0 +1,31 @@
+# --- Materiales privados del cliente (no van al repo público) ---
+# Plan de migración original: IDs de servicio y datos de cuentas
+PLAN-MIGRACION-*.pdf
+# Estudio SEO entregado al cliente
+Copy/
+# Capturas de reseñas con nombres de terceros (el texto ya está en la maqueta)
+Marca/ComentariosGoogle/
+# Scripts entregados por el cliente (se cargan desde el plugin)
+Marca/*script*.txt
+
+# --- Secretos y entorno ---
+.env
+*.env
+wp-config.php
+*.sql
+*.sql.gz
+auth.json
+
+# --- Dependencias y builds ---
+node_modules/
+vendor/
+build/
+*.zip
+
+# --- Sistema y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
