@@ -602,3 +602,15 @@ main figure.foto-440 {
 main figure.foto-440 img {
 	width: 100%;
 }
+
+/* CTA final: el título y el texto centrados en el ancho de la sección
+   (la regla general de títulos le sacaba el margin-inline: auto). */
+main .cta-final h2.wp-block-heading,
+main .cta-final p.lead {
+	margin-inline: auto;
+}
+
+/* Contacto: aire entre el título y las tarjetas. */
+main h2.indice-titulo.wp-block-heading + .wp-block-group.is-layout-grid:has(> .ccard) {
+	margin-top: var(--wp--preset--spacing--60);
+}

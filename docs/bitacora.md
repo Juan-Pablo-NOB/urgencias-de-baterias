@@ -2,6 +2,12 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Menú del celular, CTA final y footer
+- Menú del celular compacto: los 13 renglones (hasta Contacto) entran en 375 × 667 sin que los tape la barra fija. Las reglas del tema perdían contra las de WordPress (el relleno salía en 0 y en 8/16 px); ahora van con `.site-header` delante.
+- CTA final de las páginas internas centrado: la regla general de títulos de `maqueta.css` le sacaba el `margin-inline: auto` al H2 de 16 caracteres.
+- Footer: se quitó el enlace «Preferencias de cookies» (no era una página: reabría el banner). El banner sigue apareciendo hasta que la persona elige.
+- Contacto: aire (preset 60) entre el título y las tarjetas.
+
 ## 17/12/2026 · Espejo de la maqueta (D-023)
 - Capa `maqueta.css`: tamaños de letra, botones (54 px; 50 en el celular), márgenes de párrafo y de títulos, aire de secciones y cortes de pantalla iguales a la maqueta.
 - Hallazgo: la regla de WordPress que anula el margen de los párrafos (`:root :where(.is-layout-flow) > *`, especificidad 0,1,0) le ganaba a `main p` (0,0,2). Se resolvió con una regla de la misma fuerza en theme.css, que va después; las reglas de componente siguen pisándola.
