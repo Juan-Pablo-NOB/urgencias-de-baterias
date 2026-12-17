@@ -1,0 +1,47 @@
+# Plan de migración · DonWeb → Hostinger
+
+Versión de trabajo del plan (el original es `PLAN-MIGRACION-URGENCIAS-DE-BATERIAS.pdf`, privado). Se marca cada paso al completarlo.
+
+**Plazos duros:** SitioSimple vence el **28/02/2027** · el dominio vence en DonWeb el **03/03/2027**.
+**No dar de baja nada en DonWeb** hasta que el sitio funcione en Hostinger y el dominio esté transferido.
+
+## Fase 0 · Requisitos previos (diciembre 2026)
+- [ ] Respaldar textos, imágenes, datos de contacto y lista de URLs del sitio actual.
+- [ ] Cuenta de Hostinger del titular del dominio + acceso compartido con rol Admin.
+
+## Fase 1 · Desarrollo en local (diciembre a enero)
+- [ ] Sitio en LocalWP (`urgenciasdebaterias.local`).
+- [ ] Tema de bloques y plugin según [produccion.md](produccion.md), un commit por paso.
+- [ ] Contenido real, imágenes WebP, revisión de accesibilidad y móvil.
+
+## Fase 2 · Subida a Hostinger (mediados de enero)
+- [ ] Nuevo sitio WordPress en el plan compartido, con dominio temporal.
+- [ ] Subir tema y plugin (zip) y el contenido.
+- [ ] Revisión en la URL temporal: páginas, formulario de WhatsApp, botones, móvil, PageSpeed, **banner de cookies (aceptar y rechazar), Tag Assistant (GTM y GA4) y Rich Results Test (schema)**.
+
+## Fase 3 · Lanzamiento, cambio de DNS (primera semana de febrero)
+- [ ] Cloudflare: registro `A @` a la IP del hosting y `CNAME www`, ambos con proxy.
+- [ ] No copiar MX, SPF ni DKIM (no hay correo con el dominio).
+- [ ] **Revisar los TXT de verificación** de la zona de DonWeb (`google-site-verification` y otros) y copiarlos a Cloudflare. Recomendado: verificar Search Console como propiedad de dominio por TXT; la meta del sitio viejo se pierde con la migración.
+- [ ] Cambiar en DonWeb los nameservers a los de Cloudflare.
+- [ ] Verificar la propagación en dnschecker.org.
+- [ ] Hostinger: conectar el dominio real, SSL y HTTPS forzado. Cloudflare: SSL **Full (strict)**.
+- [ ] Redirecciones 301: solo `/auth/facebook/redirect` y `/auth/google/redirect` → `/` (el sitio viejo tenía una sola URL). Revisar en Search Console si hay otras URLs indexadas.
+- [ ] Revisión final con el dominio real, con y sin `www`.
+
+## Fase 4 · Transferencia del dominio (primera quincena de febrero, al menos 2 semanas antes del 03/03)
+- [ ] DonWeb: desactivar el bloqueo y pedir el código EPP (**no se guarda en el repo**).
+- [ ] Hostinger del titular: transferir el dominio con el código EPP.
+- [ ] Confirmar los correos de aprobación y esperar de 5 a 7 días.
+- [ ] Comprobar el dominio en la cuenta del titular, los nameservers sin cambios y la renovación automática.
+
+## Fase 5 · Cierre (finales de febrero)
+- [ ] No renovar SitioSimple ni el dominio en DonWeb.
+- [ ] Copias de seguridad en Hostinger, actualizaciones en WordPress y usuario Editor para el cliente.
+
+## Fuera del sitio (tareas del cliente)
+- [ ] Renombrar el Perfil de Empresa de Google de «GarriBat» a **Urgencias de Baterías**.
+- [ ] Mismo nombre y teléfono en Instagram, Facebook y directorios.
+
+## Riesgo compartido
+El hosting se comparte con otro sitio: mantener WordPress y plugins actualizados en los dos.

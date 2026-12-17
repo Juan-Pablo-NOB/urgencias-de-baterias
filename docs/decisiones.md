@@ -1,0 +1,44 @@
+# Registro de decisiones
+
+Cada entrada: contexto, decisión y motivo. La más reciente arriba.
+
+---
+
+## D-010 · Banner de cookies propio con Consent Mode v2 (17/12/2026)
+**Contexto:** el sitio usa GTM y GA4, y la maqueta tiene política de cookies.
+**Decisión:** banner propio en el plugin (Aceptar y Rechazar con el mismo peso), consentimiento `denied` por defecto y `update` al aceptar.
+**Motivo:** en Argentina (Ley 25.326) no hay una exigencia de banner como el RGPD, pero así la política es coherente y GA4 sigue midiendo con señales sin cookies. Un plugin como Complianz agrega peso y opciones que este sitio no necesita.
+
+## D-009 · Scripts de seguimiento tal como los entregó el cliente (17/12/2026)
+**Contexto:** el sitio actual carga dos GA4 (`G-ZFBBB3CQZB`, `G-9F0FPDSXQN`) y GTM (`GTM-MWG8GP4R`). El cliente entregó solo el primero y GTM, y no sabe cuáles están activos.
+**Decisión:** insertar los del cliente sin cambios, desde el plugin, con los IDs en un único archivo.
+**Motivo:** mantiene la medición igual que hoy. `G-9F0FPDSXQN` parece propio de la plataforma anterior. Si GTM también dispara GA4 hay doble conteo, pero ya ocurre en el sitio actual; se revisa con Tag Assistant cuando haya acceso a GTM.
+
+## D-008 · Contenido común de las localidades en patrones sincronizados (17/12/2026)
+**Contexto:** las 8 páginas de localidad repetían ~9 bloques casi idénticos; Google penaliza las páginas casi iguales.
+**Decisión:** 3 patrones sincronizados cortos (Confianza y garantía, Cómo trabajamos, CTA localidad) con anulaciones para el nombre de la localidad. Las FAQ genéricas pasan a Servicios y «Señales de falla» queda solo en Auxilio.
+**Motivo:** el texto propio de cada página pasa a ser mayoría y el contenido común se edita en un solo lugar.
+
+## D-007 · Se mantienen las 8 páginas de localidad (17/12/2026)
+**Motivo:** ningún competidor trabaja localidades (estudio SEO, sección 2). Cada página tiene un enfoque propio.
+
+## D-006 · Nombre único «Urgencias de Baterías» e Instagram @urgenciasde.baterias (17/12/2026)
+**Contexto:** la ficha de Google figura como «GarriBat» y la web enlazaba otra cuenta de Instagram.
+**Motivo:** la coherencia de nombre, teléfono y enlaces (NAP) pesa en el SEO local. El cambio de la ficha de Google lo hace el cliente.
+
+## D-005 · Tema de bloques y plugin propios (17/12/2026)
+**Contexto:** la maqueta tenía notas para Blocksy.
+**Decisión:** tema de bloques desde cero + plugin `urgencias-core`.
+**Motivo:** control total del código, sin dependencias comerciales, mejor rendimiento y funcionalidad que sobrevive a un cambio de tema.
+
+## D-004 · Formulario de contacto que abre WhatsApp (nov. 2026)
+**Motivo:** el cliente atiende por WhatsApp; el mensaje llega completo y no se guardan datos personales en el servidor.
+
+## D-003 · WhatsApp como CTA principal y rojo reservado (nov. 2026)
+**Motivo:** en un servicio de urgencias la conversión es el contacto inmediato; un solo color de alto contraste guía la vista al CTA.
+
+## D-002 · Fondo negro y paleta del logo (nov. 2026)
+**Motivo:** el negro es la identidad del sitio actual y el cliente quiere conservarla; turquesa y rojo salen del logo.
+
+## D-001 · Migración de DonWeb SitioSimple a WordPress en Hostinger (nov. 2026)
+**Motivo:** el constructor no exporta contenido, no permite separar páginas con SEO propio ni controlar el código. Plazo duro: vencimiento del plan el 28/02/2027.
