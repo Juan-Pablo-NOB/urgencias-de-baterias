@@ -2,6 +2,12 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Tercera revisión visual y auditoría de accesibilidad
+- Imágenes de las secciones imagen + texto más chicas y alineadas con el H2 (D-021).
+- Mismo espacio (preset 50) entre cada H2 y su párrafo o lista en todo el sitio; antes `.section-head > *` les sacaba el margen.
+- Menú: línea roja bajo la página activa. Los enlaces del menú son personalizados y WordPress no los marcaba: un filtro del tema compara la ruta y suma `current-menu-item` y `aria-current="page"`.
+- Auditoría con un script propio en las 16 URLs (contraste WCAG AA con el fondo real, letra mínima, un H1, orden de títulos, alt, enlaces y botones con nombre, campos con label, ids repetidos). Se corrigió: «Rosario y alrededores» (11,8 px → 12,8 px), «Se resuelve» en rojo (4,33:1 → rojo claro de la paleta) y el título de la ficha de llegada de las localidades (H3 → H2 con tamaño de H3). Resultado final: sin errores.
+
 ## 17/12/2026 · Segunda revisión visual
 - Header: el nombre del sitio también lleva al inicio. Favicon con el logo (D-020).
 - Home: columnas «Pasa / Complica / Se resuelve» con el mismo margen a cada lado de la línea; burbujas de localidades más chicas y separadas del párrafo; reseñas sin el margen derecho de más.

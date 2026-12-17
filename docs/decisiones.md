@@ -4,6 +4,10 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ---
 
+## D-021 · Imagen + texto: foto al 40 %, 5:4 y alineada con el H2 (17/12/2026)
+**Decisión:** en todas las secciones de imagen y texto (fuera de los héroes) la foto ocupa el 40 % del ancho, con proporción 5:4, y su borde superior coincide con el del H2. Para lograrlo, en escritorio el rótulo (eyebrow) sale de la columna y queda justo encima del H2. Se aplica por CSS a cualquier columna con imagen, así que vale también para las secciones nuevas.
+**Motivo:** pedido de Juan Pablo: las fotos quedaban enormes y arrancaban más arriba que el título.
+
 ## D-020 · Favicon con el logo completo (17/12/2026)
 **Decisión:** el favicon es el logo achicado (32, 180 y 192 px, generados con System.Drawing de Windows), no una versión simplificada. Si se carga un Ícono del sitio en Ajustes, WordPress usa ese.
 **Motivo:** pedido de Juan Pablo: aunque no se lea el texto, los colores y la forma del escudo identifican mejor la marca.
