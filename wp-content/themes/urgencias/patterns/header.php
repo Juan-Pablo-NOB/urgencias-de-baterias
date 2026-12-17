@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
 		<!-- /wp:image -->
 
 		<!-- wp:paragraph {"className":"brand__name"} -->
-		<p class="brand__name"><?php esc_html_e( 'Urgencias de Baterías', 'urgencias' ); ?><small><?php esc_html_e( 'Rosario y alrededores', 'urgencias' ); ?></small></p>
+		<p class="brand__name"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Urgencias de Baterías', 'urgencias' ); ?><small><?php esc_html_e( 'Rosario y alrededores', 'urgencias' ); ?></small></a></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

@@ -572,3 +572,47 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+/* =========================================================
+   Ajustes de la segunda revisión visual
+   ========================================================= */
+
+/* Hero con foto: la imagen arranca a la altura del H1 y termina con los
+   botones (las migas quedan arriba de las dos columnas). */
+.phero .is-media > .wp-block-column:last-child {
+	display: flex;
+}
+
+.phero .is-media figure.wp-block-image {
+	flex: 1;
+	margin: 0;
+}
+
+.phero .is-media figure.wp-block-image img {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: auto !important;
+	object-fit: cover;
+}
+
+@media (max-width: 781px) {
+
+	.phero .is-media figure.wp-block-image img {
+		aspect-ratio: 16 / 10 !important;
+	}
+}
+
+/* Contacto: redes una debajo de otra. */
+.chips.is-stacked {
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+/* Contacto: aire entre el título, las tarjetas y el formulario. */
+.ccard {
+	height: auto;
+}
+
+.is-layout-grid:has(> .ccard) {
+	margin-top: var(--wp--preset--spacing--60);
+}

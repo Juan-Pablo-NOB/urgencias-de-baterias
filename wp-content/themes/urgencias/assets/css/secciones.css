@@ -636,8 +636,9 @@ p.brandline::before {
 .chips {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 10px;
-	margin: 0;
+	gap: 10px 12px;
+	margin-inline: 0;
+	margin-bottom: 0;
 	padding: 0;
 	list-style: none;
 }
@@ -645,8 +646,9 @@ p.brandline::before {
 .chips a {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	padding: 11px 18px;
+	gap: 7px;
+	padding: 8px 15px;
+	font-size: 0.92rem;
 	background: var(--wp--preset--color--surface);
 	border: 1px solid var(--wp--preset--color--line);
 	border-radius: var(--wp--custom--radius--pill);
@@ -751,7 +753,7 @@ p.brandline::before {
 
 .review .wp-block-quote {
 	margin: 0;
-	padding: 0 40px 0 0;
+	padding: 0;
 	border: 0;
 	font-size: 1.06rem;
 	line-height: 1.55;
@@ -933,4 +935,30 @@ p.brandline::before {
 	.charge::before {
 		background-size: calc(100% - 6px) calc(100% - 6px);
 	}
+}
+
+/* Pasa / Complica / Se resuelve: el mismo margen a los dos lados de cada
+   línea divisoria. */
+@media (min-width: 782px) {
+
+	.pas.wp-block-columns {
+		column-gap: 0;
+	}
+
+	.pas > .wp-block-column {
+		padding-inline: clamp(20px, 2.5vw, 32px);
+	}
+
+	.pas > .wp-block-column:first-child {
+		padding-left: 0;
+	}
+
+	.pas > .wp-block-column:last-child {
+		padding-right: 0;
+	}
+}
+
+/* Burbujas de localidades: separadas del párrafo de arriba. */
+.lead + .chips {
+	margin-top: var(--wp--preset--spacing--50);
 }

@@ -429,23 +429,29 @@ function urgencias_b_hero( $miga, $h1, $lead, $lado = '', $extra = array() ) {
 		$extra
 	);
 
-	$texto  = urgencias_b_p( '<a href="/">Inicio</a> / ' . $miga, 'crumbs reveal' );
+	$migas  = urgencias_b_p( '<a href="/">Inicio</a> / ' . $miga, 'crumbs reveal' );
+	$foto   = false !== strpos( $lado, '<!-- wp:image' );
+	$texto  = $lado ? '' : $migas;
 	$texto .= $extra['antes'];
 	$texto .= urgencias_b_h( $h1, 1, 'reveal' );
 	$texto .= urgencias_b_p( $lead, 'lead reveal' );
 	$texto .= $extra['botones'];
 	$texto .= $extra['nota'] ? urgencias_b_p( $extra['nota'], 'hero__note reveal' ) : '';
 
+	$columnas = array( 'style' => array( 'spacing' => array( 'blockGap' => array( 'left' => 'clamp(28px, 5vw, 64px)' ) ) ) );
+	if ( $foto ) {
+		$columnas['className'] = 'is-media';
+	} else {
+		$columnas['verticalAlignment'] = 'bottom';
+	}
+
 	$inner = $lado
-		? urgencias_b_columnas(
+		? $migas . urgencias_b_columnas(
 			array(
-				urgencias_b_columna( $texto, array( 'width' => '57%' ) ),
+				urgencias_b_columna( $texto, array( 'width' => $foto ? '62%' : '57%' ) ),
 				urgencias_b_columna( $lado, array( 'className' => 'reveal reveal-d1' ) ),
 			),
-			array(
-				'verticalAlignment' => 'bottom',
-				'style'             => array( 'spacing' => array( 'blockGap' => array( 'left' => 'clamp(28px, 5vw, 64px)' ) ) ),
-			)
+			$columnas
 		)
 		: $texto;
 

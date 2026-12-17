@@ -80,16 +80,19 @@ function urgencias_preload_fonts() {
 add_action( 'wp_head', 'urgencias_preload_fonts', 1 );
 
 /**
- * Favicon SVG para navegadores modernos. El PNG 512 se carga como
- * Ícono del sitio desde el editor (Ajustes → General).
+ * Favicon: el logo completo, achicado. Aunque no se lea el texto, se
+ * reconocen sus colores y su forma. Si se carga un Ícono del sitio desde
+ * Ajustes → General, manda ese.
  */
-function urgencias_favicon_svg() {
-	printf(
-		'<link rel="icon" href="%s" type="image/svg+xml">' . "\n",
-		esc_url( get_theme_file_uri( 'assets/images/favicon.svg' ) )
-	);
+function urgencias_favicon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	printf( '<link rel="icon" href="%s" sizes="32x32" type="image/png">' . "\n", esc_url( get_theme_file_uri( 'assets/images/favicon-32.png' ) ) );
+	printf( '<link rel="icon" href="%s" sizes="192x192" type="image/png">' . "\n", esc_url( get_theme_file_uri( 'assets/images/icon-192.png' ) ) );
+	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/images/apple-touch-icon.png' ) ) );
 }
-add_action( 'wp_head', 'urgencias_favicon_svg', 2 );
+add_action( 'wp_head', 'urgencias_favicon', 2 );
 
 /**
  * Variaciones de estilo de bloques.

@@ -97,9 +97,14 @@ $urgencias_localidades = array(
 		<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php esc_html_e( 'Urgencias de Baterías', 'urgencias' ); ?></p>
 		<!-- /wp:paragraph -->
 
-		<!-- wp:paragraph -->
-		<p><a href="/politica-de-privacidad/"><?php esc_html_e( 'Política de privacidad', 'urgencias' ); ?></a> · <a href="/politica-de-cookies/"><?php esc_html_e( 'Política de cookies', 'urgencias' ); ?></a> · <a href="/terminos-y-condiciones/"><?php esc_html_e( 'Términos y condiciones', 'urgencias' ); ?></a> · <a href="/politica-de-cookies/" data-urgencias-cookies><?php esc_html_e( 'Preferencias de cookies', 'urgencias' ); ?></a></p>
-		<!-- /wp:paragraph -->
+		<!-- wp:list {"className":"footer-legal"} -->
+		<ul class="wp-block-list footer-legal">
+			<!-- wp:list-item --><li><a href="/politica-de-privacidad/"><?php esc_html_e( 'Política de privacidad', 'urgencias' ); ?></a></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><a href="/politica-de-cookies/"><?php esc_html_e( 'Política de cookies', 'urgencias' ); ?></a></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><a href="/terminos-y-condiciones/"><?php esc_html_e( 'Términos y condiciones', 'urgencias' ); ?></a></li><!-- /wp:list-item -->
+			<!-- wp:list-item --><li><a href="/politica-de-cookies/" data-urgencias-cookies><?php esc_html_e( 'Preferencias de cookies', 'urgencias' ); ?></a></li><!-- /wp:list-item -->
+		</ul>
+		<!-- /wp:list -->
 
 		<!-- wp:paragraph -->
 		<p><?php esc_html_e( 'Sitio desarrollado por', 'urgencias' ); ?> <a href="https://tuprofesiononline.com" rel="noopener">Tu Profesión Online</a></p>
