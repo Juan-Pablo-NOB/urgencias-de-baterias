@@ -2,14 +2,15 @@
  * Estilos que theme.json no cubre.
  * Regla: solo variables de theme.json (--wp--preset--* y --wp--custom--*),
  * nunca colores ni tamaños sueltos.
+ *
+ * 1. Base       2. Botones     3. Íconos
+ * 4. Header     5. Navegación  6. Footer
+ * 7. CTAs fijos 8. Movimiento reducido
  */
 
-/* Titulares: Archivo en ancho expandido, como la cartelería automotriz. */
-:where(h1, h2, h3, .wp-block-heading) {
-	font-stretch: var(--wp--custom--heading-stretch);
-	text-wrap: balance;
-}
-
+/* =========================================================
+   1. BASE
+   ========================================================= */
 :root {
 	color-scheme: dark;
 	-webkit-text-size-adjust: 100%;
@@ -19,6 +20,16 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
+/* Titulares: Archivo en ancho expandido, como la cartelería automotriz. */
+:where(h1, h2, h3, .wp-block-heading) {
+	font-stretch: var(--wp--custom--heading-stretch);
+	text-wrap: balance;
+}
+
+a {
+	text-underline-offset: 3px;
+}
+
 /* Foco visible en todo el sitio (WCAG 2.4.7). */
 :focus-visible {
 	outline: 3px solid var(--wp--preset--color--brand);
@@ -26,7 +37,411 @@ body {
 	border-radius: 4px;
 }
 
+.skip-link:focus {
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--base);
+}
+
+/* =========================================================
+   2. BOTONES
+   Primario = estilo por defecto (theme.json). Variaciones:
+   Contorno (ghost) y CTA con pulso (pulse).
+   ========================================================= */
+.wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6em;
+	min-height: 54px;
+	box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--wp--preset--color--cta) 65%, transparent);
+	transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--wp--custom--ease);
+}
+
+.wp-block-button__link:hover {
+	transform: translateY(-2px);
+}
+
+.is-style-ghost .wp-block-button__link {
+	background: transparent;
+	border-color: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--contrast);
+	box-shadow: none;
+}
+
+.is-style-ghost .wp-block-button__link:hover,
+.is-style-ghost .wp-block-button__link:focus-visible {
+	background: var(--wp--preset--color--white);
+	border-color: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--base);
+}
+
+.is-style-pulse .wp-block-button__link {
+	position: relative;
+}
+
+.is-style-pulse .wp-block-button__link::after {
+	content: "";
+	position: absolute;
+	inset: -2px;
+	border: 2px solid var(--wp--preset--color--cta);
+	border-radius: inherit;
+	opacity: 0;
+	animation: urgencias-ring 2.8s var(--wp--custom--ease) infinite;
+	pointer-events: none;
+}
+
+@keyframes urgencias-ring {
+
+	0% {
+		transform: scale(1);
+		opacity: 0.6;
+	}
+
+	70%,
+	100% {
+		transform: scale(1.18, 1.35);
+		opacity: 0;
+	}
+}
+
+/* Botón chico (header). */
+.is-size-sm .wp-block-button__link {
+	min-height: 42px;
+	padding: 0 1.1rem;
+	font-size: 0.92rem;
+}
+
+/* =========================================================
+   3. ÍCONOS
+   Clase «has-icon-{nombre}» en un botón o párrafo: el ícono se
+   dibuja con una máscara y toma el color del texto.
+   ========================================================= */
+[class*="has-icon-"] .wp-block-button__link::before,
+p[class*="has-icon-"]::before,
+li[class*="has-icon-"]::before {
+	content: "";
+	flex: none;
+	width: 20px;
+	height: 20px;
+	background: currentcolor;
+	-webkit-mask: var(--urgencias-icon) center / contain no-repeat;
+	mask: var(--urgencias-icon) center / contain no-repeat;
+}
+
+p[class*="has-icon-"],
+li[class*="has-icon-"] {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+}
+
+.has-icon-whatsapp { --urgencias-icon: url(../icons/whatsapp.svg); }
+.has-icon-phone { --urgencias-icon: url(../icons/phone.svg); }
+.has-icon-mail { --urgencias-icon: url(../icons/mail.svg); }
+.has-icon-pin { --urgencias-icon: url(../icons/pin.svg); }
+.has-icon-clock { --urgencias-icon: url(../icons/clock.svg); }
+.has-icon-arrow { --urgencias-icon: url(../icons/arrow.svg); }
+.has-icon-instagram { --urgencias-icon: url(../icons/instagram.svg); }
+.has-icon-facebook { --urgencias-icon: url(../icons/facebook.svg); }
+
+/* =========================================================
+   4. HEADER
+   ========================================================= */
+.site-header {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 50;
+	border-bottom: 1px solid transparent;
+	transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* El desenfoque va en un pseudo-elemento: un backdrop-filter en el
+   header encerraría al menú móvil (position: fixed) dentro de él. */
+.site-header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: color-mix(in srgb, var(--wp--preset--color--base) 82%, transparent);
+	-webkit-backdrop-filter: saturate(1.4) blur(14px);
+	backdrop-filter: saturate(1.4) blur(14px);
+}
+
+.site-header.is-scrolled {
+	border-color: var(--wp--preset--color--line);
+	box-shadow: 0 6px 20px -14px rgb(0 0 0 / 0.8);
+}
+
+.site-header__in {
+	min-height: 76px;
+	transition: min-height 0.3s;
+}
+
+.site-header.is-scrolled .site-header__in {
+	min-height: 64px;
+}
+
+.brand {
+	margin-right: auto;
+}
+
+.brand .wp-block-image img {
+	transition: transform 0.5s var(--wp--custom--ease);
+}
+
+.brand:hover .wp-block-image img {
+	transform: rotate(-8deg);
+}
+
+.brand__name {
+	font-family: var(--wp--preset--font-family--heading);
+	font-stretch: 120%;
+	font-weight: 800;
+	font-size: 1.02rem;
+	line-height: 1.05;
+}
+
+.brand__name small {
+	display: block;
+	font-family: var(--wp--preset--font-family--body);
+	font-stretch: 100%;
+	font-weight: 500;
+	font-size: 0.74rem;
+	color: var(--wp--preset--color--muted);
+}
+
+/* El WhatsApp del header se esconde en móvil: ahí está la barra fija. */
+@media (max-width: 979px) {
+
+	.site-header .wp-block-buttons {
+		display: none;
+	}
+
+	.brand .wp-block-image img {
+		width: 44px !important;
+		height: 44px !important;
+	}
+}
+
+/* =========================================================
+   5. NAVEGACIÓN
+   El bloque Navegación pasa a menú móvil a 600 px; la maqueta
+   lo hace a 980 px porque el menú de escritorio no entra antes.
+   ========================================================= */
+.site-header .wp-block-navigation-item__content {
+	padding: 10px 14px;
+	border-radius: var(--wp--custom--radius--pill);
+	text-decoration: none;
+}
+
+.site-header .wp-block-navigation .wp-block-navigation-item__content:hover,
+.site-header .wp-block-navigation .current-menu-item > .wp-block-navigation-item__content {
+	background: var(--wp--preset--color--brand-soft);
+	color: var(--wp--preset--color--brand-light);
+}
+
+.site-header .wp-block-navigation__submenu-container {
+	background: var(--wp--preset--color--surface) !important;
+	border: 1px solid var(--wp--preset--color--line) !important;
+	border-radius: 14px;
+	box-shadow: var(--wp--preset--shadow--card);
+	padding: 8px;
+}
+
+@media (min-width: 980px) {
+
+	.site-header .wp-block-navigation__submenu-container {
+		display: grid !important;
+		grid-template-columns: auto auto;
+		left: auto !important;
+		right: 0;
+	}
+
+	.site-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+		white-space: nowrap;
+		border-radius: 10px;
+	}
+}
+
+@media (min-width: 600px) and (max-width: 979px) {
+
+	.site-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.site-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
+
+/* Menú móvil (overlay del bloque Navegación). */
+.site-header .wp-block-navigation__responsive-container-open {
+	width: 46px;
+	height: 46px;
+	justify-content: center;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 50%;
+	background: var(--wp--preset--color--surface);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open {
+	padding: 22px clamp(18px, 4vw, 32px) 120px;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	align-items: stretch;
+	width: 100%;
+	gap: 0;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item:last-child {
+	border-bottom: 0;
+}
+
+/* «Localidades» no es una página: en el menú móvil es solo un rótulo. */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-submenu > .wp-block-navigation-item__content {
+	margin-top: 22px;
+	font-family: var(--wp--preset--font-family--body);
+	font-stretch: 100%;
+	font-size: var(--wp--preset--font-size--x-small);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--muted);
+	pointer-events: none;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	font-family: var(--wp--preset--font-family--heading);
+	font-stretch: 115%;
+	font-weight: 700;
+	font-size: 1.5rem;
+	padding: 10px 0;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	font-size: 1.15rem;
+	padding-left: 12px;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none;
+	padding: 0;
+}
+
+/* =========================================================
+   6. FOOTER
+   ========================================================= */
+.site-footer {
+	background: var(--wp--preset--color--base);
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.site-footer a {
+	text-decoration: none;
+	color: var(--wp--preset--color--contrast);
+}
+
+.site-footer a:hover {
+	color: var(--wp--preset--color--brand-light);
+}
+
+.site-footer ul {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+}
+
+.site-footer__bottom {
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+/* =========================================================
+   7. CTAs FIJOS
+   Escritorio: WhatsApp flotante. Móvil: barra con WhatsApp + Llamar.
+   ========================================================= */
+.cta-flotante {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 60;
+	display: grid;
+	place-items: center;
+	width: 62px;
+	height: 62px;
+	border-radius: 50%;
+	background: var(--wp--custom--color--whatsapp);
+	color: var(--wp--preset--color--white);
+	box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--wp--custom--color--whatsapp) 70%, transparent);
+	transition: transform 0.3s var(--wp--custom--ease);
+}
+
+.cta-flotante:hover {
+	transform: scale(1.08);
+	color: var(--wp--preset--color--white);
+}
+
+.cta-flotante::before {
+	content: "";
+	width: 30px;
+	height: 30px;
+	background: currentcolor;
+	-webkit-mask: url(../icons/whatsapp.svg) center / contain no-repeat;
+	mask: url(../icons/whatsapp.svg) center / contain no-repeat;
+}
+
+.wp-block-buttons.barra-movil {
+	display: none;
+}
+
+@media (max-width: 760px) {
+
+	.cta-flotante {
+		display: none;
+	}
+
+	.wp-block-buttons.barra-movil {
+		display: grid;
+		grid-template-columns: 1.35fr 1fr;
+		gap: 8px;
+		position: fixed;
+		inset: auto 0 0;
+		z-index: 60;
+		margin: 0;
+		padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+		background: color-mix(in srgb, var(--wp--preset--color--base) 92%, transparent);
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
+		border-top: 1px solid var(--wp--preset--color--line);
+	}
+
+	.wp-block-buttons.barra-movil .wp-block-button,
+	.barra-movil .wp-block-button__link {
+		width: 100%;
+	}
+
+	.barra-movil .wp-block-button__link {
+		min-height: 50px;
+		padding: 0 12px;
+		font-size: 0.95rem;
+	}
+
+	body {
+		padding-bottom: 72px;
+	}
+}
+
+/* =========================================================
+   8. MOVIMIENTO REDUCIDO
+   ========================================================= */
 @media (prefers-reduced-motion: reduce) {
+
 	*,
 	*::before,
 	*::after {
@@ -34,5 +449,17 @@ body {
 		animation-iteration-count: 1 !important;
 		scroll-behavior: auto !important;
 		transition-duration: 0.01ms !important;
+	}
+}
+
+/* Footer en dos columnas en tablet (el bloque Columnas apila todo bajo 782 px). */
+@media (min-width: 600px) and (max-width: 781px) {
+
+	.site-footer .wp-block-columns {
+		flex-wrap: wrap !important;
+	}
+
+	.site-footer .wp-block-column {
+		flex-basis: calc(50% - 18px) !important;
 	}
 }
