@@ -308,23 +308,45 @@ function urgencias_b_faq( $preguntas ) {
 /**
  * Reseña real de Google en una tarjeta.
  *
- * @param string $texto Texto literal de la reseña (sin comillas).
- * @param string $autor Nombre como figura en Google.
+ * @param string $texto   Texto literal de la reseña (sin comillas).
+ * @param string $autor   Nombre como figura en Google.
+ * @param string $eyebrow Antetítulo dentro de la tarjeta (opcional).
+ * @param string $cierre  Bloques al final de la tarjeta (opcional).
  * @return string
  */
-function urgencias_b_resena( $texto, $autor ) {
-	$inner  = urgencias_b(
-		'paragraph',
-		array( 'className' => 'stars' ),
-		'<p class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>'
-	);
+function urgencias_b_resena( $texto, $autor, $eyebrow = '', $cierre = '' ) {
+	$inner  = $eyebrow ? urgencias_b_p( esc_html( $eyebrow ), 'eyebrow' ) : '';
 	$inner .= urgencias_b(
 		'quote',
 		array(),
-		"<blockquote class=\"wp-block-quote\">\n" . urgencias_b_p( '«' . $texto . '»' ) . '<cite><strong>' . esc_html( $autor ) . '</strong>Reseña en Google</cite></blockquote>'
+		"<blockquote class=\"wp-block-quote\">\n" . urgencias_b_p( '«' . $texto . '»' ) . '</blockquote>'
 	);
+	$inner .= urgencias_b_resena_pie( $autor ) . $cierre;
 
 	return urgencias_b_grupo( $inner, array( 'className' => 'card review reveal' ) );
+}
+
+/**
+ * Pie de la reseña: inicial en un círculo, nombre y origen.
+ *
+ * @param string $autor Nombre como figura en Google.
+ * @return string
+ */
+function urgencias_b_resena_pie( $autor ) {
+	$inner  = urgencias_b(
+		'paragraph',
+		array( 'className' => 'avatar' ),
+		'<p class="avatar" aria-hidden="true">' . esc_html( mb_substr( $autor, 0, 1 ) ) . '</p>'
+	);
+	$inner .= urgencias_b_p( '<strong>' . esc_html( $autor ) . '</strong>Reseña en Google' );
+
+	return urgencias_b_grupo(
+		$inner,
+		array(
+			'tagName'   => 'footer',
+			'className' => 'review__pie',
+		)
+	);
 }
 
 /**
@@ -334,18 +356,29 @@ function urgencias_b_resena( $texto, $autor ) {
  * @param string $titulo Título.
  * @param string $texto  Texto (HTML en línea).
  * @param int    $nivel  Nivel del título.
+ * @param array  $extra  Opcionales: clase (del grupo), titulo (clase del título),
+ *                       texto (clase del párrafo).
  * @return string
  */
-function urgencias_b_tarjeta( $icono, $titulo, $texto, $nivel = 3 ) {
+function urgencias_b_tarjeta( $icono, $titulo, $texto, $nivel = 3, $extra = array() ) {
+	$extra = wp_parse_args(
+		$extra,
+		array(
+			'clase'  => 'card reveal',
+			'titulo' => '',
+			'texto'  => 'muted',
+		)
+	);
+
 	$inner  = urgencias_b(
 		'paragraph',
 		array( 'className' => 'ico has-icon-' . $icono ),
 		'<p class="ico has-icon-' . esc_attr( $icono ) . '" aria-hidden="true"></p>'
 	);
-	$inner .= urgencias_b_h( $titulo, $nivel );
-	$inner .= urgencias_b_p( $texto, 'muted' );
+	$inner .= urgencias_b_h( $titulo, $nivel, $extra['titulo'] );
+	$inner .= urgencias_b_p( $texto, $extra['texto'] );
 
-	return urgencias_b_grupo( $inner, array( 'className' => 'card reveal' ) );
+	return urgencias_b_grupo( $inner, array( 'className' => $extra['clase'] ) );
 }
 
 /**

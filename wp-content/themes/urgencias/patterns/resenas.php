@@ -39,16 +39,19 @@ $urgencias_resenas = array(
 			<?php foreach ( $urgencias_resenas as $urgencias_i => $urgencias_resena ) : ?>
 			<!-- wp:group {"className":"card review reveal reveal-d<?php echo (int) $urgencias_i; ?>","layout":{"type":"default"}} -->
 			<div class="wp-block-group card review reveal reveal-d<?php echo (int) $urgencias_i; ?>">
-				<!-- wp:paragraph {"className":"stars"} -->
-				<p class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
-				<!-- /wp:paragraph -->
-
 				<!-- wp:quote -->
 				<blockquote class="wp-block-quote">
 					<!-- wp:paragraph --><p>«<?php echo esc_html( $urgencias_resena[1] ); ?>»</p><!-- /wp:paragraph -->
-					<cite><strong><?php echo esc_html( $urgencias_resena[0] ); ?></strong>Reseña en Google</cite>
 				</blockquote>
 				<!-- /wp:quote -->
+
+				<!-- wp:group {"tagName":"footer","className":"review__pie","layout":{"type":"default"}} -->
+				<footer class="wp-block-group review__pie">
+					<!-- wp:paragraph {"className":"avatar"} --><p class="avatar" aria-hidden="true"><?php echo esc_html( mb_substr( $urgencias_resena[0], 0, 1 ) ); ?></p><!-- /wp:paragraph -->
+
+					<!-- wp:paragraph --><p><strong><?php echo esc_html( $urgencias_resena[0] ); ?></strong>Reseña en Google</p><!-- /wp:paragraph -->
+				</footer>
+				<!-- /wp:group -->
 			</div>
 			<!-- /wp:group -->
 			<?php endforeach; ?>

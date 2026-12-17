@@ -63,6 +63,13 @@ function urgencias_enqueue_assets() {
 		urgencias_version( 'assets/css/paginas.css' )
 	);
 
+	wp_enqueue_style(
+		'urgencias-maqueta',
+		get_theme_file_uri( 'assets/css/maqueta.css' ),
+		array( 'urgencias-paginas' ),
+		urgencias_version( 'assets/css/maqueta.css' )
+	);
+
 	wp_enqueue_script(
 		'urgencias',
 		get_theme_file_uri( 'assets/js/theme.js' ),

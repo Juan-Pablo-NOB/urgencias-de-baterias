@@ -2,6 +2,14 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Espejo de la maqueta (D-023)
+- Capa `maqueta.css`: tamaños de letra, botones (54 px; 50 en el celular), márgenes de párrafo y de títulos, aire de secciones y cortes de pantalla iguales a la maqueta.
+- Hallazgo: la regla de WordPress que anula el margen de los párrafos (`:root :where(.is-layout-flow) > *`, especificidad 0,1,0) le ganaba a `main p` (0,0,2). Se resolvió con una regla de la misma fuerza en theme.css, que va después; las reglas de componente siguen pisándola.
+- Localidades rearmadas en el orden de la maqueta: Señales + Cómo trabajamos, Zonas, Por qué elegirnos + Garantía con reseña, 5 preguntas. Nuevos patrones sincronizados «Señales» y «Por qué elegirnos»; se quitó la tercera pregunta inventada de cada localidad.
+- Reseñas con la inicial en un círculo, nombre y «Reseña en Google», como la maqueta.
+- Servicios, Auxilio y Contacto: fondos alternados y aire de sección como la maqueta, foto del hero con su proporción en el celular, nota de horario en Auxilio, tarjetas de contacto con ícono en caja, formulario con los tamaños de la maqueta, redes en fila.
+- Medición final (alto de cada sección, sitio frente a maqueta): en 375 y 768 px, todas las páginas a menos de 5 px; en 1440 px, iguales salvo las secciones con las excepciones de D-023. Restan la nota «Opcional: enlaces oficiales…» de la maqueta (es una anotación de diseño) y un desborde de la foto de Contacto en la maqueta, que no se copia.
+
 ## 17/12/2026 · Alineación general, hero de la Home y celular
 - Regla de alineación en todo el sitio (D-022). Medido en Home, Servicios, Auxilio, Contacto y Funes a 1440 px: diferencia de 0 a 1 px entre el título y lo de al lado.
 - En los héroes de página, las migas quedan arriba y el rótulo o la píldora del H1 tiene su lugar debajo (18 px de separación).

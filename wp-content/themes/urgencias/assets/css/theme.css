@@ -8,6 +8,26 @@
  * 7. CTAs fijos 8. Movimiento reducido
  */
 
+/* Flujo de texto como la maqueta: sin la separación fija de WordPress
+   arriba de cada bloque (cada regla de componente puede pisarla). */
+:root :where(main .is-layout-flow, main .is-layout-constrained) > * {
+	margin-block-start: 0;
+}
+
+/* Párrafos con su margen de abajo (1em; 0.85em en el celular), con la misma
+   fuerza que la regla de WordPress que lo anula: como va después, gana, y
+   las reglas de componente que siguen (eyebrow, tarjetas…) lo siguen pisando. */
+:root :where(main .is-layout-flow, main .is-layout-constrained) > :where(p) {
+	margin-block-end: 1em;
+}
+
+@media (max-width: 600px) {
+
+	:root :where(main .is-layout-flow, main .is-layout-constrained) > :where(p) {
+		margin-block-end: 0.85em;
+	}
+}
+
 /* =========================================================
    1. BASE
    ========================================================= */
@@ -481,7 +501,7 @@ li[class*="has-icon-"] {
 }
 
 /* Footer en dos columnas en tablet (el bloque Columnas apila todo bajo 782 px). */
-@media (min-width: 600px) and (max-width: 781px) {
+@media (min-width: 600px) and (max-width: 900px) {
 
 	.site-footer .wp-block-columns {
 		flex-wrap: wrap !important;

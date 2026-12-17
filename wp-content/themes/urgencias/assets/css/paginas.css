@@ -154,7 +154,7 @@
 	border-radius: 12px;
 }
 
-@media (min-width: 782px) {
+@media (min-width: 861px) {
 
 	.is-sticky {
 		position: sticky;
@@ -206,7 +206,6 @@
 
 .card-link h3 {
 	margin: 0;
-	font-size: 1.1rem;
 }
 
 /* =========================================================
@@ -475,12 +474,15 @@
 /* =========================================================
    9. CELULAR
    ========================================================= */
-@media (max-width: 781px) {
+@media (max-width: 700px) {
 
 	.versus > .wp-block-column + .wp-block-column {
 		border-top: 1px solid var(--wp--preset--color--line);
 		border-left: 0;
 	}
+}
+
+@media (max-width: 600px) {
 
 	.phero {
 		padding-block: 22px 40px;
@@ -492,15 +494,6 @@
 
 	.crumbs {
 		margin-bottom: 12px;
-	}
-
-	.faq summary {
-		padding: 16px 52px 16px 16px;
-		font-size: 1rem;
-	}
-
-	.faq .wp-block-details > :not(summary) {
-		padding: 0 16px 16px;
 	}
 
 	.ccard a {
@@ -515,9 +508,13 @@
 	}
 }
 
-/* Títulos H2 dentro de tarjetas (zonas, garantía, horario): tamaño de tarjeta. */
+/* Títulos H2 con tamaño de tarjeta (zonas, horario, garantía y pagos). */
 .card > h2.wp-block-heading {
 	font-size: var(--wp--preset--font-size--large);
+}
+
+main h2.garantia-titulo.wp-block-heading {
+	font-size: 1.6rem;
 }
 
 /* Formulario que abre WhatsApp (bloque del plugin urgencias-core). */
@@ -558,7 +555,7 @@
 
 .form-wa__row {
 	display: grid;
-	grid-template-columns: 2fr 1fr;
+	grid-template-columns: 1fr 1fr;
 	gap: 14px;
 }
 
@@ -577,35 +574,26 @@
    Ajustes de la segunda revisión visual
    ========================================================= */
 
-/* Hero con foto: la imagen arranca a la altura del H1 y termina con los
-   botones (las migas quedan arriba de las dos columnas). */
-.phero .is-media > .wp-block-column:last-child {
-	display: flex;
-}
+/* Hero con foto: en escritorio la imagen arranca a la altura del H1 y
+   termina con los botones (las migas quedan arriba de las dos columnas).
+   En el celular cada foto conserva la proporción de la maqueta. */
+@media (min-width: 861px) {
 
-.phero .is-media figure.wp-block-image {
-	flex: 1;
-	margin: 0;
-}
+	.phero .is-media > .wp-block-column:last-child {
+		display: flex;
+	}
 
-.phero .is-media figure.wp-block-image img {
-	width: 100%;
-	height: 100%;
-	aspect-ratio: auto !important;
-	object-fit: cover;
-}
-
-@media (max-width: 781px) {
+	.phero .is-media figure.wp-block-image {
+		flex: 1;
+		margin: 0;
+	}
 
 	.phero .is-media figure.wp-block-image img {
-		aspect-ratio: 16 / 10 !important;
+		width: 100%;
+		height: 100%;
+		aspect-ratio: auto !important;
+		object-fit: cover;
 	}
-}
-
-/* Contacto: redes una debajo de otra. */
-.chips.is-stacked {
-	flex-direction: column;
-	align-items: flex-start;
 }
 
 /* Contacto: aire entre el título, las tarjetas y el formulario. */
@@ -618,14 +606,13 @@
 }
 
 /* Título de la ficha de llegada: es H2 (sigue al H1) con tamaño de H3. */
-.phero h2.ficha-titulo {
-	margin-top: var(--wp--preset--spacing--40);
-	font-size: var(--wp--preset--font-size--large);
+.phero .ficha-titulo + p.muted {
+	font-size: 0.95rem;
 }
 
 /* Hero de página: las migas van arriba y el rótulo o la píldora del H1
    (que sale de la columna por la regla de alineación) necesita su lugar. */
-@media (min-width: 782px) {
+@media (min-width: 861px) {
 
 	.phero .crumbs + .wp-block-columns:has(> .wp-block-column > .status:first-child) {
 		margin-top: calc(38px + 1rem + 18px) !important;
@@ -634,4 +621,50 @@
 	.phero .crumbs + .wp-block-columns:has(> .wp-block-column > .eyebrow:first-child) {
 		margin-top: calc(1.6em + 1rem + 18px) !important;
 	}
+}
+
+/* =========================================================
+   Localidades · estructura de la maqueta
+   ========================================================= */
+
+/* Dos columnas iguales que arrancan arriba (Señales + Cómo trabajamos,
+   Por qué elegirnos + Garantía). */
+.wp-block-columns.is-split {
+	align-items: flex-start !important;
+	column-gap: clamp(28px, 5vw, 72px) !important;
+}
+
+/* Zonas: dos tarjetas lado a lado, una debajo de la otra en el celular. */
+.zonas {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: clamp(16px, 2.4vw, 24px);
+}
+
+@media (max-width: 620px) {
+
+	.zonas {
+		grid-template-columns: 1fr;
+	}
+}
+
+main h2.zona-titulo.wp-block-heading {
+	font-size: 1.5rem;
+}
+
+/* Por qué elegirnos: dos tarjetas apiladas. */
+.por-que__grilla {
+	display: grid;
+	gap: 14px;
+	margin-top: 22px;
+}
+
+/* Reseña debajo de la garantía, con su enlace adentro. */
+.garantia + .review {
+	margin-top: 24px;
+}
+
+.review .link-arrow a {
+	font-weight: 700;
+	text-decoration: none;
 }

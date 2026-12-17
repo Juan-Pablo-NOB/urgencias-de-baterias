@@ -6,8 +6,9 @@
  * preguntas locales) y usa 3 patrones sincronizados para lo común (D-008):
  * «Cómo trabajamos», «Garantía y medios de pago» y «CTA de localidad».
  *
- * Los textos salen de la maqueta aprobada. La tercera pregunta frecuente de
- * cada página es nueva y repite, como pregunta, el consejo de su caja de zona.
+ * Los textos salen de la maqueta aprobada, igual que el orden de las
+ * secciones. Las dos primeras preguntas son propias; las otras tres se
+ * repiten con el nombre de la localidad.
  *
  * @package Urgencias
  */
@@ -40,7 +41,6 @@ function urgencias_localidades_datos() {
 			'faq'               => array(
 				array( '¿Pueden ir al estacionamiento de mi trabajo?', 'Sí. Vamos a donde esté el auto, siempre que podamos ingresar. Avisá en la entrada y mandanos la ubicación por WhatsApp.' ),
 				array( '¿Cuánto cuesta el traslado hasta Alvear?', 'Consultanos por WhatsApp con tu ubicación: te pasamos el costo antes de salir, sin sorpresas.' ),
-				array( '¿Asesoran a empresas con varios vehículos?', 'Sí. Si tu empresa tiene varios vehículos, te asesoramos para el recambio de baterías. Si el auto quedó dentro de la empresa, avisá en la entrada que vamos a ir, así el ingreso es rápido.' ),
 			),
 		),
 		'capitan-bermudez'        => array(
@@ -62,7 +62,6 @@ function urgencias_localidades_datos() {
 			'faq'               => array(
 				array( '¿Qué batería lleva mi pickup o mi camioneta?', 'Depende de la marca, el modelo, el año y el motor. Con esos datos, o con una foto de la batería actual, te decimos cuál corresponde y qué opciones hay en Moura y otras marcas líderes.' ),
 				array( '¿Cuánto cuesta el traslado hasta Capitán Bermúdez?', 'Consultanos por WhatsApp con tu ubicación: te pasamos el costo antes de salir, sin sorpresas.' ),
-				array( 'Me quedé en un acceso o en una ruta cercana, ¿llegan?', 'Sí. Vamos también a rutas y autopistas cercanas. Mandanos la ubicación exacta desde WhatsApp.' ),
 			),
 		),
 		'funes'                   => array(
@@ -84,7 +83,6 @@ function urgencias_localidades_datos() {
 			'faq'               => array(
 				array( 'Mi auto estuvo parado todo el fin de semana y no arranca, ¿hay que cambiar la batería?', 'No necesariamente. Puede estar descargada y recuperarse con una asistencia para el arranque. La medimos en el lugar y te decimos si alcanza o si conviene el cambio.' ),
 				array( '¿Cuánto cuesta el traslado hasta Funes?', 'Consultanos por WhatsApp con tu ubicación: te pasamos el costo antes de salir, sin sorpresas.' ),
-				array( 'Estoy en un barrio cerrado, ¿pueden entrar?', 'Sí. Avisá en la guardia que vamos a ir y decinos el nombre del barrio cuando nos escribas, así no perdemos tiempo en el ingreso.' ),
 			),
 		),
 		'granadero-baigorria'     => array(
@@ -106,7 +104,6 @@ function urgencias_localidades_datos() {
 			'faq'               => array(
 				array( 'Mi batería tiene cuatro años y todavía arranca, ¿la cambio?', 'Si no da señales, podés esperar, pero ya está cerca del final de su vida útil. Te conviene medirla antes del invierno, que es cuando más fallan las baterías.' ),
 				array( '¿Cuánto cuesta el traslado hasta Granadero Baigorria?', 'Consultanos por WhatsApp con tu ubicación: te pasamos el costo antes de salir, sin sorpresas.' ),
-				array( '¿Qué datos les mando para que lleguen con la batería correcta?', 'Marca, modelo, año y motor del auto, tu ubicación exacta y, si podés, una foto de la batería actual. Con eso llegamos con la batería correcta y no perdés tiempo.' ),
 			),
 		),
 		'ibarlucea'               => array(
@@ -128,7 +125,6 @@ function urgencias_localidades_datos() {
 			'faq'               => array(
 				array( 'Estoy en una quinta sin dirección exacta, ¿cómo los guío?', 'Compartí la ubicación desde WhatsApp: con eso llegamos. Si hace falta, te llamamos antes de entrar al camino.' ),
 				array( '¿Cuánto cuesta el traslado hasta Ibarlucea?', 'Consultanos por WhatsApp con tu ubicación: te pasamos el costo antes de salir, sin sorpresas.' ),
-				array( 'Estoy en un barrio privado, ¿pueden entrar?', 'Sí. Avisá en la guardia que vamos a ir y decinos el nombre del barrio cuando nos escribas, así no perdemos tiempo en el ingreso.' ),
 			),
 		),
 		'pueblo-esther'           => array(
@@ -150,7 +146,6 @@ function urgencias_localidades_datos() {
 			'faq'               => array(
 				array( '¿Llevan baterías para lanchas y embarcaciones?', 'Sí. Además de autos, pickups, SUV, utilitarios y camionetas, llevamos baterías para embarcaciones. Contanos qué tenés y te decimos cuál corresponde.' ),
 				array( '¿Cuánto cuesta el traslado hasta Pueblo Esther?', 'Consultanos por WhatsApp con tu ubicación: te pasamos el costo antes de salir, sin sorpresas.' ),
-				array( 'Estoy en la costa, sobre un camino sin numeración, ¿cómo los encuentro?', 'Mandanos la ubicación desde WhatsApp. Así llegamos sin vueltas.' ),
 			),
 		),
 		'roldan'                  => array(
@@ -172,7 +167,6 @@ function urgencias_localidades_datos() {
 			'faq'               => array(
 				array( '¿Pueden hacer el cambio temprano, antes de que salga para Rosario?', 'Sí. Atendemos desde las 8 de la mañana, todos los días. Escribinos la noche anterior o temprano y coordinamos el horario por WhatsApp.' ),
 				array( '¿Cuánto cuesta el traslado hasta Roldán?', 'Consultanos por WhatsApp con tu ubicación: te pasamos el costo antes de salir, sin sorpresas.' ),
-				array( 'Me quedé en la autopista, ¿llegan?', 'Sí. Vamos también a rutas y autopistas cercanas. Mandanos la ubicación exacta desde WhatsApp.' ),
 			),
 		),
 		'villa-gobernador-galvez' => array(
@@ -194,7 +188,6 @@ function urgencias_localidades_datos() {
 			'faq'               => array(
 				array( '¿Llevan baterías para camionetas y utilitarios?', 'Sí. Llevamos baterías para autos, pickups, SUV, utilitarios, camionetas y embarcaciones, en Moura y otras marcas líderes.' ),
 				array( '¿Cuánto cuesta el traslado hasta Villa Gobernador Gálvez?', 'Consultanos por WhatsApp con tu ubicación: te pasamos el costo antes de salir, sin sorpresas.' ),
-				array( '¿Asesoran a empresas con flotas?', 'Sí. Si tenés una empresa en Villa Gobernador Gálvez con varios vehículos, podemos asesorarte para el recambio de baterías de toda la flota.' ),
 			),
 		),
 	);
@@ -212,19 +205,8 @@ function urgencias_contenido_localidad( $slug, $refs ) {
 	$nombre = $d['nombre'];
 	$msg    = 'Hola, necesito una batería. Mi auto es ... y estoy en ' . $nombre . '.';
 
-	$sin_arriba = array(
-		'style' => array(
-			'spacing' => array(
-				'padding' => array(
-					'top'    => '0',
-					'bottom' => 'var:preset|spacing|80',
-				),
-			),
-		),
-	);
-
 	// Hero con la ficha de llegada.
-	$ficha  = urgencias_b_imagen( 'tecnico-urgencias-de-baterias-rosario.webp', $d['hero_alt'], '16/9', 'is-lcp' );
+	$ficha  = urgencias_b_imagen( 'tecnico-urgencias-de-baterias-rosario.webp', $d['hero_alt'], '16/10', 'is-lcp' );
 	$ficha .= urgencias_b_h( $d['llegada_titulo'], 2, 'ficha-titulo' );
 	$ficha .= urgencias_b_p( $d['llegada_texto'], 'muted' );
 
@@ -259,14 +241,22 @@ function urgencias_contenido_localidad( $slug, $refs ) {
 		'is-style-night'
 	);
 
-	// Cómo trabajamos (sincronizado) + zonas.
-	$zonas = '';
-	foreach ( $d['zonas'] as $z ) {
-		$zonas .= urgencias_b_tarjeta( $z[0], $z[1], $z[2], 2 );
-	}
+	// Señales (sincronizado) + Cómo trabajamos (sincronizado).
 	$c .= urgencias_b_seccion(
 		urgencias_b_columnas(
 			array(
+				urgencias_b_columna(
+					urgencias_b(
+						'block',
+						array(
+							'ref'     => $refs['senales'],
+							'content' => array(
+								'Texto' => array( 'content' => 'Si notás alguna, coordinamos el <a href="/cambio-de-bateria-a-domicilio/">cambio de batería en ' . $nombre . '</a> antes de que te deje a pie. Si ya no arranca, hacemos el <a href="/auxilio-de-bateria-rosario/">auxilio de batería en ' . $nombre . '</a> en el lugar.' ),
+							),
+						)
+					),
+					array( 'className' => 'reveal' )
+				),
 				urgencias_b_columna(
 					urgencias_b(
 						'block',
@@ -278,48 +268,73 @@ function urgencias_contenido_localidad( $slug, $refs ) {
 							),
 						)
 					),
-					array( 'className' => 'reveal' )
+					array( 'className' => 'reveal reveal-d1' )
 				),
-				urgencias_b_columna( $zonas, array( 'className' => 'zonas' ) ),
 			),
-			array( 'style' => array( 'spacing' => array( 'blockGap' => array( 'left' => 'clamp(28px, 5vw, 64px)' ) ) ) )
+			array( 'className' => 'is-split' )
 		)
 	);
 
-	// Garantía (sincronizado) + reseña propia.
+	// Zonas: dos tarjetas con ícono sobre fondo de superficie.
+	$zonas = '';
+	foreach ( $d['zonas'] as $i => $z ) {
+		$zonas .= urgencias_b_grupo(
+			urgencias_b( 'paragraph', array( 'className' => 'ico has-icon-' . $z[0] ), '<p class="ico has-icon-' . esc_attr( $z[0] ) . '" aria-hidden="true"></p>' )
+			. urgencias_b_h( $z[1], 2, 'zona-titulo' )
+			. urgencias_b_p( $z[2] ),
+			array( 'className' => 'card reveal' . ( $i ? ' reveal-d1' : '' ) )
+		);
+	}
 	$c .= urgencias_b_seccion(
+		urgencias_b_grupo( $zonas, array( 'className' => 'zonas' ) ),
+		'',
+		array( 'backgroundColor' => 'surface' )
+	);
+
+	// Por qué elegirnos (sincronizado) + Garantía (sincronizado) y reseña.
+	$resena = urgencias_b_resena(
+		$d['resena'][0],
+		$d['resena'][1],
+		'Lo que dicen nuestros clientes',
+		urgencias_b_p( '<a href="' . esc_url( urgencias_contacto( 'resenas' ) ) . '" rel="noopener">Ver todas las reseñas en Google →</a>', 'link-arrow' )
+	);
+	$c     .= urgencias_b_seccion(
 		urgencias_b_columnas(
 			array(
 				urgencias_b_columna(
 					urgencias_b(
 						'block',
 						array(
-							'ref'     => $refs['garantia'],
+							'ref'     => $refs['por-que'],
 							'content' => array(
-								'Título' => array( 'content' => 'Baterías con garantía escrita en ' . $nombre ),
+								'Título'        => array( 'content' => 'Por qué elegirnos en ' . $nombre ),
+								'Trato directo' => array( 'content' => 'El técnico que te responde es el que viaja hasta ' . $nombre . ' y coloca la batería.' ),
+								'Precio'        => array( 'content' => 'Te pasamos el valor de tu batería en ' . $nombre . ' por WhatsApp. Cuando llegamos no hay sorpresas.' ),
 							),
 						)
 					),
 					array( 'className' => 'reveal' )
 				),
 				urgencias_b_columna(
-					urgencias_b_p( 'Lo que dicen nuestros clientes', 'eyebrow' )
-					. urgencias_b_resena( $d['resena'][0], $d['resena'][1] )
-					. urgencias_b_p( '<a href="' . esc_url( urgencias_contacto( 'resenas' ) ) . '" rel="noopener">Ver todas las reseñas en Google →</a>' ),
+					urgencias_b( 'block', array( 'ref' => $refs['garantia'] ) ) . $resena,
 					array( 'className' => 'reveal reveal-d1' )
 				),
 			),
-			array( 'style' => array( 'spacing' => array( 'blockGap' => array( 'left' => 'clamp(28px, 5vw, 64px)' ) ) ) )
-		),
-		'',
-		$sin_arriba
+			array( 'className' => 'is-split' )
+		)
 	);
+
+	// Preguntas: dos propias y tres comunes con el nombre de la localidad.
+	$faq   = $d['faq'];
+	$faq[] = array( '¿Atienden fines de semana en ' . $nombre . '?', 'Sí. Vamos a ' . $nombre . ' todos los días, fines de semana y feriados incluidos, de 8 a 23 h.' );
+	$faq[] = array( '¿Qué batería me conviene?', 'Depende del auto y de cuánto lo usás. Para máxima duración, Moura; si buscás la opción más económica sin resignar calidad, Sermat o Pioneiro. Te recomendamos según tu caso antes de salir.' );
+	$faq[] = array( '¿Cómo pago?', 'Con tarjeta de crédito, débito, efectivo o transferencia, en el momento de la colocación.' );
 
 	$c .= urgencias_b_seccion(
 		urgencias_b_cabecera( 'Preguntas frecuentes en ' . $nombre )
-		. urgencias_b_faq( $d['faq'] ),
+		. urgencias_b_faq( $faq ),
 		'',
-		$sin_arriba
+		array( 'backgroundColor' => 'surface' )
 	);
 
 	// CTA (sincronizado).

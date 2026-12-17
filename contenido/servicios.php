@@ -20,7 +20,7 @@ function urgencias_contenido_servicios() {
 		'Cambio de batería',
 		'Cambio de batería a domicilio en Rosario y alrededores',
 		'Hacemos el cambio de batería a domicilio a donde esté tu auto: en la puerta de tu casa, en el estacionamiento del trabajo o en la calle. Llevamos la batería indicada para tu modelo, la colocamos en el momento y te dejamos la garantía por escrito. Atendemos en Rosario y alrededores.',
-		urgencias_b_imagen( 'cambio-de-bateria-a-domicilio-rosario.webp', 'Cambio de batería a domicilio en Rosario y alrededores', '16/9', 'media is-lcp' ),
+		urgencias_b_imagen( 'cambio-de-bateria-a-domicilio-rosario.webp', 'Cambio de batería a domicilio en Rosario y alrededores', '16/10', 'media is-lcp' ),
 		array( 'botones' => urgencias_b_botones( 'Pedí tu batería por WhatsApp', $msg, true, array( 'className' => 'reveal' ) ) )
 	);
 
@@ -39,7 +39,7 @@ function urgencias_contenido_servicios() {
 		);
 	}
 	$c .= urgencias_b_seccion(
-		urgencias_b_h( 'Nuestros servicios de baterías en Rosario y alrededores', 2, 'reveal' ) . urgencias_b_grilla( $indice, '12.5rem' ),
+		urgencias_b_h( 'Nuestros servicios de baterías en Rosario y alrededores', 2, 'indice-titulo reveal' ) . urgencias_b_grilla( $indice, '12.5rem' ),
 		'',
 		array(
 			'style' => array(
@@ -96,10 +96,13 @@ function urgencias_contenido_servicios() {
 	$c .= urgencias_b_seccion(
 		urgencias_b_columnas(
 			array(
-				urgencias_b_columna( $texto ),
+				urgencias_b_columna( $texto, array( 'className' => 'prose' ) ),
 				urgencias_b_columna( urgencias_b_grupo( $resumen, array( 'className' => 'asidebox is-sticky reveal' ) ), array( 'width' => '340px' ) ),
 			),
-			array( 'style' => array( 'spacing' => array( 'blockGap' => array( 'left' => 'clamp(28px, 5vw, 64px)' ) ) ) )
+			array(
+				'className' => 'is-aside',
+				'style'     => array( 'spacing' => array( 'blockGap' => array( 'left' => 'clamp(28px, 5vw, 64px)' ) ) ),
+			)
 		),
 		'',
 		array( 'anchor' => 's-cambio' )
@@ -131,7 +134,7 @@ function urgencias_contenido_servicios() {
 	$c .= urgencias_b_seccion(
 		urgencias_b_columnas(
 			array(
-				urgencias_b_columna( urgencias_b_imagen( 'asesoramiento-que-bateria-lleva-mi-auto.webp', 'Asesoramiento para elegir la batería según el modelo del auto', '4/5' ), array( 'className' => 'reveal' ) ),
+				urgencias_b_columna( urgencias_b_imagen( 'asesoramiento-que-bateria-lleva-mi-auto.webp', 'Asesoramiento para elegir la batería según el modelo del auto', '4/5', 'foto-440' ), array( 'className' => 'reveal' ) ),
 				urgencias_b_columna(
 					urgencias_b_p( 'Asesoramiento', 'eyebrow' )
 					. urgencias_b_h( 'Asesoramiento: qué batería lleva tu auto' )
@@ -168,37 +171,18 @@ function urgencias_contenido_servicios() {
 			'Llevamos baterías para autos, pickups, SUV, utilitarios, camionetas y embarcaciones. Los vehículos con sistema start-stop, que apagan el motor en los semáforos, necesitan una batería especial EFB o AGM: una común se desgasta muy rápido en esos autos.'
 		) . urgencias_b_grilla( $marcas, '16rem' ),
 		'',
-		array(
-			'style' => array(
-				'spacing' => array(
-					'padding' => array(
-						'top'    => '0',
-						'bottom' => 'var:preset|spacing|80',
-					),
-				),
-			),
-		)
+		array( 'backgroundColor' => 'surface' )
 	);
 
 	// Garantía y pagos.
 	$c .= urgencias_b_seccion(
 		urgencias_b_grilla(
-			urgencias_b_tarjeta( 'shield', 'Garantía escrita y reciclaje de la batería usada', 'Cada batería sale con su garantía por escrito, así sabés exactamente qué cubre y hasta cuándo. Además nos llevamos la vieja: el plomo que contiene no puede ir a la basura, y la entregamos para su reciclaje.', 2 )
-			. urgencias_b_tarjeta( 'card', 'Formas de pago', 'Podés pagar con tarjeta de crédito, tarjeta de débito, efectivo o transferencia bancaria.', 2 ),
+			urgencias_b_tarjeta( 'shield', 'Garantía escrita y reciclaje de la batería usada', 'Cada batería sale con su garantía por escrito, así sabés exactamente qué cubre y hasta cuándo. Además nos llevamos la vieja: el plomo que contiene no puede ir a la basura, y la entregamos para su reciclaje.', 2, array( 'titulo' => 'garantia-titulo' ) )
+			. urgencias_b_tarjeta( 'card', 'Formas de pago', 'Podés pagar con tarjeta de crédito, tarjeta de débito, efectivo o transferencia bancaria.', 2, array( 'titulo' => 'garantia-titulo' ) ),
 			'20rem'
 		),
 		'',
-		array(
-			'anchor' => 's-garantia',
-			'style'  => array(
-				'spacing' => array(
-					'padding' => array(
-						'top'    => '0',
-						'bottom' => 'var:preset|spacing|80',
-					),
-				),
-			),
-		)
+		array( 'anchor' => 's-garantia' )
 	);
 
 	// Preguntas frecuentes (acá quedan las generales: D-008).
@@ -211,22 +195,12 @@ function urgencias_contenido_servicios() {
 				array( '¿Atienden de noche y los fines de semana?', 'Atendemos todos los días, fines de semana y feriados incluidos, de 8 a 23 h. Si es fuera de horario, llamanos igual: tomamos urgencias.' ),
 				array( '¿Llegan fuera de Rosario?', 'Sí. Vamos a ' . urgencias_b_enlaces_localidades() . '. Si estás en otra localidad, escribinos con tu ubicación y te confirmamos.' ),
 				array( '¿Qué marca de batería me conviene?', 'Si buscás la mayor duración, Moura, con 18 meses de garantía. Si buscás la opción más económica sin resignar calidad, Sermat o Pioneiro, con 12 meses. Te recomendamos según el uso que le das al auto: no es lo mismo un vehículo que hace pocos kilómetros en la ciudad que uno que viaja todos los días.' ),
-				array( '¿Cómo pago?', 'Con tarjeta de crédito, débito, efectivo o transferencia, en el momento de la colocación.' ),
 				array( '¿Qué pasa con mi batería vieja?', 'Nos la llevamos para que tenga una disposición responsable. No tenés que hacer nada.' ),
 				array( '¿Cómo sé si falla la batería o el alternador?', 'Si el auto arranca con ayuda pero vuelve a quedarse al rato, o la batería nueva se descarga en pocos días, el problema puede estar en el sistema de carga. Al llegar lo revisamos y te decimos qué encontramos.' ),
 			)
 		),
 		'',
-		array(
-			'style' => array(
-				'spacing' => array(
-					'padding' => array(
-						'top'    => '0',
-						'bottom' => 'var:preset|spacing|80',
-					),
-				),
-			),
-		)
+		array( 'backgroundColor' => 'surface' )
 	);
 
 	$c .= urgencias_b_cta(

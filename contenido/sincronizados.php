@@ -27,7 +27,7 @@ function urgencias_b_anulable( $nombre ) {
 }
 
 /**
- * Los tres patrones: slug => [ título, contenido ].
+ * Los patrones: slug => [ título, contenido ].
  *
  * @return array
  */
@@ -50,9 +50,44 @@ function urgencias_sincronizados() {
 		array( 'className' => 'como-trabajamos' )
 	);
 
-	// Garantía y medios de pago.
+	// Señales de que la batería está por fallar: la frase final lleva la localidad.
+	$senales = urgencias_b_grupo(
+		urgencias_b_h( 'Señales de que tu batería está por fallar' )
+		. urgencias_b_lista(
+			array(
+				'El motor gira más lento al arrancar, sobre todo a la mañana o con frío.',
+				'Las luces del tablero titilan o encienden débiles.',
+				'Se prende el testigo de batería.',
+				'Tiene más de tres o cuatro años de uso.',
+			),
+			'check is-warn'
+		)
+		. urgencias_b_p( 'Si notás alguna, coordinamos el <a href="/cambio-de-bateria-a-domicilio/">cambio de batería</a> antes de que te deje a pie. Si ya no arranca, hacemos el <a href="/auxilio-de-bateria-rosario/">auxilio de batería</a> en el lugar.', 'muted', urgencias_b_anulable( 'Texto' ) ),
+		array( 'className' => 'senales' )
+	);
+
+	// Por qué elegirnos: título y textos llevan la localidad.
+	$por_que = urgencias_b_grupo(
+		urgencias_b_h( 'Por qué elegirnos', 2, '', urgencias_b_anulable( 'Título' ) )
+		. urgencias_b_grupo(
+			urgencias_b_grupo(
+				urgencias_b_h( 'Trato directo', 3 )
+				. urgencias_b_p( 'El técnico que te responde es el que viaja hasta tu casa y coloca la batería.', 'muted', urgencias_b_anulable( 'Trato directo' ) ),
+				array( 'className' => 'card' )
+			)
+			. urgencias_b_grupo(
+				urgencias_b_h( 'Precio confirmado antes de salir', 3 )
+				. urgencias_b_p( 'Te pasamos el valor de tu batería por WhatsApp. Cuando llegamos no hay sorpresas.', 'muted', urgencias_b_anulable( 'Precio' ) ),
+				array( 'className' => 'card' )
+			),
+			array( 'className' => 'por-que__grilla' )
+		),
+		array( 'className' => 'por-que' )
+	);
+
+	// Garantía y medios de pago (igual en todas las localidades).
 	$garantia = urgencias_b_grupo(
-		urgencias_b_h( 'Baterías con garantía escrita y todos los medios de pago', 2, '', urgencias_b_anulable( 'Título' ) )
+		urgencias_b_h( 'Baterías con garantía escrita y todos los medios de pago' )
 		. urgencias_b_lista(
 			array(
 				'Moura, la premium: 18 meses de garantía.',
@@ -62,8 +97,7 @@ function urgencias_sincronizados() {
 				'Retiro y reciclaje de la batería vieja.',
 			),
 			'check'
-		)
-		. urgencias_b_p( 'Trato directo y precio confirmado antes de salir. Mirá el detalle en nuestros <a href="/cambio-de-bateria-a-domicilio/">servicios</a>.', 'muted' ),
+		),
 		array( 'className' => 'garantia' )
 	);
 
@@ -92,6 +126,8 @@ function urgencias_sincronizados() {
 
 	return array(
 		'como-trabajamos' => array( 'Localidades · Cómo trabajamos', $como ),
+		'senales'         => array( 'Localidades · Señales de batería', $senales ),
+		'por-que'         => array( 'Localidades · Por qué elegirnos', $por_que ),
 		'garantia'        => array( 'Localidades · Garantía y medios de pago', $garantia ),
 		'cta-localidad'   => array( 'Localidades · CTA de cierre', urgencias_b_seccion( $cta, 'is-style-night cta-final' ) ),
 	);

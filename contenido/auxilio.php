@@ -14,18 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * @return string Marcado de bloques.
  */
 function urgencias_contenido_auxilio() {
-	$msg        = 'Hola, necesito auxilio de batería. Mi auto es ... y estoy en ...';
-	$sin_arriba = array(
-		'style' => array(
-			'spacing' => array(
-				'padding' => array(
-					'top'    => '0',
-					'bottom' => 'var:preset|spacing|80',
-				),
-			),
-		),
-	);
-
+	$msg  = 'Hola, necesito auxilio de batería. Mi auto es ... y estoy en ...';
 	$foto = urgencias_b_grupo(
 		urgencias_b_imagen( 'urgencias-de-baterias-portada.webp', 'Auxilio de batería en Rosario y alrededores: medición de la batería en el lugar', '4/5', 'hero__img is-lcp' )
 		. urgencias_b( 'paragraph', array( 'className' => 'charge is-low' ), '<p class="charge is-low" aria-hidden="true"><span><strong>Batería descargada</strong><span>la medimos y la resolvemos</span></span></p>' ),
@@ -88,7 +77,7 @@ function urgencias_contenido_auxilio() {
 		urgencias_b_cabecera( 'Cómo funciona nuestro auxilio de batería en Rosario y alrededores', 'Paso a paso' )
 		. urgencias_b_columnas( array( $pasos ), array( 'className' => 'steps reveal' ) ),
 		'',
-		$sin_arriba
+		array( 'backgroundColor' => 'surface' )
 	);
 
 	// Descargada o agotada.
@@ -109,7 +98,7 @@ function urgencias_contenido_auxilio() {
 		. urgencias_b_columnas( array( $versus ), array( 'className' => 'versus reveal' ) )
 		. urgencias_b_p( 'Por eso no te cambiamos la batería si no hace falta. Primero la medimos y después te decimos qué conviene. Consultanos el costo del auxilio por WhatsApp.', 'lead reveal' ),
 		'',
-		$sin_arriba
+		array()
 	);
 
 	// Mientras esperás.
@@ -130,13 +119,17 @@ function urgencias_contenido_auxilio() {
 					array( 'className' => 'reveal' )
 				),
 				urgencias_b_columna(
-					urgencias_b_tarjeta( 'warn', '¿Y si lo arranco con cables?', 'Puede servir para salir del paso, pero tiene riesgos: conectar los cables en el orden equivocado puede dañar la parte electrónica de los autos modernos, y si la batería está agotada vas a volver a quedarte a los pocos kilómetros. Con el auxilio medimos primero y te decimos si alcanza con arrancar o si hay que reemplazarla.' )
-					. urgencias_b_tarjeta( 'clock', '¿Cuándo conviene cambiarla?', 'Si la batería tiene más de tres o cuatro años, si ya te dejó a pie más de una vez o si el arranque viene costando hace semanas, el reemplazo es la opción más segura. Hacemos el <a href="/cambio-de-bateria-a-domicilio/">cambio de batería a domicilio</a> en el mismo momento, sin que tengas que mover el auto.' )
+					urgencias_b_grupo(
+						urgencias_b_tarjeta( 'warn', '¿Y si lo arranco con cables?', 'Puede servir para salir del paso, pero tiene riesgos: conectar los cables en el orden equivocado puede dañar la parte electrónica de los autos modernos, y si la batería está agotada vas a volver a quedarte a los pocos kilómetros. Con el auxilio medimos primero y te decimos si alcanza con arrancar o si hay que reemplazarla.' )
+						. urgencias_b_tarjeta( 'clock', '¿Cuándo conviene cambiarla?', 'Si la batería tiene más de tres o cuatro años, si ya te dejó a pie más de una vez o si el arranque viene costando hace semanas, el reemplazo es la opción más segura. Hacemos el <a href="/cambio-de-bateria-a-domicilio/">cambio de batería a domicilio</a> en el mismo momento, sin que tengas que mover el auto.' ),
+						array( 'className' => 'pila' )
+					)
 				),
-			)
+			),
+			array( 'className' => 'is-grid2' )
 		),
 		'',
-		$sin_arriba
+		array( 'backgroundColor' => 'surface' )
 	);
 
 	// Cobertura y reseñas.
@@ -152,7 +145,7 @@ function urgencias_contenido_auxilio() {
 			'18rem'
 		),
 		'',
-		$sin_arriba
+		array()
 	);
 
 	$c .= urgencias_b_seccion(
@@ -165,7 +158,7 @@ function urgencias_contenido_auxilio() {
 			)
 		),
 		'',
-		$sin_arriba
+		array( 'backgroundColor' => 'surface' )
 	);
 
 	$c .= urgencias_b_cta(

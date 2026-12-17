@@ -14,12 +14,14 @@ defined( 'ABSPATH' ) || exit;
  * @return string Marcado de bloques.
  */
 function urgencias_contenido_contacto() {
+	// Como en la maqueta: sin aire arriba y el aire de escritorio abajo
+	// (también en el celular).
 	$sin_arriba = array(
 		'style' => array(
 			'spacing' => array(
 				'padding' => array(
 					'top'    => '0',
-					'bottom' => 'var:preset|spacing|80',
+					'bottom' => 'clamp(64px, 9vw, 112px)',
 				),
 			),
 		),
@@ -53,7 +55,7 @@ function urgencias_contenido_contacto() {
 	$form .= urgencias_b_p( 'Completá lo que sepas y se abre WhatsApp con todo listo para enviar.', 'muted' );
 	$form .= urgencias_b( 'urgencias/form-whatsapp' );
 
-	$lado  = urgencias_b_imagen( 'asesoramiento-que-bateria-lleva-mi-auto.webp', 'Atención por WhatsApp y teléfono de Urgencias de Baterías', '16/9' );
+	$lado  = urgencias_b_imagen( 'asesoramiento-que-bateria-lleva-mi-auto.webp', 'Atención por WhatsApp y teléfono de Urgencias de Baterías', '16/10', 'contacto__foto' );
 	$lado .= urgencias_b_h( 'Qué mandarnos para llegar más rápido', 3 );
 	$lado .= urgencias_b_lista(
 		array(
@@ -66,17 +68,24 @@ function urgencias_contenido_contacto() {
 	);
 
 	$c .= urgencias_b_seccion(
-		urgencias_b_h( 'Pedí tu batería urgente en Rosario y alrededores por WhatsApp o teléfono', 2, 'reveal' )
+		urgencias_b_h( 'Pedí tu batería urgente en Rosario y alrededores por WhatsApp o teléfono', 2, 'indice-titulo reveal' )
 		. urgencias_b_grilla( $tarjetas, '15rem' )
 		. urgencias_b_columnas(
 			array(
 				urgencias_b_columna( urgencias_b_grupo( $form, array( 'className' => 'card reveal' ) ) ),
-				urgencias_b_columna( $lado, array( 'className' => 'reveal reveal-d1' ) ),
+				urgencias_b_columna(
+					$lado,
+					array(
+						'className' => 'reveal reveal-d1',
+						'width'     => '340px',
+					)
+				),
 			),
 			array(
-				'style' => array(
+				'className' => 'is-aside',
+				'style'     => array(
 					'spacing' => array(
-						'margin'   => array( 'top' => 'clamp(32px, 5vw, 56px)' ),
+						'margin'   => array( 'top' => 'clamp(40px, 6vw, 72px)' ),
 						'blockGap' => array( 'left' => 'clamp(28px, 5vw, 64px)' ),
 					),
 				),
@@ -86,16 +95,21 @@ function urgencias_contenido_contacto() {
 		$sin_arriba
 	);
 
-	// Horario, zonas y pagos.
-	$c .= urgencias_b_seccion(
+	// Horario, zonas y pagos: sin tarjeta, como en la maqueta.
+	$plano = array(
+		'clase'  => 'reveal',
+		'titulo' => 'zona-titulo',
+		'texto'  => '',
+	);
+	$c    .= urgencias_b_seccion(
 		urgencias_b_grilla(
-			urgencias_b_tarjeta( 'clock', 'Horario de atención', 'Todos los días, de lunes a domingo, de 8 a 23 h. También feriados. Fuera de horario, llamanos igual: tomamos urgencias.', 2 )
-			. urgencias_b_tarjeta( 'pin', 'Localidades donde llevamos baterías a domicilio', 'Rosario y todos sus barrios, ' . urgencias_b_enlaces_localidades() . '. Si estás en otra localidad, consultanos.', 2 )
-			. urgencias_b_tarjeta( 'card', 'Formas de pago', 'Tarjeta de crédito, tarjeta de débito, efectivo y transferencia bancaria.', 2 ),
+			urgencias_b_tarjeta( 'clock', 'Horario de atención', 'Todos los días, de lunes a domingo, de 8 a 23 h. También feriados. Fuera de horario, llamanos igual: tomamos urgencias.', 2, $plano )
+			. urgencias_b_tarjeta( 'pin', 'Localidades donde llevamos baterías a domicilio', 'Rosario y todos sus barrios, ' . urgencias_b_enlaces_localidades() . '. Si estás en otra localidad, consultanos.', 2, $plano )
+			. urgencias_b_tarjeta( 'card', 'Formas de pago', 'Tarjeta de crédito, tarjeta de débito, efectivo y transferencia bancaria.', 2, $plano ),
 			'16rem'
 		),
 		'',
-		$sin_arriba
+		array( 'backgroundColor' => 'surface' )
 	);
 
 	$c .= urgencias_b_seccion(
@@ -108,7 +122,7 @@ function urgencias_contenido_contacto() {
 			)
 		),
 		'',
-		$sin_arriba
+		array()
 	);
 
 	// Redes y reseñas.
@@ -126,7 +140,7 @@ function urgencias_contenido_contacto() {
 							'<a href="' . esc_url( urgencias_contacto( 'instagram' ) ) . '" rel="noopener">Instagram · @urgenciasde.baterias</a>',
 							'<a href="' . esc_url( urgencias_contacto( 'resenas' ) ) . '" rel="noopener">Reseñas en Google</a>',
 						),
-						'chips is-plain is-stacked'
+						'chips is-plain'
 					),
 					array( 'className' => 'reveal reveal-d1' )
 				),

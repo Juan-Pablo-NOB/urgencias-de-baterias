@@ -4,6 +4,13 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ---
 
+## D-023 · La maqueta manda: el sitio es su espejo (17/12/2026)
+**Contexto:** el sitio se veía distinto de la maqueta aprobada, sobre todo en el celular: tamaños de letra fluidos de WordPress, los 24 px fijos que WordPress pone entre bloques, márgenes de párrafo anulados, cortes de columnas a 782 px y secciones de las localidades armadas con otro orden.
+**Decisión:** el sitio copia la maqueta medida en el navegador (no el texto de sus reglas: en la maqueta varias reglas generales van después de las del celular y las pisan). Una capa propia, `assets/css/maqueta.css`, se carga última y usa los tamaños literales de la maqueta (es la excepción a «solo valores de theme.json»). Los cortes de pantalla son los de la maqueta: 960, 900, 860, 820, 700, 620 y 600 px. Las localidades, Servicios, Auxilio y Contacto tienen la misma estructura, el mismo orden y el mismo texto que la maqueta; se quitaron preguntas frecuentes que no estaban en ella.
+**Excepciones (pedidos explícitos de Juan Pablo, solo en escritorio):** la regla de alineación (D-022), las fotos de imagen + texto al 40 % y 5:4 (D-021), el espacio «Columnas» entre foto y texto y el H1 de la Home en dos renglones.
+**Cómo se verifica:** la maqueta se copia al tema (`_maqueta.html`, fuera de Git) y un script compara, sección por sección, alturas, márgenes, tamaños y textos en 375, 768 y 1440 px.
+**Motivo:** pedido de Juan Pablo: la maqueta tiene que quedar idéntica, espejo.
+
 ## D-022 · Regla de alineación: lo del costado arranca a la altura del título (17/12/2026)
 **Decisión:** en escritorio, en cualquier fila de columnas, lo que está al lado de un H1/H2 (foto, párrafo, recuadro) empieza a la misma altura que el título. El rótulo (eyebrow) o la píldora que va arriba del título sale de la columna (posición absoluta) y queda justo encima. Reemplaza la regla de D-021, que solo cubría las secciones con foto. En el celular todo sigue en una sola columna.
 **Motivo:** pedido de Juan Pablo para todas las secciones de todas las páginas.

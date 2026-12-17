@@ -1,0 +1,604 @@
+/**
+ * Capa espejo de la maqueta aprobada (D-023).
+ *
+ * Repite, con los mismos valores, las reglas base y de celular de
+ * «Diseno/Urgencias de Baterías la q va· Mockup de rediseño.html»,
+ * traducidas a los selectores de los bloques de WordPress.
+ * Se carga después de theme.css, secciones.css y paginas.css.
+ *
+ * @package Urgencias
+ */
+
+/* =========================================================
+   1. FLUJO DE TEXTO
+   La maqueta separa con margen inferior (h 0.5em, p 1em) y no con
+   la separación fija entre bloques de WordPress (24 px).
+   ========================================================= */
+main :is(h1, h2, h3).wp-block-heading {
+	margin: 0 0 0.5em;
+}
+
+main p,
+main .lead {
+	margin-block-end: 1em;
+}
+
+/* Las burbujas de Cobertura van 22 px debajo del texto. */
+main .lead:has(+ .chips) {
+	margin-bottom: 22px;
+}
+
+/* WordPress quita el margen al último elemento de cada grupo; la maqueta no. */
+:root main :where(.is-layout-flow, .is-layout-constrained) > p:not(.eyebrow, .tag, .status, .brandline, .avatar, .stat, .badge-float, .charge, .hero__note, .crumbs):last-child {
+	margin-block-end: 1em;
+}
+
+:root main :where(.is-layout-flow, .is-layout-constrained) > :is(h1, h2, h3).wp-block-heading:last-child {
+	margin-block-end: 0.5em;
+}
+
+main .lead {
+	max-width: 60ch;
+}
+
+/* Títulos: mismo ancho de letra que la maqueta (H3 más angosto). */
+main :is(h1, h2, h3).wp-block-heading {
+	font-stretch: 118%;
+	text-wrap: balance;
+}
+
+main h3.wp-block-heading,
+main h2.ficha-titulo.wp-block-heading {
+	font-stretch: 110%;
+}
+
+
+/* =========================================================
+   2. BOTONES
+   ========================================================= */
+.wp-block-button__link {
+	min-height: 54px;
+	padding: 0 26px;
+	font-size: 1rem;
+}
+
+.is-size-sm .wp-block-button__link {
+	min-height: 42px;
+	padding: 0 18px;
+	font-size: 0.92rem;
+}
+
+/* =========================================================
+   3. CELULAR (≤ 600 px) · escala H1 2rem · H2 1.55rem · H3 1.1rem ·
+   cuerpo 16 px, igual que la maqueta
+   ========================================================= */
+@media (max-width: 600px) {
+
+	body {
+		font-size: 16px;
+	}
+
+	main h1.wp-block-heading {
+		font-size: 2rem;
+	}
+
+	main h2.wp-block-heading {
+		font-size: 1.55rem;
+		line-height: 1.12;
+	}
+
+	main h3.wp-block-heading,
+	main h2.ficha-titulo.wp-block-heading {
+		font-size: 1.1rem;
+	}
+
+	main p,
+	main .lead,
+	main .pas p,
+	main .step p {
+		margin-block-end: 0.85em;
+	}
+
+	main .lead:has(+ .chips) {
+		margin-bottom: 22px;
+	}
+
+	:root main :where(.is-layout-flow, .is-layout-constrained) > p:not(.eyebrow, .tag, .status, .brandline, .avatar, .stat, .badge-float, .charge, .hero__note, .crumbs):last-child {
+		margin-block-end: 0.85em;
+	}
+
+	main .lead {
+		font-size: 1rem;
+		line-height: 1.55;
+	}
+
+	main .eyebrow,
+	main .section-head .eyebrow {
+		margin-bottom: 0.7rem;
+		font-size: 0.72rem;
+	}
+
+	/* Hero de Inicio. */
+	main .hero {
+		padding-block: 16px 44px !important;
+	}
+
+	main .hero h1.wp-block-heading {
+		margin-bottom: 0.55em;
+		font-size: 1.95rem;
+		line-height: 1.05;
+	}
+
+	main .hero .lead {
+		margin-bottom: 20px;
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+
+	main .status {
+		margin-bottom: 12px;
+		padding: 5px 11px 5px 9px;
+		font-size: 0.76rem;
+	}
+
+	/* En la maqueta la regla general de .brandline va después del bloque
+	   de celular y le gana: solo queda la letra más chica. */
+	main .brandline {
+		gap: 10px;
+		margin: -6px 0 26px;
+		padding-left: 14px;
+		font-size: 0.84rem;
+	}
+
+	:root main .trust {
+		gap: 10px;
+		margin-top: 20px;
+		margin-bottom: 1em;
+		padding-top: 18px;
+	}
+
+	main .trust li {
+		gap: 5px;
+		padding: 8px 14px 8px 12px;
+		font-size: 0.9rem;
+	}
+
+	/* Separación entre columnas apiladas, como en la maqueta. */
+	main .wp-block-columns {
+		row-gap: 28px !important;
+	}
+
+	main .hero .wp-block-columns {
+		row-gap: 24px !important;
+	}
+
+	main .wp-block-columns.pas {
+		row-gap: 0 !important;
+	}
+
+	main .wp-block-columns.steps {
+		row-gap: 18px !important;
+	}
+
+	main .card {
+		padding: 22px;
+	}
+
+	main .step h3.wp-block-heading {
+		margin-bottom: 0.35em;
+	}
+
+	main .is-layout-grid:has(> .card) {
+		gap: 16px !important;
+	}
+
+	main .cta-final h2.wp-block-heading {
+		font-size: 2rem;
+	}
+
+	/* La banda angosta usa el valor de escritorio × 0,6 (38,4 px). */
+	main section[style*="padding-top:calc(var(--wp--preset--spacing--80) * 0.6)"] {
+		padding-top: 38.4px !important;
+	}
+
+	main section[style*="padding-bottom:calc(var(--wp--preset--spacing--80) * 0.6)"] {
+		padding-bottom: 38.4px !important;
+	}
+
+	/* Secciones: 56 px arriba y abajo. */
+	:root {
+		--wp--preset--spacing--80: 56px;
+	}
+
+	main .wp-block-buttons {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+
+	main .wp-block-buttons > .wp-block-button,
+	main .wp-block-buttons .wp-block-button__link {
+		width: 100%;
+	}
+
+	main .wp-block-button__link {
+		min-height: 50px;
+	}
+
+	/* Héroes de página. */
+	main .phero {
+		padding-block: 22px 40px !important;
+	}
+
+	main .phero h1.wp-block-heading {
+		font-size: 2rem;
+	}
+
+	main .crumbs {
+		margin-bottom: 12px;
+	}
+
+}
+
+/* =========================================================
+   4. BURBUJAS DE LOCALIDADES (.chip de la maqueta)
+   ========================================================= */
+main .chips {
+	gap: 10px;
+}
+
+main .chips a {
+	gap: 8px;
+	padding: 11px 18px;
+	font-size: inherit;
+}
+
+/* =========================================================
+   5. EXCEPCIONES AL MARGEN DEL ÚLTIMO PÁRRAFO
+   Como en la maqueta: el último párrafo de una tarjeta, las reseñas
+   y la cinta de localidades no dejan margen abajo.
+   ========================================================= */
+:root main .card.card p:last-child,
+:root main .review.review p,
+:root main .marquee.marquee p,
+:root main .faq.faq .wp-block-details > p {
+	margin-bottom: 0;
+}
+
+/* Marcas: el texto va seguido de la garantía y conserva su margen. */
+:root main .brandcard p.muted {
+	margin-bottom: 1em;
+}
+
+@media (max-width: 600px) {
+
+	:root main .brandcard p.muted {
+		margin-bottom: 0.85em;
+	}
+}
+
+/* CTA final: 30 px entre el texto y los botones. */
+main .cta-final .lead {
+	margin-bottom: 30px;
+}
+
+/* Columna de texto largo (.prose de la maqueta). */
+main .prose > * {
+	max-width: 720px;
+}
+
+main .prose h3.wp-block-heading {
+	margin-top: 1.6em;
+}
+
+/* Título chico del índice de servicios. */
+main h2.indice-titulo.wp-block-heading {
+	font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+}
+
+/* Nota bajo los botones del hero (Auxilio). */
+main .hero__note.hero__note {
+	margin: 14px 0 1em;
+}
+
+@media (max-width: 600px) {
+
+	main .hero__note.hero__note {
+		margin-bottom: 0.85em;
+		font-size: 0.86rem;
+	}
+}
+
+/* =========================================================
+   Contacto
+   ========================================================= */
+
+/* Tarjetas de contacto: ícono en caja como en la maqueta. */
+main .ccard a {
+	position: relative;
+	box-sizing: border-box;
+}
+
+main .ccard a::before {
+	width: 52px;
+	height: 52px;
+	margin-bottom: 18px;
+	border-radius: 14px;
+	background: var(--wp--preset--color--brand-soft);
+	-webkit-mask: none;
+	mask: none;
+}
+
+main .ccard a::after {
+	content: "";
+	position: absolute;
+	top: 40px;
+	left: 40px;
+	width: 24px;
+	height: 24px;
+	background: var(--wp--preset--color--brand-light);
+	-webkit-mask: var(--urgencias-icon) center / contain no-repeat;
+	mask: var(--urgencias-icon) center / contain no-repeat;
+}
+
+main .ccard.is-main a::before {
+	background: rgb(255 255 255 / 18%);
+}
+
+main .ccard.is-main a::after {
+	background: var(--wp--preset--color--white);
+}
+
+main .wp-block-group.is-layout-grid:has(> .ccard) {
+	gap: 16px;
+	margin-top: 0;
+}
+
+/* Formulario: tarjeta con el aire y los tamaños de la maqueta. */
+main .card:has(.form-wa) {
+	padding: clamp(24px, 4vw, 40px);
+}
+
+main .card:has(.form-wa) > h3.wp-block-heading {
+	font-size: 1.4rem;
+}
+
+main .card:has(.form-wa) > p.muted {
+	margin-bottom: 1em;
+}
+
+main .form-wa {
+	font-size: 0.92rem;
+}
+
+@media (max-width: 600px) {
+
+	main .ccard a {
+		padding: 20px;
+	}
+
+	main .ccard a::after {
+		top: 34px;
+		left: 34px;
+	}
+
+	main .card:has(.form-wa) > p.muted {
+		margin-bottom: 0.85em;
+	}
+}
+
+main figure.contacto__foto {
+	margin: 0 0 22px;
+}
+
+/* Cuadrículas: el gap de .grid de la maqueta. */
+main .wp-block-group.is-layout-grid {
+	gap: clamp(16px, 2.4vw, 24px);
+}
+
+/* Ficha de llegada (localidades): foto con 20 px abajo, como la maqueta. */
+main .phero figure.wp-block-image:has(+ .ficha-titulo) {
+	margin: 0 0 20px;
+}
+
+/* Dos columnas con el gap de .grid (Auxilio: qué hacer mientras esperás)
+   y tarjetas apiladas a 16 px. */
+main .wp-block-columns.is-grid2 {
+	gap: clamp(16px, 2.4vw, 24px) !important;
+	align-items: flex-start;
+}
+
+main .pila {
+	display: grid;
+	gap: 16px;
+}
+
+/* La lista con tilde conserva su margen aunque cierre la columna. */
+:root main :where(.is-layout-flow, .is-layout-constrained) > ul.check:last-child {
+	margin-block-end: 1em;
+}
+
+/* Pasos: gap de la maqueta (en el celular sigue el de 18 px). */
+@media (min-width: 601px) {
+
+	main .wp-block-columns.steps {
+		gap: clamp(18px, 3vw, 32px) !important;
+	}
+}
+
+/* Auxilio: la frase que sigue a la comparación lleva 26 px arriba. */
+main .versus + .lead {
+	margin-top: 26px;
+}
+
+/* =========================================================
+   Hero de página (escritorio): columnas 1.15fr / .85fr de la maqueta
+   ========================================================= */
+@media (min-width: 861px) {
+
+	main .phero .wp-block-columns > .wp-block-column:first-child {
+		flex: 0 0 calc((100% - clamp(28px, 5vw, 64px)) * 0.575) !important;
+	}
+
+	main .phero .wp-block-columns > .wp-block-column:last-child {
+		flex: 1 1 0 !important;
+	}
+}
+
+/* Hero sin columnas (Contacto): el H1 corta a 18 caracteres. */
+main .phero:not(:has(.wp-block-columns)) h1.wp-block-heading {
+	max-width: 18ch;
+}
+
+/* Título de la ficha de llegada: tamaño de H3 de la maqueta. */
+main .phero h2.ficha-titulo.wp-block-heading {
+	font-size: 1.1rem;
+}
+
+main .phero .ficha-titulo + p.muted {
+	font-size: 0.95rem;
+}
+
+/* =========================================================
+   Cortes de la maqueta para tablet
+   WordPress apila las columnas debajo de 782 px; la maqueta usa otros
+   cortes: imagen + texto y héroes a 860, pasos y «pasa / complica» a 820,
+   columna lateral a 960, la comparación descargada / agotada a 700.
+   ========================================================= */
+@media (min-width: 782px) and (max-width: 860px) {
+
+	main .wp-block-columns:not(.versus, .pas, .steps, .is-aside) {
+		flex-wrap: wrap !important;
+	}
+
+	main .wp-block-columns:not(.versus, .pas, .steps, .is-aside) > .wp-block-column {
+		flex-basis: 100% !important;
+	}
+}
+
+@media (min-width: 782px) and (max-width: 820px) {
+
+	main .wp-block-columns:is(.pas, .steps) {
+		flex-wrap: wrap !important;
+	}
+
+	main .wp-block-columns:is(.pas, .steps) > .wp-block-column {
+		flex-basis: 100% !important;
+	}
+}
+
+@media (min-width: 782px) and (max-width: 960px) {
+
+	main .wp-block-columns.is-aside {
+		flex-wrap: wrap !important;
+	}
+
+	main .wp-block-columns.is-aside > .wp-block-column {
+		flex-basis: 100% !important;
+	}
+}
+
+@media (min-width: 701px) and (max-width: 781px) {
+
+	main .wp-block-columns.versus {
+		flex-wrap: nowrap !important;
+	}
+
+	main .wp-block-columns.versus > .wp-block-column {
+		flex-basis: 0 !important;
+		flex-grow: 1;
+	}
+}
+
+/* Cuadrículas de tarjetas: 2 columnas hasta 900 y 1 desde 620. */
+@media (min-width: 621px) and (max-width: 900px) {
+
+	main .wp-block-group.is-layout-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
+
+@media (max-width: 620px) {
+
+	main .wp-block-group.is-layout-grid {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+}
+
+/* Tarjetas de contacto: una debajo de otra hasta 820. */
+@media (max-width: 820px) {
+
+	main .wp-block-group.is-layout-grid:has(> .ccard) {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+}
+
+/* Dos columnas tipo .grid--2: siguen lado a lado hasta 620. */
+@media (min-width: 621px) and (max-width: 781px) {
+
+	main .wp-block-columns.is-grid2 {
+		flex-wrap: nowrap !important;
+	}
+
+	main .wp-block-columns.is-grid2 > .wp-block-column {
+		flex-basis: 0 !important;
+		flex-grow: 1;
+	}
+}
+
+/* Columnas apiladas en tablet: el gap de .split / .phero__grid. */
+@media (min-width: 601px) and (max-width: 860px) {
+
+	main .wp-block-columns:not(.pas, .steps) {
+		row-gap: clamp(28px, 5vw, 72px) !important;
+	}
+
+	main .phero .wp-block-columns {
+		row-gap: clamp(28px, 5vw, 64px) !important;
+	}
+}
+
+/* Hero de inicio en tablet: tamaños de la maqueta (los dos renglones
+   más chicos quedan solo para escritorio). */
+main .wp-block-columns:is(.pas, .versus) {
+	row-gap: 0 !important;
+}
+
+@media (min-width: 601px) {
+
+	main .hero .lead {
+		margin-bottom: 28px;
+	}
+
+	main .hero p.brandline {
+		margin: -6px 0 26px;
+	}
+}
+
+@media (min-width: 601px) and (max-width: 860px) {
+
+	main .hero:not(.phero) h1.wp-block-heading {
+		font-size: clamp(2.3rem, 4.4vw, 3.5rem);
+	}
+}
+
+/* La foto del hero ocupa todo el ancho cuando se apila. */
+@media (max-width: 860px) {
+
+	main .hero__img img {
+		width: 100%;
+	}
+}
+
+main figure.contacto__foto img {
+	width: 100%;
+}
+
+/* Foto de Asesoramiento: 440 px de ancho máximo cuando se apila. */
+main figure.foto-440 {
+	max-width: 440px;
+}
+
+main figure.foto-440 img {
+	width: 100%;
+}
