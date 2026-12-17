@@ -4,6 +4,10 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ---
 
+## D-022 · Regla de alineación: lo del costado arranca a la altura del título (17/12/2026)
+**Decisión:** en escritorio, en cualquier fila de columnas, lo que está al lado de un H1/H2 (foto, párrafo, recuadro) empieza a la misma altura que el título. El rótulo (eyebrow) o la píldora que va arriba del título sale de la columna (posición absoluta) y queda justo encima. Reemplaza la regla de D-021, que solo cubría las secciones con foto. En el celular todo sigue en una sola columna.
+**Motivo:** pedido de Juan Pablo para todas las secciones de todas las páginas.
+
 ## D-021 · Imagen + texto: foto al 40 %, 5:4 y alineada con el H2 (17/12/2026)
 **Decisión:** en todas las secciones de imagen y texto (fuera de los héroes) la foto ocupa el 40 % del ancho, con proporción 5:4, y su borde superior coincide con el del H2. Para lograrlo, en escritorio el rótulo (eyebrow) sale de la columna y queda justo encima del H2. Se aplica por CSS a cualquier columna con imagen, así que vale también para las secciones nuevas.
 **Motivo:** pedido de Juan Pablo: las fotos quedaban enormes y arrancaban más arriba que el título.

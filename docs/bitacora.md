@@ -2,6 +2,13 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Alineación general, hero de la Home y celular
+- Regla de alineación en todo el sitio (D-022). Medido en Home, Servicios, Auxilio, Contacto y Funes a 1440 px: diferencia de 0 a 1 px entre el título y lo de al lado.
+- En los héroes de página, las migas quedan arriba y el rótulo o la píldora del H1 tiene su lugar debajo (18 px de separación).
+- H1 de la Home en dos renglones: clamp(2rem, 3.2vw, 2.8rem) (antes la segunda línea medía 796 px en una columna de 638). Menos aire entre el header y la píldora.
+- Hero de la Home en el celular: píldora, título, texto y botones entran en la primera pantalla arriba de la barra fija, desde 360 × 640. La línea de marcas pasa debajo de los botones.
+- Animaciones de entrada con red de seguridad: lo que está en pantalla al cargar se muestra aunque el observador no se dispare.
+
 ## 17/12/2026 · Más aire en imagen + texto y caché de estilos
 - Los cambios de CSS no se veían en el navegador de Juan Pablo: el tema cargaba los estilos siempre con `?ver=0.1.0`. Ahora la versión de cada CSS y JS (tema y plugin) es la fecha de modificación del archivo, así el navegador y Cloudflare toman siempre la última.
 - Nuevo espaciado `75` «Columnas» en theme.json: clamp(3rem, 7vw, 6.5rem). Se usa entre la foto y el texto en todas las secciones imagen + texto (antes 24 px) y en el hero con foto.
