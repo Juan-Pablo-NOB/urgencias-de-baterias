@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "urgencias/form-whatsapp",
+	"title": "Formulario a WhatsApp",
+	"category": "widgets",
+	"icon": "format-chat",
+	"description": "Arma el mensaje con el auto, la ubicación y el síntoma, y lo abre en WhatsApp. No guarda ni envía datos.",
+	"textdomain": "urgencias-core",
+	"supports": {
+		"html": false,
+		"multiple": false
+	},
+	"editorScript": "file:./editor.js",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}
