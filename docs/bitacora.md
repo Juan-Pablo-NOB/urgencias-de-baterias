@@ -2,6 +2,11 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Más aire en imagen + texto y caché de estilos
+- Los cambios de CSS no se veían en el navegador de Juan Pablo: el tema cargaba los estilos siempre con `?ver=0.1.0`. Ahora la versión de cada CSS y JS (tema y plugin) es la fecha de modificación del archivo, así el navegador y Cloudflare toman siempre la última.
+- Nuevo espaciado `75` «Columnas» en theme.json: clamp(3rem, 7vw, 6.5rem). Se usa entre la foto y el texto en todas las secciones imagen + texto (antes 24 px) y en el hero con foto.
+- El texto al lado de una foto tiene el mismo ancho máximo que el H2 (34rem).
+
 ## 17/12/2026 · Tercera revisión visual y auditoría de accesibilidad
 - Imágenes de las secciones imagen + texto más chicas y alineadas con el H2 (D-021).
 - Mismo espacio (preset 50) entre cada H2 y su párrafo o lista en todo el sitio; antes `.section-head > *` les sacaba el margen.
