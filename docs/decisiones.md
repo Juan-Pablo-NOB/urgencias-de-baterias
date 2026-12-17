@@ -4,6 +4,14 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 
 ---
 
+## D-019 · Descripción para Google = bajada de la maqueta (17/12/2026)
+**Decisión:** el texto es el de la maqueta, sin reescribir desde el estudio SEO. La meta descripción de cada página es su primer párrafo «lead» (recortado a 160 caracteres sin partir palabras); el título es «Página – Urgencias de Baterías».
+**Motivo:** pedido de Juan Pablo: la maqueta aprobada es la única fuente de texto. Si Leo edita la bajada, la descripción se actualiza sola.
+
+## D-018 · Sin Facebook en el sitio (17/12/2026)
+**Decisión:** se quita Facebook del footer, de Contacto y del schema (sameAs). Quedan Instagram y las reseñas de Google.
+**Motivo:** pedido de Juan Pablo.
+
 ## D-017 · Medición solo en producción y consentimiento antes que los scripts (17/12/2026)
 **Decisión:** los scripts de GA4 y GTM del cliente se imprimen solo cuando `wp_get_environment_type()` es `production` (en local y staging no cargan). Antes de ellos va el consentimiento por defecto en «denegado»; si la persona ya aceptó, se actualiza a «concedido» en el mismo paso. La verificación de Search Console por meta se conserva.
 **Motivo:** las pruebas no ensucian las estadísticas de Leo, y GA4 no deja cookies hasta que la persona elige (Consent Mode v2 avanzado: sigue midiendo sin cookies si rechaza).

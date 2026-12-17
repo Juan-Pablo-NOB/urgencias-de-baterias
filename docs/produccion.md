@@ -17,7 +17,7 @@ Traspaso del diseño aprobado al desarrollo en Code. Tema de bloques propio + pl
 | Plataforma | Tema de bloques propio `urgencias` + plugin propio `urgencias-core` |
 | Nombre de marca | **Urgencias de Baterías**, igual en la web, en Google y en los directorios |
 | Instagram | `https://www.instagram.com/urgenciasde.baterias/` |
-| Facebook | `https://www.facebook.com/profile.php?id=61555695550427` (falta en la maqueta: se agrega al footer) |
+| Facebook | No se muestra en el sitio (decisión del 17/12/2026, D-018) |
 | Reseñas | `https://www.google.com/maps?cid=8244598756776345452` |
 | Teléfono / WhatsApp | +54 9 341 311-3112 · `tel:+5493413113112` · `https://wa.me/5493413113112` |
 | Email | garribatrosario@gmail.com |
@@ -79,7 +79,7 @@ Desactivar `defaultPalette`, `defaultGradients`, `custom` (colores sueltos) y `c
 ### 2.4 Espaciado y layout
 
 - `layout.contentSize`: `760px` · `layout.wideSize`: `1160px`.
-- `spacing.spacingSizes`: `20` 0.5rem · `30` 0.75rem · `40` 1rem · `50` 1.5rem · `60` clamp(1.5rem,3vw,2.5rem) · `70` clamp(2.5rem,5vw,4.5rem) · `80` clamp(4rem,9vw,7rem) (padding de sección).
+- `spacing.spacingSizes`: `20` 0.5rem · `30` 0.75rem · `40` 1rem · `50` 1.5rem · `60` clamp(1.5rem,3vw,2.5rem) · `70` clamp(2.5rem,5vw,4.5rem) · `80` clamp(4.5rem,10vw,8.5rem) (padding de sección).
 - `styles.spacing.padding` lateral (gutter): clamp(18px,4vw,32px) con `useRootPaddingAwareAlignments: true`.
 - Radios (custom): `radius` 18px · `radius-sm` 10px · botones 999px.
 - Sombra (`settings.shadow.presets`): `card` = `0 1px 2px rgba(0,0,0,.4), 0 14px 34px rgba(0,0,0,.55)`.

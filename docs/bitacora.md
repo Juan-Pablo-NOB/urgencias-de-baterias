@@ -2,6 +2,13 @@
 
 La entrada más reciente arriba.
 
+## 17/12/2026 · Ajustes de la revisión visual de Juan Pablo
+- Menú: «Localidades» tenía la flecha afuera de la burbuja y sin relleno izquierdo (así arma WordPress los submenús); ahora la flecha va adentro y la burbuja queda centrada, igual que el resto.
+- Tarjetas: las grillas reservaban columnas vacías y no llegaban al borde. Ahora tienen tantas columnas como tarjetas (hasta 4), ocupan todo el ancho y bajan a una columna en el celular. Separación entre tarjetas: preset 60.
+- Más aire: el espacio de sección pasa a clamp(4.5rem, 10vw, 8.5rem); la lista con tilde ya no queda pegada al título.
+- Facebook fuera del sitio (D-018). Meta descripción desde la bajada de cada página (D-019). Nombre del sitio con mayúscula: «Urgencias de Baterías».
+- Páginas recargadas con `bin/wp eval-file bin/seed-paginas.php actualizar`.
+
 ## 17/12/2026 · Plugin: medición, cookies, datos estructurados y redirecciones
 - Scripts de Leo (GA4 `G-ZFBBB3CQZB` + GTM) tal como los entregó, precedidos por Consent Mode v2 en «denegado». Solo en producción (D-017).
 - Banner de cookies propio: Aceptar y Rechazar con el mismo peso, elección guardada 6 meses, accesible con teclado, arriba de la barra del celular. Enlace «Preferencias de cookies» en el footer para cambiar la elección.
