@@ -1,6 +1,7 @@
 /**
  * Genera las variantes chicas de las fotos del tema para el srcset
- * (assets/images/NOMBRE-400.webp, -640, -960) y el logo del header en 128 px.
+ * (assets/images/NOMBRE-400.webp, -640, -960), recomprime los originales y
+ * arma el logo del header en 104 px (52 px al doble de densidad).
  *
  * Uso: node bin/imagenes.js   (necesita sharp: npm i sharp, fuera del repo
  *       o con NODE_PATH apuntando a una carpeta que lo tenga).
@@ -12,6 +13,9 @@ const fs = require( 'fs' );
 const path = require( 'path' );
 const sharp = require( 'sharp' );
 
+// Sin caché: en Windows sharp deja el archivo abierto y no se puede pisar.
+sharp.cache( false );
+
 const dir = path.join( __dirname, '..', 'wp-content', 'themes', 'urgencias', 'assets', 'images' );
 const anchos = [ 400, 640, 960 ];
 
@@ -20,6 +24,14 @@ const anchos = [ 400, 640, 960 ];
 
 	for ( const foto of fotos ) {
 		const origen = path.join( dir, foto );
+
+		// Original recomprimido: venían con calidad casi sin pérdida (hasta 311 KB).
+		const buffer = await sharp( fs.readFileSync( origen ) ).webp( { quality: 76 } ).toBuffer();
+		if ( buffer.length < fs.statSync( origen ).size ) {
+			fs.writeFileSync( origen, buffer );
+		}
+		console.log( `${ foto }\t${ Math.round( fs.statSync( origen ).size / 1024 ) } KB` );
+
 		const { width } = await sharp( origen ).metadata();
 
 		for ( const ancho of anchos.filter( ( a ) => a < width ) ) {
@@ -29,7 +41,7 @@ const anchos = [ 400, 640, 960 ];
 		}
 	}
 
-	const logo = path.join( dir, 'logo-128.webp' );
-	await sharp( path.join( dir, 'logo.png' ) ).resize( 128 ).webp( { quality: 90 } ).toFile( logo );
-	console.log( `logo-128.webp\t${ Math.round( fs.statSync( logo ).size / 1024 ) } KB` );
+	const logo = path.join( dir, 'logo-104.webp' );
+	await sharp( path.join( dir, 'logo.png' ) ).resize( 104 ).webp( { quality: 80 } ).toFile( logo );
+	console.log( `logo-104.webp\t${ Math.round( fs.statSync( logo ).size / 1024 ) } KB` );
 } )();

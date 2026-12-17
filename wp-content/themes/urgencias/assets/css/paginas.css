@@ -378,6 +378,11 @@
 	opacity: 0.75;
 }
 
+/* Sobre el rojo, el rótulo va en blanco pleno: al 75 % daba 3,16:1. */
+.ccard a.has-icon-whatsapp small {
+	opacity: 1;
+}
+
 .ccard strong {
 	font-family: var(--wp--preset--font-family--heading);
 	font-stretch: 115%;
