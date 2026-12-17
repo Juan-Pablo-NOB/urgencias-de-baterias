@@ -37,3 +37,6 @@ desktop.ini
 # Copia temporal de la maqueta y script para compararla con el sitio en local
 wp-content/themes/urgencias/_maqueta.html
 wp-content/themes/urgencias/_comparar.js
+
+# Paquetes para Hostinger (se arman con bin/empaquetar)
+dist/

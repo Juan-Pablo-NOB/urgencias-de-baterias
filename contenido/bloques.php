@@ -248,7 +248,9 @@ function urgencias_b_imagen( $archivo, $alt, $ratio = '16/10', $clase = 'media' 
 	);
 	$img   = sprintf(
 		'<img src="%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%s;object-fit:cover"/>',
-		esc_url( get_theme_file_uri( 'assets/images/' . $archivo ) ),
+		// Ruta relativa a la raíz: el contenido sirve igual en local, en la URL
+		// temporal de Hostinger y en el dominio real, sin search-replace.
+		esc_url( wp_make_link_relative( get_theme_file_uri( 'assets/images/' . $archivo ) ) ),
 		esc_attr( $alt ),
 		$ancho,
 		$alto,

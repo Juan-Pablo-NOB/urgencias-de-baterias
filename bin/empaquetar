@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Arma los paquetes para subir a Hostinger, a partir de lo commiteado en Git
+# (nunca entran archivos locales sin commitear, como la copia de la maqueta).
+#
+# Uso: bin/empaquetar        → dist/urgencias.zip, dist/urgencias-core.zip,
+#                              dist/urgencias-contenido.zip
+#
+# - urgencias.zip          tema (Apariencia › Temas › Añadir › Subir).
+# - urgencias-core.zip     plugin (Plugins › Añadir › Subir).
+# - urgencias-contenido.zip seed-paginas.php + contenido/, para correr con
+#                           WP-CLI por SSH: wp eval-file seed-paginas.php
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+if [ -n "$(git status --porcelain -- wp-content contenido bin/seed-paginas.php)" ]; then
+	echo "Hay cambios sin commitear en el tema, el plugin o el contenido: commitealos antes de empaquetar." >&2
+	exit 1
+fi
+
+mkdir -p dist
+rm -f dist/*.zip
+
+git archive --format=zip --prefix=urgencias/ -o dist/urgencias.zip HEAD:wp-content/themes/urgencias
+git archive --format=zip --prefix=urgencias-core/ -o dist/urgencias-core.zip HEAD:wp-content/plugins/urgencias-core
+git archive --format=zip -o dist/urgencias-contenido.zip HEAD contenido bin/seed-paginas.php
+
+echo "Paquetes de $(git rev-parse --short HEAD):"
+ls -lh dist/*.zip | awk '{print "  " $5 "\t" $9}'
