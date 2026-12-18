@@ -56,26 +56,26 @@ add_action( 'update_option_blogdescription', 'urgencias_core_vaciar_cache' );
  */
 function urgencias_core_cache_sesion( $cookie, $expira ) {
 	setcookie(
-		_lscache_vary,
-		sesion,
+		'_lscache_vary',
+		'sesion',
 		array(
-			expires  => $expira,
-			path     => /,
-			secure   => is_ssl(),
-			httponly => true,
-			samesite => Lax,
+			'expires'  => $expira,
+			'path'     => '/',
+			'secure'   => is_ssl(),
+			'httponly' => true,
+			'samesite' => 'Lax',
 		)
 	);
 }
-add_action( set_logged_in_cookie, urgencias_core_cache_sesion, 10, 2 );
+add_action( 'set_logged_in_cookie', 'urgencias_core_cache_sesion', 10, 2 );
 
 /**
  * Al cerrar sesión, la cookie se va y vuelve la caché.
  */
 function urgencias_core_cache_sin_sesion() {
-	setcookie( _lscache_vary, , time() - YEAR_IN_SECONDS, / );
+	setcookie( '_lscache_vary', '', time() - YEAR_IN_SECONDS, '/' );
 }
-add_action( clear_auth_cookie, urgencias_core_cache_sin_sesion );
+add_action( 'clear_auth_cookie', 'urgencias_core_cache_sin_sesion' );
 
 /**
  * Las fotos JPG o PNG que se suban a Medios generan sus tamaños en WebP:
