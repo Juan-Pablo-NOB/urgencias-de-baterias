@@ -104,3 +104,8 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 **Decisión:** se quita el `backdrop-filter` del header y de la barra móvil (fondo casi opaco), todo el CSS va en línea en el `<head>`, las fotos se sirven con srcset y las fuentes se recortan a los pesos, anchos y caracteres que usa el sitio.
 **Por qué:** el objetivo es 100 en PageSpeed. El desenfoque sumaba ~450 ms de bloqueo en celular; los 6 CSS externos bloqueaban la pintura; las fotos y la fuente de títulos eran lo más pesado de la carga.
 **Costo:** el header pierde el efecto vidrio (sobre fondo oscuro casi no se nota); cada HTML pesa ~15 KB más comprimido porque el CSS no se cachea aparte; si Leo escribe un símbolo raro fuera del set, ese carácter sale con la fuente de respaldo.
+
+## D-025 · Las URLs de las localidades quedan como «baterias-a-domicilio-X» (18/12/2026)
+**Decisión:** no se cambian los slugs (`/baterias-a-domicilio-funes/`, etc.).
+**Por qué:** Search Console del sitio viejo (12 meses) muestra que las búsquedas que traen gente son «baterias a domicilio rosario», «bateria a domicilio rosario», «cambio de bateria a domicilio» y «auxilio de baterias 24 hs». Nadie busca «urgencia de batería»: esa palabra ya está en el dominio como marca. El slug coincide con el título y el H1 de cada página.
+**Nota:** varias búsquedas piden «24 horas». Leo atiende de 8 a 23 h, así que no se promete 24 h; si algún día atiende de noche, es la oportunidad. Los volúmenes son muy bajos (el sitio viejo era una sola página): señal, no estadística.
