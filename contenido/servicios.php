@@ -155,7 +155,7 @@ function urgencias_contenido_servicios() {
 	// Vehículos y marcas.
 	$marcas = '';
 	foreach ( array(
-		array( 'Baterías Moura en Rosario y alrededores: la opción premium', 'Más de 50 años de trayectoria y presencia como equipo original en marcas de primera línea. La que más dura. 18 meses de garantía.', '18' ),
+		array( '<a href="/baterias-moura-rosario/">Baterías Moura en Rosario y alrededores</a>: la opción premium', 'Más de 50 años de trayectoria y presencia como equipo original en marcas de primera línea. La que más dura. 18 meses de garantía.', '18' ),
 		array( 'Baterías Pioneiro: la opción más económica', 'Muy buena relación precio-calidad, caja sellada y modelos EFB para start-stop. Cuesta menos que una Moura. 12 meses de garantía.', '12' ),
 		array( 'Baterías Sermat', 'Fabricación nacional, termoselladas y sin mantenimiento. 12 meses de garantía.', '12' ),
 	) as $i => $m ) {

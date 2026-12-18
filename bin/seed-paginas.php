@@ -26,6 +26,7 @@ require_once $urgencias_dir . 'servicios.php';
 require_once $urgencias_dir . 'auxilio.php';
 require_once $urgencias_dir . 'contacto.php';
 require_once $urgencias_dir . 'localidades.php';
+require_once $urgencias_dir . 'moura.php';
 
 $urgencias_actualizar = isset( $args ) && in_array( 'actualizar', (array) $args, true );
 
@@ -86,6 +87,7 @@ $urgencias_paginas = array(
 	'cambio-de-bateria-a-domicilio' => array( 'Cambio de batería a domicilio', urgencias_contenido_servicios() ),
 	'auxilio-de-bateria-rosario'    => array( 'Auxilio de batería', urgencias_contenido_auxilio() ),
 	'contacto'                      => array( 'Contacto', urgencias_contenido_contacto() ),
+	'baterias-moura-rosario'        => array( 'Baterías Moura en Rosario', urgencias_contenido_moura() ),
 );
 foreach ( urgencias_localidades_nombres() as $urgencias_slug => $urgencias_nombre ) {
 	$urgencias_paginas[ 'baterias-a-domicilio-' . $urgencias_slug ] = array(

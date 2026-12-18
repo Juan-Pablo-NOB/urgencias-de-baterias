@@ -19,6 +19,7 @@ $urgencias_marcas = array(
 		'etiqueta' => '<strong class="tag-premium">La opción premium.</strong> ',
 		'texto'    => 'Una marca con más de 50 años de trayectoria, elegida por fabricantes de autos de primera línea. Rendimiento parejo y larga vida útil, ideal si querés olvidarte de la batería por mucho tiempo.',
 		'meses'    => '18',
+		'enlace'   => array( '/baterias-moura-rosario/', 'Conocé las baterías Moura' ),
 	),
 	array(
 		'clase'    => '',
@@ -75,7 +76,7 @@ $urgencias_marcas = array(
 				<!-- /wp:heading -->
 
 				<!-- wp:paragraph {"className":"muted"} -->
-				<p class="muted"><?php echo wp_kses_post( $urgencias_marca['etiqueta'] ); ?><?php echo esc_html( $urgencias_marca['texto'] ); ?></p>
+				<p class="muted"><?php echo wp_kses_post( $urgencias_marca['etiqueta'] ); ?><?php echo esc_html( $urgencias_marca['texto'] ); ?><?php echo empty( $urgencias_marca['enlace'] ) ? '' : ' <a href="' . esc_url( $urgencias_marca['enlace'][0] ) . '">' . esc_html( $urgencias_marca['enlace'][1] ) . '</a>'; ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph {"className":"warranty"} -->

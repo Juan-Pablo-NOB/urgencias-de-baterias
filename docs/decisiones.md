@@ -135,3 +135,8 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 ## D-030 · Cloudflare solo como DNS por ahora (18/12/2026)
 **Decisión:** el dominio usa los nameservers de Cloudflare, pero los registros quedan en «Solo DNS» (nube gris). El caché y la protección los da la CDN de Hostinger (hcdn).
 **Por qué:** con dos CDN encadenadas hay que purgar caché en dos lugares, la renovación del SSL de Hostinger se complica y el beneficio para un sitio local chico es mínimo. Si aparece tráfico malicioso, se activa el proxy con SSL «Full (strict)» en un minuto.
+
+## D-031 · Página «Baterías Moura en Rosario» (18/12/2026)
+**Decisión:** nueva página `/baterias-moura-rosario/` (H1 «Baterías Moura en Rosario, a domicilio»): por qué Moura, las tres líneas (Estándar, EFB, AGM), el servicio a domicilio, cobertura, FAQ y CTA. Enlazada desde la tarjeta de Moura del Inicio, la de Servicios, el pie («Servicios») y la FAQ de las 8 localidades. No se agrega al menú principal para no tocar el diseño aprobado.
+**Por qué:** Search Console (propiedad de dominio, 12 meses) muestra 691 impresiones para «baterias moura rosario» sin una página que responda esa búsqueda.
+**Fuentes:** datos de la marca de moura.com.ar (fundación 1957, líneas, 18 meses de garantía, equipo original, ISO). Nada inventado: sin precios ni cifras de rendimiento.

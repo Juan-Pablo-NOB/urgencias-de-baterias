@@ -2,6 +2,9 @@
 
 La entrada más reciente arriba.
 
+## 18/12/2026 · Página de Moura
+- Nueva página Baterías Moura en Rosario (D-031), con enlaces internos desde Inicio, Servicios, pie y localidades. Meta descripción, BreadcrumbList y FAQPage salen solos.
+
 ## 18/12/2026 · Lanzamiento
 - Dominio a Cloudflare (nameservers koa/nora) con copia exacta de la zona de DonWeb; registros de correo y FTP en «Solo DNS».
 - Dominio conectado en Hostinger, URLs a https, SSL Let`s Encrypt de por vida, http y www con 301.

@@ -335,7 +335,7 @@ function urgencias_contenido_localidad( $slug, $refs ) {
 	// Preguntas: dos propias y tres comunes con el nombre de la localidad.
 	$faq   = $d['faq'];
 	$faq[] = array( '¿Atienden fines de semana en ' . $nombre . '?', 'Sí. Vamos a ' . $nombre . ' todos los días, fines de semana y feriados incluidos, de 8 a 23 h.' );
-	$faq[] = array( '¿Qué batería me conviene?', 'Depende del auto y de cuánto lo usás. Para máxima duración, Moura; si buscás la opción más económica sin resignar calidad, Sermat o Pioneiro. Te recomendamos según tu caso antes de salir.' );
+	$faq[] = array( '¿Qué batería me conviene?', 'Depende del auto y de cuánto lo usás. Para máxima duración, <a href="/baterias-moura-rosario/">Moura</a>; si buscás la opción más económica sin resignar calidad, Sermat o Pioneiro. Te recomendamos según tu caso antes de salir.' );
 	$faq[] = array( '¿Cómo pago?', 'Con tarjeta de crédito, débito, efectivo o transferencia, en el momento de la colocación.' );
 
 	$c .= urgencias_b_seccion(

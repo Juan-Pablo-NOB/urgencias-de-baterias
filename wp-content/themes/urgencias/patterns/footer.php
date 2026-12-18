@@ -49,6 +49,7 @@ $urgencias_localidades = array(
 			<ul class="wp-block-list">
 				<!-- wp:list-item --><li><a href="/cambio-de-bateria-a-domicilio/"><?php esc_html_e( 'Cambio de batería', 'urgencias' ); ?></a></li><!-- /wp:list-item -->
 				<!-- wp:list-item --><li><a href="/auxilio-de-bateria-rosario/"><?php esc_html_e( 'Auxilio de batería', 'urgencias' ); ?></a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/baterias-moura-rosario/"><?php esc_html_e( 'Baterías Moura', 'urgencias' ); ?></a></li><!-- /wp:list-item -->
 				<!-- wp:list-item --><li><a href="/contacto/"><?php esc_html_e( 'Contacto', 'urgencias' ); ?></a></li><!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->
