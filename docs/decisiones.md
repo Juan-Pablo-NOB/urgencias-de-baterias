@@ -124,3 +124,4 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 **Decisión:** el hero de cada localidad deja de usar la foto de Leo y alterna tres fotos de trabajo (auxilio con pinzas, colocación de batería y medición), sin repetir en la misma página la foto de la sección «ángulo». El alt nombra la localidad y describe la foto. La foto de Leo queda en Inicio y Quiénes somos.
 **Por qué:** en la foto de Leo se reconoce el Monumento a la Bandera: en Funes o Roldán contradice el lugar y repetida en 8 páginas se ve igual en todas. Leo no tiene fotos propias de cada localidad.
 **Pendiente:** si Leo consigue fotos reales trabajando en las localidades, reemplazan a estas (son mejores para el negocio y para Google).
+**18/12/2026:** se le ofreció a Leo una foto distinta por localidad (Unsplash, licencia libre). Prefiere dejar sus fotos alternadas: no cambia el posicionamiento. Queda así.
