@@ -125,3 +125,8 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 **Por qué:** en la foto de Leo se reconoce el Monumento a la Bandera: en Funes o Roldán contradice el lugar y repetida en 8 páginas se ve igual en todas. Leo no tiene fotos propias de cada localidad.
 **Pendiente:** si Leo consigue fotos reales trabajando en las localidades, reemplazan a estas (son mejores para el negocio y para Google).
 **18/12/2026:** se le ofreció a Leo una foto distinta por localidad (Unsplash, licencia libre). Prefiere dejar sus fotos alternadas: no cambia el posicionamiento. Queda así.
+
+## D-029 · El dominio queda en la cuenta de Juan Pablo (reemplaza a D-027) (18/12/2026)
+**Decisión:** Leo pidió que el dominio quede a nombre de Juan Pablo, en su cuenta de Hostinger, y que le avise antes de cada renovación. Leo no crea cuenta.
+**Por qué:** son amigos y ya se manejan así; Leo no quiere ocuparse de cuentas.
+**Ojo:** la renovación queda a cargo de Juan Pablo: activar la renovación automática en hPanel y avisarle a Leo un mes antes del vencimiento.
