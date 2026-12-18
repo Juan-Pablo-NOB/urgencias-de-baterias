@@ -156,6 +156,9 @@ add_filter( 'rest_endpoints', 'urgencias_core_rest_sin_usuarios' );
  * @return string
  */
 function urgencias_core_error_login() {
+	if ( (int) get_transient( urgencias_core_login_clave() ) >= URGENCIAS_CORE_LOGIN_MAX ) {
+		return esc_html__( 'Demasiados intentos fallidos. Probá de nuevo en 15 minutos.', 'urgencias-core' );
+	}
 	return esc_html__( 'Usuario o contraseña incorrectos.', 'urgencias-core' );
 }
 add_filter( 'login_errors', 'urgencias_core_error_login' );
