@@ -165,3 +165,64 @@ add_filter( 'login_errors', 'urgencias_core_error_login' );
  * clases del body de las páginas de autor: el sitio no tiene blog.
  */
 add_filter( 'author_rewrite_rules', '__return_empty_array' );
+
+/**
+ * Límite de intentos de acceso: 5 errores seguidos desde la misma IP
+ * bloquean el login 15 minutos. Frena los ataques de fuerza bruta contra
+ * wp-login.php, el más común en WordPress.
+ */
+const URGENCIAS_CORE_LOGIN_MAX     = 5;
+const URGENCIAS_CORE_LOGIN_BLOQUEO = 15 * MINUTE_IN_SECONDS;
+
+/**
+ * Clave del contador de errores para la IP actual.
+ *
+ * @return string
+ */
+function urgencias_core_login_clave() {
+	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	return 'urgencias_login_' . md5( $ip );
+}
+
+/**
+ * Rechaza el acceso mientras la IP está bloqueada, aunque la contraseña
+ * sea correcta.
+ *
+ * @param WP_User|WP_Error|null $usuario Resultado de la autenticación.
+ * @return WP_User|WP_Error|null
+ */
+function urgencias_core_login_bloqueado( $usuario ) {
+	if ( (int) get_transient( urgencias_core_login_clave() ) >= URGENCIAS_CORE_LOGIN_MAX ) {
+		return new WP_Error(
+			'urgencias_bloqueado',
+			esc_html__( 'Demasiados intentos fallidos. Probá de nuevo en 15 minutos.', 'urgencias-core' )
+		);
+	}
+	return $usuario;
+}
+add_filter( 'authenticate', 'urgencias_core_login_bloqueado', 99 );
+
+/**
+ * Suma un error al contador de la IP.
+ */
+function urgencias_core_login_fallido() {
+	$clave = urgencias_core_login_clave();
+	set_transient( $clave, (int) get_transient( $clave ) + 1, URGENCIAS_CORE_LOGIN_BLOQUEO );
+}
+add_action( 'wp_login_failed', 'urgencias_core_login_fallido' );
+
+/**
+ * Un acceso correcto pone el contador en cero.
+ */
+function urgencias_core_login_correcto() {
+	delete_transient( urgencias_core_login_clave() );
+}
+add_action( 'wp_login', 'urgencias_core_login_correcto' );
+
+/**
+ * Sin comentarios: el sitio no los muestra, pero WordPress los aceptaba por
+ * wp-comments-post.php y solo llegaba spam.
+ */
+add_filter( 'comments_open', '__return_false', 20 );
+add_filter( 'pings_open', '__return_false', 20 );
+add_filter( 'comments_array', '__return_empty_array', 20 );
