@@ -153,3 +153,10 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 ## D-033 · Se saca el GA4 G-ZFBBB3CQZB (18/12/2026)
 **Decisión:** el plugin deja de cargar gtag.js con `G-ZFBBB3CQZB`. La medición queda solo en GTM (`GTM-MWG8GP4R`), que ya incluye el GA4 activo `G-9F0FPDSXQN` y Google Ads (`AW-11357880590`). El Consent Mode v2 sigue igual: el `gtag()` del consentimiento escribe en el dataLayer que lee GTM.
 **Por qué:** PageSpeed marcó errores de consola. `googletagmanager.com/gtag/js?id=G-ZFBBB3CQZB` responde 404, o sea que esa propiedad ya no existe y no medía nada. Además, es un script menos.
+
+## D-034 · GTM con carga diferida (18/12/2026)
+**Decisión:** GTM entra con la primera interacción (scroll, toque, tecla) o a los 6 s de cargada la página, lo que pase antes. El Consent Mode sigue cargando primero, en línea. Los eventos que se empujan antes quedan en el dataLayer y GTM los procesa al llegar.
+**Por qué:** GTM y Google Ads eran lo único que bajaba el rendimiento (Total Blocking Time de 190 a 280 ms en PageSpeed). Lighthouse local en celular: de 78 a 99, con un TBT de 480 ms a 50–60 ms.
+**Costo aceptado:** una visita que se va antes de 6 s sin tocar nada puede no registrarse en Analytics. Las conversiones no se pierden: WhatsApp abre en otra pestaña y la llamada abre el marcador, así que la página sigue viva cuando GTM procesa el evento.
+**Verificado en producción:** al abrir la página no carga nada de Google; con scroll o a los 6 s entran GTM-MWG8GP4R, G-9F0FPDSXQN y AW-11357880590.
+**Además:** las fotos de Inicio y Auxilio se recomprimieron (-7 KB cada una) y el logo del encabezado usa srcset 88/104 px.

@@ -4,6 +4,7 @@ La entrada más reciente arriba.
 
 ## 18/12/2026 · PageSpeed tras el lanzamiento
 - Celular 100/100/96/100 y compu 95 (TBT 190 ms). El 96 de Recomendaciones venía de los 404 del GA4 G-ZFBBB3CQZB, que ya no existe: se sacó (D-033).
+- Después: Recomendaciones 100, compu 99, celular 94 (TBT 280 ms de GTM y Ads). GTM pasó a carga diferida y se ajustaron 3 imágenes (D-034). Lighthouse local en celular: de 78 a 99.
 
 ## 18/12/2026 · Caché, login y manual
 - D-032: caché de páginas LiteSpeed con vaciado automático, límite de login, comentarios cerrados y medios en WebP, todo en el plugin propio. Verificado en producción: hit/miss, purga y bloqueo.
