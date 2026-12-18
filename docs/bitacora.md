@@ -2,6 +2,11 @@
 
 La entrada más reciente arriba.
 
+## 18/12/2026 · Caché, login y manual
+- D-032: caché de páginas LiteSpeed con vaciado automático, límite de login, comentarios cerrados y medios en WebP, todo en el plugin propio. Verificado en producción: hit/miss, purga y bloqueo.
+- Incidente: un despliegue con un error de sintaxis (comillas perdidas en la terminal) dejó las páginas sin caché con error crítico 1 o 2 minutos. Se corrigió y desde entonces se corre \`php -l\` antes de empaquetar.
+- Nuevo \`docs/manual-de-uso.md\`: cómo cambiar textos, imágenes, colores y tipografías desde WordPress.
+
 ## 18/12/2026 · Página de Moura y transferencia
 - Transferencia del dominio iniciada de DonWeb (dattatec.com SRL) a Hostinger, con los nameservers de Cloudflare sin cambios.
 - Nueva página Baterías Moura en Rosario (D-031), con enlaces internos desde Inicio, Servicios, pie y localidades. Meta descripción, BreadcrumbList y FAQPage salen solos.

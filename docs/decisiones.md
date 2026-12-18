@@ -140,3 +140,12 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 **Decisión:** nueva página `/baterias-moura-rosario/` (H1 «Baterías Moura en Rosario, a domicilio»): por qué Moura, las tres líneas (Estándar, EFB, AGM), el servicio a domicilio, cobertura, FAQ y CTA. Enlazada desde la tarjeta de Moura del Inicio, la de Servicios, el pie («Servicios») y la FAQ de las 8 localidades. No se agrega al menú principal para no tocar el diseño aprobado.
 **Por qué:** Search Console (propiedad de dominio, 12 meses) muestra 691 impresiones para «baterias moura rosario» sin una página que responda esa búsqueda.
 **Fuentes:** datos de la marca de moura.com.ar (fundación 1957, líneas, 18 meses de garantía, equipo original, ISO). Nada inventado: sin precios ni cifras de rendimiento.
+
+## D-032 · Sin plugins de terceros: caché, login y medios en el plugin propio (18/12/2026)
+**Decisión:** no se instalan plugins de caché, seguridad ni SEO. Lo que faltaba se resolvió en `urgencias-core`:
+- **Caché de páginas** del servidor LiteSpeed de Hostinger, activada en `config/htaccess-cache.conf` para visitas sin sesión. `inc/rendimiento.php` la vacía en cada guardado (cabecera `X-LiteSpeed-Purge`). Con la sesión iniciada se separa con la cookie `_lscache_vary`. Respuesta del servidor: de ~0,30 s a ~0,18 s.
+- **Límite de login:** 5 errores seguidos bloquean la IP 15 minutos.
+- **Comentarios y pings cerrados:** el sitio no los muestra y solo entraba spam.
+- **Fotos subidas a Medios:** sus tamaños se generan en WebP.
+**Por qué:** SEO (meta, schema, sitemap), cabeceras de seguridad y cookies ya estaban hechos. Un plugin de caché o de seguridad duplicaría eso, sumaría peso y opciones que pueden romper la velocidad.
+**Descartado:** LiteSpeed Cache, Wordfence, Yoast/Rank Math (duplican lo existente). Las copias de seguridad quedan a cargo de Hostinger y del repo.
