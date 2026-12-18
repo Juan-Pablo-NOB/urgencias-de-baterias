@@ -1,6 +1,6 @@
 <?php
 /**
- * Scripts de medición del cliente (GA4 + GTM) con Consent Mode v2 (D-009).
+ * Scripts de medición del cliente (GTM, que lleva GA4 y Ads) con Consent Mode v2 (D-009).
  *
  * Los IDs son los que entregó el cliente; si confirma otros, se cambian acá.
  * Solo se cargan en producción: en local y en staging no ensucian las
@@ -11,7 +11,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const URGENCIAS_CORE_GA4 = 'G-ZFBBB3CQZB';
 const URGENCIAS_CORE_GTM = 'GTM-MWG8GP4R';
 
 /**
@@ -48,16 +47,9 @@ if (document.cookie.indexOf('urgencias_cookies=si') !== -1) {
 JS;
 	wp_print_inline_script_tag( $consent );
 
-	// Google tag (gtag.js), como lo entregó el cliente.
-	wp_print_script_tag(
-		array(
-			'async' => true,
-			'src'   => 'https://www.googletagmanager.com/gtag/js?id=' . rawurlencode( URGENCIAS_CORE_GA4 ),
-		)
-	);
-	wp_print_inline_script_tag( "gtag('js', new Date());\ngtag('config', '" . esc_js( URGENCIAS_CORE_GA4 ) . "');" );
-
-	// Google Tag Manager, como lo entregó el cliente.
+	// Google Tag Manager, como lo entregó el cliente. Adentro van GA4
+	// (G-9F0FPDSXQN) y Google Ads. El gtag.js directo de G-ZFBBB3CQZB se sacó
+	// en D-033: esa propiedad ya no existe y respondía 404.
 	wp_print_inline_script_tag(
 		"(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','" . esc_js( URGENCIAS_CORE_GTM ) . "');"
 	);

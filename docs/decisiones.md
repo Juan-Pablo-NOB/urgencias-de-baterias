@@ -149,3 +149,7 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 - **Fotos subidas a Medios:** sus tamaños se generan en WebP.
 **Por qué:** SEO (meta, schema, sitemap), cabeceras de seguridad y cookies ya estaban hechos. Un plugin de caché o de seguridad duplicaría eso, sumaría peso y opciones que pueden romper la velocidad.
 **Descartado:** LiteSpeed Cache, Wordfence, Yoast/Rank Math (duplican lo existente). Las copias de seguridad quedan a cargo de Hostinger y del repo.
+
+## D-033 · Se saca el GA4 G-ZFBBB3CQZB (18/12/2026)
+**Decisión:** el plugin deja de cargar gtag.js con `G-ZFBBB3CQZB`. La medición queda solo en GTM (`GTM-MWG8GP4R`), que ya incluye el GA4 activo `G-9F0FPDSXQN` y Google Ads (`AW-11357880590`). El Consent Mode v2 sigue igual: el `gtag()` del consentimiento escribe en el dataLayer que lee GTM.
+**Por qué:** PageSpeed marcó errores de consola. `googletagmanager.com/gtag/js?id=G-ZFBBB3CQZB` responde 404, o sea que esa propiedad ya no existe y no medía nada. Además, es un script menos.

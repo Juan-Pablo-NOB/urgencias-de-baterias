@@ -2,6 +2,9 @@
 
 La entrada más reciente arriba.
 
+## 18/12/2026 · PageSpeed tras el lanzamiento
+- Celular 100/100/96/100 y compu 95 (TBT 190 ms). El 96 de Recomendaciones venía de los 404 del GA4 G-ZFBBB3CQZB, que ya no existe: se sacó (D-033).
+
 ## 18/12/2026 · Caché, login y manual
 - D-032: caché de páginas LiteSpeed con vaciado automático, límite de login, comentarios cerrados y medios en WebP, todo en el plugin propio. Verificado en producción: hit/miss, purga y bloqueo.
 - Incidente: un despliegue con un error de sintaxis (comillas perdidas en la terminal) dejó las páginas sin caché con error crítico 1 o 2 minutos. Se corrigió y desde entonces se corre \`php -l\` antes de empaquetar.
