@@ -47,6 +47,37 @@ add_action( 'update_option_blogname', 'urgencias_core_vaciar_cache' );
 add_action( 'update_option_blogdescription', 'urgencias_core_vaciar_cache' );
 
 /**
+ * Con la sesión iniciada no se usa la caché: LiteSpeed busca la página
+ * guardada antes de leer las reglas del .htaccess, pero separa la caché por
+ * la cookie _lscache_vary. Al iniciar sesión se pone; al cerrarla se borra.
+ *
+ * @param string $cookie Cookie de sesión (no se usa).
+ * @param int    $expira Vencimiento de la sesión.
+ */
+function urgencias_core_cache_sesion( $cookie, $expira ) {
+	setcookie(
+		_lscache_vary,
+		sesion,
+		array(
+			expires  => $expira,
+			path     => /,
+			secure   => is_ssl(),
+			httponly => true,
+			samesite => Lax,
+		)
+	);
+}
+add_action( set_logged_in_cookie, urgencias_core_cache_sesion, 10, 2 );
+
+/**
+ * Al cerrar sesión, la cookie se va y vuelve la caché.
+ */
+function urgencias_core_cache_sin_sesion() {
+	setcookie( _lscache_vary, , time() - YEAR_IN_SECONDS, / );
+}
+add_action( clear_auth_cookie, urgencias_core_cache_sin_sesion );
+
+/**
  * Las fotos JPG o PNG que se suban a Medios generan sus tamaños en WebP:
  * pesan bastante menos y mantienen el rendimiento del sitio.
  *
