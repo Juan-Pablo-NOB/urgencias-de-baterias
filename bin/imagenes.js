@@ -44,4 +44,8 @@ const anchos = [ 400, 640, 960 ];
 	const logo = path.join( dir, 'logo-104.webp' );
 	await sharp( path.join( dir, 'logo.png' ) ).resize( 104 ).webp( { quality: 80 } ).toFile( logo );
 	console.log( `logo-104.webp\t${ Math.round( fs.statSync( logo ).size / 1024 ) } KB` );
+
+	// Logo del header en celular: 44 px, al doble de densidad (D-034).
+	const logo88 = path.join( dir, 'logo-88.webp' );
+	await sharp( path.join( dir, 'logo.png' ) ).resize( 88 ).webp( { quality: 82, effort: 6 } ).toFile( logo88 );
 } )();

@@ -47,12 +47,33 @@ if (document.cookie.indexOf('urgencias_cookies=si') !== -1) {
 JS;
 	wp_print_inline_script_tag( $consent );
 
-	// Google Tag Manager, como lo entregó el cliente. Adentro van GA4
-	// (G-9F0FPDSXQN) y Google Ads. El gtag.js directo de G-ZFBBB3CQZB se sacó
-	// en D-033: esa propiedad ya no existe y respondía 404.
-	wp_print_inline_script_tag(
-		"(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','" . esc_js( URGENCIAS_CORE_GTM ) . "');"
-	);
+	// Google Tag Manager, que lleva GA4 (G-9F0FPDSXQN) y Google Ads. El gtag.js
+	// directo de G-ZFBBB3CQZB se sacó en D-033 porque esa propiedad ya no existe.
+	//
+	// Carga diferida (D-034): GTM entra con la primera interacción (scroll,
+	// toque, tecla) o a los 6 s de cargada la página, lo que pase antes. Así no
+	// compite con la primera pintura. Los eventos que se empujan antes quedan
+	// en el dataLayer y GTM los procesa al llegar. WhatsApp abre en otra pestaña
+	// y la llamada abre el marcador, así que la conversión se registra igual.
+	$gtm = <<<'JS'
+(function(w,d,i){
+	var listo=false,ev=['scroll','pointerdown','keydown','touchstart'];
+	function cargar(){
+		if(listo){return;}
+		listo=true;
+		ev.forEach(function(e){w.removeEventListener(e,cargar,{passive:true});});
+		w.dataLayer=w.dataLayer||[];
+		w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+		var j=d.createElement('script');
+		j.async=true;
+		j.src='https://www.googletagmanager.com/gtm.js?id='+i;
+		d.head.appendChild(j);
+	}
+	ev.forEach(function(e){w.addEventListener(e,cargar,{passive:true});});
+	w.addEventListener('load',function(){setTimeout(cargar,6000);});
+})(window,document,'%s');
+JS;
+	wp_print_inline_script_tag( sprintf( $gtm, esc_js( URGENCIAS_CORE_GTM ) ) );
 }
 add_action( 'wp_head', 'urgencias_core_head_medicion', 1 );
 

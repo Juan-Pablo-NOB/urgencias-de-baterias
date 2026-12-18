@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 	<!-- wp:group {"className":"brand","layout":{"type":"flex","flexWrap":"nowrap"},"style":{"spacing":{"blockGap":"12px"}}} -->
 	<div class="wp-block-group brand">
 		<!-- wp:image {"width":"52px","height":"52px","sizeSlug":"full","linkDestination":"custom","className":"brand__logo"} -->
-		<figure class="wp-block-image size-full is-resized brand__logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-104.webp' ) ); ?>" alt="<?php esc_attr_e( 'Urgencias de Baterías, inicio', 'urgencias' ); ?>" style="width:52px;height:52px"/></a></figure>
+		<figure class="wp-block-image size-full is-resized brand__logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-104.webp' ) ); ?>" srcset="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-88.webp' ) ); ?> 88w, <?php echo esc_url( get_theme_file_uri( 'assets/images/logo-104.webp' ) ); ?> 104w" sizes="(max-width: 979px) 44px, 52px" alt="<?php esc_attr_e( 'Urgencias de Baterías, inicio', 'urgencias' ); ?>" style="width:52px;height:52px"/></a></figure>
 		<!-- /wp:image -->
 
 		<!-- wp:paragraph {"className":"brand__name"} -->
