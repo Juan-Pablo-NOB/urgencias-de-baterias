@@ -2,6 +2,13 @@
 
 La entrada más reciente arriba.
 
+## 18/12/2026 · Lanzamiento
+- Dominio a Cloudflare (nameservers koa/nora) con copia exacta de la zona de DonWeb; registros de correo y FTP en «Solo DNS».
+- Dominio conectado en Hostinger, URLs a https, SSL Let`s Encrypt de por vida, http y www con 301.
+- Fuera modo revisión y noindex. GA4 y GTM de Leo cargan. Las 15 páginas en 200, 404 y sitemap bien, sin restos del dominio temporal.
+- CSP ampliada para Google Ads (googlesyndication, google.com.ar).
+- Leo decidió: dominio a nombre de Juan Pablo (D-029); Cloudflare solo DNS por ahora (D-030).
+
 ## 18/12/2026 · Fotos del hero de las localidades
 - Hero de las 8 localidades con fotos alternadas y alt propio (D-028). Nueva foto `medicion-de-bateria-a-domicilio.webp` (944×755, 27 KB, con variantes).
 - Arreglo: `upgrade-insecure-requests` de la CSP solo con HTTPS; en el sitio local (http) rompía la carga de CSS e imágenes.

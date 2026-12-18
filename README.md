@@ -2,7 +2,7 @@
 
 Rediseño completo de [urgenciasdebaterias.com](https://urgenciasdebaterias.com/), un servicio de venta, colocación y auxilio de baterías a domicilio en Rosario (Santa Fe, Argentina), y migración desde un constructor cerrado (DonWeb SitioSimple) a WordPress en Hostinger con **tema de bloques y plugin desarrollados desde cero**.
 
-> Estado: **desarrollo terminado en local** (espejo de la maqueta aprobada, revisado en celular, tablet y escritorio) · siguiente paso: subida a Hostinger con URL temporal · lanzamiento previsto: febrero 2027.
+> Estado: **publicado en https://urgenciasdebaterias.com** (18/12/2026, Hostinger + DNS en Cloudflare) · pendiente: transferencia del dominio desde DonWeb antes del 03/03/2027.
 
 ---
 

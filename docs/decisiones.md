@@ -130,3 +130,7 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 **Decisión:** Leo pidió que el dominio quede a nombre de Juan Pablo, en su cuenta de Hostinger, y que le avise antes de cada renovación. Leo no crea cuenta.
 **Por qué:** son amigos y ya se manejan así; Leo no quiere ocuparse de cuentas.
 **Ojo:** la renovación queda a cargo de Juan Pablo: activar la renovación automática en hPanel y avisarle a Leo un mes antes del vencimiento.
+
+## D-030 · Cloudflare solo como DNS por ahora (18/12/2026)
+**Decisión:** el dominio usa los nameservers de Cloudflare, pero los registros quedan en «Solo DNS» (nube gris). El caché y la protección los da la CDN de Hostinger (hcdn).
+**Por qué:** con dos CDN encadenadas hay que purgar caché en dos lugares, la renovación del SSL de Hostinger se complica y el beneficio para un sitio local chico es mínimo. Si aparece tráfico malicioso, se activa el proxy con SSL «Full (strict)» en un minuto.
