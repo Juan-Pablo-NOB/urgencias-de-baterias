@@ -28,7 +28,7 @@ if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
  * @return string
  */
 function urgencias_core_csp() {
-	$google = 'https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.googleadservices.com';
+	$google = 'https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.doubleclick.net https://*.google.com https://*.google.com.ar https://*.googleadservices.com https://*.googlesyndication.com';
 	$meta   = 'https://connect.facebook.net https://*.facebook.com';
 
 	$politica = array(
