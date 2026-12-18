@@ -40,8 +40,8 @@ Así los nameservers ya son los de Cloudflare cuando cambia el registrador y el 
 - [ ] Seguridad A+ (D-026): CSP con nonce en modo `Report-Only`, comprobar con Tag Assistant que las etiquetas de GTM de Leo no generan avisos y recién ahí pasarla a modo real. Hoy: nota A (securityheaders.com, 18/12/2026), limitada por `unsafe-inline`.
 
 ## Fase 4 · Transferencia del dominio (primera quincena de febrero, al menos 2 semanas antes del 03/03)
-- [ ] DonWeb: desactivar el bloqueo y pedir el código EPP (**no se guarda en el repo**).
-- [ ] Hostinger del titular: transferir el dominio con el código EPP.
+- [x] DonWeb: desactivar el bloqueo y pedir el código EPP (**no se guarda en el repo**). 18/12/2026.
+- [x] Hostinger (cuenta de Juan Pablo, D-029): transferencia iniciada el 18/12/2026 (AR$ 20.699, incluye un año: vence 03/03/2028), manteniendo los nameservers de Cloudflare.
 - [ ] Confirmar los correos de aprobación y esperar de 5 a 7 días.
 - [ ] Comprobar el dominio en la cuenta del titular, los nameservers sin cambios y la renovación automática.
 

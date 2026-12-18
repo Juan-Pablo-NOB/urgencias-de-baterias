@@ -2,7 +2,8 @@
 
 La entrada más reciente arriba.
 
-## 18/12/2026 · Página de Moura
+## 18/12/2026 · Página de Moura y transferencia
+- Transferencia del dominio iniciada de DonWeb (dattatec.com SRL) a Hostinger, con los nameservers de Cloudflare sin cambios.
 - Nueva página Baterías Moura en Rosario (D-031), con enlaces internos desde Inicio, Servicios, pie y localidades. Meta descripción, BreadcrumbList y FAQPage salen solos.
 
 ## 18/12/2026 · Lanzamiento
