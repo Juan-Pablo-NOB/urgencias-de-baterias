@@ -6,7 +6,7 @@ La entrada más reciente arriba.
 - PageSpeed oficial: Home 98/100 (celular/compu); Funes y Cambio de batería 100/100. Accesibilidad y prácticas 100 en todo. SEO queda para el lanzamiento (noindex).
 - Search Console del sitio viejo recuperado por Juan Pablo con su cuenta: confirma las URLs actuales (D-025).
 - Dominio: opción B (D-027) y orden acordado en migracion.md.
-- Seguridad (D-026): cabeceras y endurecimiento en `inc/seguridad.php` + `config/htaccess-seguridad.conf`, probado en Hostinger (rutas sensibles en 403, ?author= redirige).
+- Seguridad (D-026): cabeceras y endurecimiento en `inc/seguridad.php` + `config/htaccess-seguridad.conf`, probado en Hostinger (rutas sensibles en 403, ?author= redirige). securityheaders.com: **A** (seis cabeceras en verde; limitada por `unsafe-inline`, el A+ con nonce queda para el lanzamiento). El editor guarda bien.
 
 ## 17/12/2026 · Lighthouse en el sitio temporal
 Punto de partida (Home, celular): rendimiento 68, accesibilidad 93, prácticas 100, SEO 66.

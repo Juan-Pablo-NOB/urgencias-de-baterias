@@ -37,6 +37,7 @@ Así los nameservers ya son los de Cloudflare cuando cambia el registrador y el 
 - [ ] Hostinger: conectar el dominio real, SSL y HTTPS forzado. Cloudflare: SSL **Full (strict)**.
 - [ ] Redirecciones 301: solo `/auth/facebook/redirect` y `/auth/google/redirect` → `/` (el sitio viejo tenía una sola URL). Revisar en Search Console si hay otras URLs indexadas.
 - [ ] Revisión final con el dominio real, con y sin `www`.
+- [ ] Seguridad A+ (D-026): CSP con nonce en modo `Report-Only`, comprobar con Tag Assistant que las etiquetas de GTM de Leo no generan avisos y recién ahí pasarla a modo real. Hoy: nota A (securityheaders.com, 18/12/2026), limitada por `unsafe-inline`.
 
 ## Fase 4 · Transferencia del dominio (primera quincena de febrero, al menos 2 semanas antes del 03/03)
 - [ ] DonWeb: desactivar el bloqueo y pedir el código EPP (**no se guarda en el repo**).
