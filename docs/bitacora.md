@@ -2,6 +2,10 @@
 
 La entrada más reciente arriba.
 
+## 18/12/2026 · Fotos del hero de las localidades
+- Hero de las 8 localidades con fotos alternadas y alt propio (D-028). Nueva foto `medicion-de-bateria-a-domicilio.webp` (944×755, 27 KB, con variantes).
+- Arreglo: `upgrade-insecure-requests` de la CSP solo con HTTPS; en el sitio local (http) rompía la carga de CSS e imágenes.
+
 ## 18/12/2026 · PageSpeed 100, URLs, dominio y seguridad
 - PageSpeed oficial: Home 98/100 (celular/compu); Funes y Cambio de batería 100/100. Accesibilidad y prácticas 100 en todo. SEO queda para el lanzamiento (noindex).
 - Search Console del sitio viejo recuperado por Juan Pablo con su cuenta: confirma las URLs actuales (D-025).

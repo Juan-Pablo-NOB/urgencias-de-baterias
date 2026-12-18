@@ -56,7 +56,11 @@ function urgencias_core_csp() {
 	foreach ( $politica as $directiva => $valor ) {
 		$partes[] = trim( $directiva . ' ' . $valor );
 	}
-	$partes[] = 'upgrade-insecure-requests';
+	// Solo con HTTPS: en el sitio local (http) haría que el navegador pida
+	// todo por https y no cargaría nada.
+	if ( is_ssl() ) {
+		$partes[] = 'upgrade-insecure-requests';
+	}
 
 	return implode( '; ', $partes );
 }

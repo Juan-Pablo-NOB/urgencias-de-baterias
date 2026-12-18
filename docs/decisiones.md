@@ -119,3 +119,8 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 **Decisión:** opción B. El dominio se transfiere a una cuenta de Hostinger de Leo (él paga el dominio); el sitio queda en el plan Business de Juan Pablo, que le cobra hosting y mantenimiento.
 **Por qué:** el dominio es la identidad del negocio y tiene que ser del titular; no hace falta que Leo pague otro plan. Si algún día se independiza, se muda solo el hosting.
 **Riesgo:** el plan se comparte con otro sitio (ver migracion.md).
+
+## D-028 · Fotos del hero alternadas en las localidades (18/12/2026)
+**Decisión:** el hero de cada localidad deja de usar la foto de Leo y alterna tres fotos de trabajo (auxilio con pinzas, colocación de batería y medición), sin repetir en la misma página la foto de la sección «ángulo». El alt nombra la localidad y describe la foto. La foto de Leo queda en Inicio y Quiénes somos.
+**Por qué:** en la foto de Leo se reconoce el Monumento a la Bandera: en Funes o Roldán contradice el lugar y repetida en 8 páginas se ve igual en todas. Leo no tiene fotos propias de cada localidad.
+**Pendiente:** si Leo consigue fotos reales trabajando en las localidades, reemplazan a estas (son mejores para el negocio y para Google).

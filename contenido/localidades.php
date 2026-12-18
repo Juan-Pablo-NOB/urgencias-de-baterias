@@ -25,7 +25,8 @@ function urgencias_localidades_datos() {
 		'alvear'                  => array(
 			'nombre'            => 'Alvear',
 			'lead'              => 'Si el auto no arranca en Alvear, escribinos. Hacemos baterías a domicilio en Alvear: vamos a donde esté el vehículo, en tu casa o en el estacionamiento del trabajo, y colocamos la batería nueva en el momento.',
-			'hero_alt'          => 'Baterías a domicilio en Alvear: Leo, técnico de Urgencias de Baterías',
+			'hero_foto'         => 'auxilio-de-bateria-rosario.webp',
+			'hero_alt'          => 'Auxilio de batería en Alvear: técnico conectando las pinzas a la batería del auto',
 			'llegada_titulo'    => 'Cuánto tardamos en llegar a Alvear',
 			'llegada_texto'     => 'Salimos apenas nos confirmás el pedido. El tiempo de llegada a Alvear depende del tránsito. Consultanos el costo del traslado por WhatsApp.',
 			'angulo_antetitulo' => 'Lo típico en Alvear',
@@ -46,7 +47,8 @@ function urgencias_localidades_datos() {
 		'capitan-bermudez'        => array(
 			'nombre'            => 'Capitán Bermúdez',
 			'lead'              => 'Si el auto o la camioneta no arranca en Capitán Bermúdez, escribinos. Hacemos baterías a domicilio en Capitán Bermúdez: vamos a donde esté el vehículo y colocamos la batería nueva en el momento, con garantía escrita.',
-			'hero_alt'          => 'Baterías a domicilio en Capitán Bermúdez: Leo, técnico de Urgencias de Baterías',
+			'hero_foto'         => 'cambio-de-bateria-a-domicilio-rosario.webp',
+			'hero_alt'          => 'Cambio de batería a domicilio en Capitán Bermúdez: colocación de la batería nueva en el auto',
 			'llegada_titulo'    => 'Cuánto tardamos en llegar a Capitán Bermúdez',
 			'llegada_texto'     => 'Salimos apenas nos confirmás el pedido. El tiempo de llegada a Capitán Bermúdez depende del tránsito. Consultanos el costo del traslado por WhatsApp.',
 			'angulo_antetitulo' => 'Pickups, SUV y camionetas',
@@ -67,7 +69,8 @@ function urgencias_localidades_datos() {
 		'funes'                   => array(
 			'nombre'            => 'Funes',
 			'lead'              => 'Si vivís o trabajás en Funes y el auto no arranca, no hace falta que lo remolques a Rosario. Llevamos baterías a domicilio en Funes: vamos hasta tu casa, tu barrio cerrado o tu lugar de trabajo, y colocamos la batería nueva en el momento.',
-			'hero_alt'          => 'Baterías a domicilio en Funes: Leo, técnico de Urgencias de Baterías',
+			'hero_foto'         => 'medicion-de-bateria-a-domicilio.webp',
+			'hero_alt'          => 'Medición de batería a domicilio en Funes con el auto estacionado',
 			'llegada_titulo'    => 'Cuánto tardamos en llegar a Funes',
 			'llegada_texto'     => 'Salimos apenas nos confirmás el pedido. El tiempo de llegada a Funes depende del tránsito. Consultanos el costo del traslado por WhatsApp.',
 			'angulo_antetitulo' => 'Lo típico en Funes',
@@ -88,7 +91,8 @@ function urgencias_localidades_datos() {
 		'granadero-baigorria'     => array(
 			'nombre'            => 'Granadero Baigorria',
 			'lead'              => 'Si el auto no arranca en Granadero Baigorria, escribinos. Llevamos baterías a domicilio en Granadero Baigorria: vamos a donde estés con la batería que corresponde a tu modelo y la cambiamos en el momento.',
-			'hero_alt'          => 'Baterías a domicilio en Granadero Baigorria: Leo, técnico de Urgencias de Baterías',
+			'hero_foto'         => 'cambio-de-bateria-a-domicilio-rosario.webp',
+			'hero_alt'          => 'Cambio de batería a domicilio en Granadero Baigorria: colocación de la batería nueva en el auto',
 			'llegada_titulo'    => 'Cuánto tardamos en llegar a Granadero Baigorria',
 			'llegada_texto'     => 'Salimos apenas nos confirmás el pedido. El tiempo de llegada a Granadero Baigorria depende del tránsito. Consultanos el costo del traslado por WhatsApp.',
 			'angulo_antetitulo' => 'Mantenimiento preventivo',
@@ -109,7 +113,8 @@ function urgencias_localidades_datos() {
 		'ibarlucea'               => array(
 			'nombre'            => 'Ibarlucea',
 			'lead'              => 'Si el auto no arranca en Ibarlucea, escribinos. Llevamos baterías a domicilio en Ibarlucea: vamos a donde estés, en tu casa, en una quinta o en un barrio privado, y colocamos la batería nueva en el momento.',
-			'hero_alt'          => 'Baterías a domicilio en Ibarlucea: Leo, técnico de Urgencias de Baterías',
+			'hero_foto'         => 'medicion-de-bateria-a-domicilio.webp',
+			'hero_alt'          => 'Medición de batería a domicilio en Ibarlucea con el auto estacionado',
 			'llegada_titulo'    => 'Cuánto tardamos en llegar a Ibarlucea',
 			'llegada_texto'     => 'Salimos apenas nos confirmás el pedido. El tiempo de llegada a Ibarlucea depende del tránsito. Consultanos el costo del traslado por WhatsApp.',
 			'angulo_antetitulo' => 'Lo típico en Ibarlucea',
@@ -130,7 +135,8 @@ function urgencias_localidades_datos() {
 		'pueblo-esther'           => array(
 			'nombre'            => 'Pueblo Esther',
 			'lead'              => 'Si el auto no arranca en Pueblo Esther, escribinos. Llevamos baterías a domicilio en Pueblo Esther: vamos a donde estés, en tu casa, en la costa o en el camino, y colocamos la batería nueva en el momento.',
-			'hero_alt'          => 'Baterías a domicilio en Pueblo Esther: Leo, técnico de Urgencias de Baterías',
+			'hero_foto'         => 'auxilio-de-bateria-rosario.webp',
+			'hero_alt'          => 'Auxilio de batería en Pueblo Esther: técnico conectando las pinzas a la batería del auto',
 			'llegada_titulo'    => 'Cuánto tardamos en llegar a Pueblo Esther',
 			'llegada_texto'     => 'Salimos apenas nos confirmás el pedido. El tiempo de llegada a Pueblo Esther depende del tránsito. Consultanos el costo del traslado por WhatsApp.',
 			'angulo_antetitulo' => 'Lo típico en Pueblo Esther',
@@ -151,7 +157,8 @@ function urgencias_localidades_datos() {
 		'roldan'                  => array(
 			'nombre'            => 'Roldán',
 			'lead'              => 'Si el auto no arranca en Roldán, escribinos. Hacemos baterías a domicilio en Roldán: viajamos desde Rosario con la batería indicada para tu modelo y la colocamos a donde esté el auto, sin que tengas que buscar un taller.',
-			'hero_alt'          => 'Baterías a domicilio en Roldán: Leo, técnico de Urgencias de Baterías',
+			'hero_foto'         => 'medicion-de-bateria-a-domicilio.webp',
+			'hero_alt'          => 'Medición de batería a domicilio en Roldán con el auto estacionado',
 			'llegada_titulo'    => 'Cuánto tardamos en llegar a Roldán',
 			'llegada_texto'     => 'Salimos apenas nos confirmás el pedido. El tiempo de llegada a Roldán depende del tránsito. Consultanos el costo del traslado por WhatsApp.',
 			'angulo_antetitulo' => 'Lo típico en Roldán',
@@ -172,7 +179,8 @@ function urgencias_localidades_datos() {
 		'villa-gobernador-galvez' => array(
 			'nombre'            => 'Villa Gobernador Gálvez',
 			'lead'              => 'Llevamos baterías a domicilio en Villa Gobernador Gálvez: si el auto, la camioneta o el utilitario no arranca, vamos a donde esté y colocamos la batería nueva en el momento, con garantía escrita.',
-			'hero_alt'          => 'Baterías a domicilio en Villa Gobernador Gálvez: Leo, técnico de Urgencias de Baterías',
+			'hero_foto'         => 'auxilio-de-bateria-rosario.webp',
+			'hero_alt'          => 'Auxilio de batería en Villa Gobernador Gálvez: técnico conectando las pinzas a la batería del auto',
 			'llegada_titulo'    => 'Cuánto tardamos en llegar a Villa Gobernador Gálvez',
 			'llegada_texto'     => 'Salimos apenas nos confirmás el pedido. El tiempo de llegada a Villa Gobernador Gálvez depende del tránsito. Consultanos el costo del traslado por WhatsApp.',
 			'angulo_antetitulo' => 'Lo típico en VGG',
@@ -206,7 +214,7 @@ function urgencias_contenido_localidad( $slug, $refs ) {
 	$msg    = 'Hola, necesito una batería. Mi auto es ... y estoy en ' . $nombre . '.';
 
 	// Hero con la ficha de llegada.
-	$ficha  = urgencias_b_imagen( 'tecnico-urgencias-de-baterias-rosario.webp', $d['hero_alt'], '16/10', 'is-lcp' );
+	$ficha  = urgencias_b_imagen( $d['hero_foto'], $d['hero_alt'], '16/10', 'is-lcp' );
 	$ficha .= urgencias_b_h( $d['llegada_titulo'], 2, 'ficha-titulo' );
 	$ficha .= urgencias_b_p( $d['llegada_texto'], 'muted' );
 

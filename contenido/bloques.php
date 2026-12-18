@@ -234,6 +234,7 @@ function urgencias_b_imagen( $archivo, $alt, $ratio = '16/10', $clase = 'media' 
 		'auxilio-de-bateria-rosario.webp'              => array( 912, 513 ),
 		'baterias-a-domicilio-rosario.webp'            => array( 579, 868 ),
 		'cambio-de-bateria-a-domicilio-rosario.webp'   => array( 1200, 740 ),
+		'medicion-de-bateria-a-domicilio.webp'         => array( 944, 755 ),
 		'tecnico-urgencias-de-baterias-rosario.webp'   => array( 1387, 868 ),
 		'urgencias-de-baterias-portada.webp'           => array( 675, 675 ),
 	);
