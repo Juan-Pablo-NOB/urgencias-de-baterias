@@ -2,6 +2,12 @@
 
 La entrada más reciente arriba.
 
+## 18/12/2026 · PageSpeed 100, URLs, dominio y seguridad
+- PageSpeed oficial: Home 98/100 (celular/compu); Funes y Cambio de batería 100/100. Accesibilidad y prácticas 100 en todo. SEO queda para el lanzamiento (noindex).
+- Search Console del sitio viejo recuperado por Juan Pablo con su cuenta: confirma las URLs actuales (D-025).
+- Dominio: opción B (D-027) y orden acordado en migracion.md.
+- Seguridad (D-026): cabeceras y endurecimiento en `inc/seguridad.php` + `config/htaccess-seguridad.conf`, probado en Hostinger (rutas sensibles en 403, ?author= redirige).
+
 ## 17/12/2026 · Lighthouse en el sitio temporal
 Punto de partida (Home, celular): rendimiento 68, accesibilidad 93, prácticas 100, SEO 66.
 - **Bloqueo del hilo:** el culpable era el `backdrop-filter` del header y la barra móvil (con él 460 ms de TBT, sin él 10 ms, medido aislando cada sospechoso). Reemplazado por fondo casi opaco.

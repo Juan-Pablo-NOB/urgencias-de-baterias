@@ -21,7 +21,14 @@ Paso a paso: [subida-hostinger.md](subida-hostinger.md). Paquetes: `bin/empaquet
 - [x] Subir tema y plugin (zip) y el contenido: 5 patrones sincronizados y 14 páginas, todas responden 200.
 - [ ] Revisión en la URL temporal: páginas, formulario de WhatsApp, botones, móvil, PageSpeed, **banner de cookies (aceptar y rechazar), Tag Assistant (GTM y GA4) y Rich Results Test (schema)**.
 
-## Fase 3 · Lanzamiento, cambio de DNS (primera semana de febrero)
+## Orden acordado (18/12/2026, D-027)
+Se adelanta todo: no se espera a febrero.
+1. Leo crea su cuenta de Hostinger (gratis) y le da acceso de administrador a Juan Pablo. Todavía no paga nada.
+2. Lanzamiento (Fase 3) desde DonWeb: Cloudflare + nameservers + dominio real conectado al plan de Juan Pablo.
+3. Con el sitio ya andando en Cloudflare, transferencia (Fase 4): DonWeb da el código EPP → se carga en la cuenta de Leo → Leo paga (~US$ 10–15, incluye un año: el vencimiento pasa a 2028).
+Así los nameservers ya son los de Cloudflare cuando cambia el registrador y el sitio no se corta.
+
+## Fase 3 · Lanzamiento, cambio de DNS
 - [ ] Cloudflare: registro `A @` a la IP del hosting y `CNAME www`, ambos con proxy.
 - [ ] No copiar MX, SPF ni DKIM (no hay correo con el dominio).
 - [ ] **Revisar los TXT de verificación** de la zona de DonWeb (`google-site-verification` y otros) y copiarlos a Cloudflare. Recomendado: verificar Search Console como propiedad de dominio por TXT; la meta del sitio viejo se pierde con la migración.

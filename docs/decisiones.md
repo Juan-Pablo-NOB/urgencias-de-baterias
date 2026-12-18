@@ -109,3 +109,13 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 **Decisión:** no se cambian los slugs (`/baterias-a-domicilio-funes/`, etc.).
 **Por qué:** Search Console del sitio viejo (12 meses) muestra que las búsquedas que traen gente son «baterias a domicilio rosario», «bateria a domicilio rosario», «cambio de bateria a domicilio» y «auxilio de baterias 24 hs». Nadie busca «urgencia de batería»: esa palabra ya está en el dominio como marca. El slug coincide con el título y el H1 de cada página.
 **Nota:** varias búsquedas piden «24 horas». Leo atiende de 8 a 23 h, así que no se promete 24 h; si algún día atiende de noche, es la oportunidad. Los volúmenes son muy bajos (el sitio viejo era una sola página): señal, no estadística.
+
+## D-026 · Seguridad: cabeceras HTTP y WordPress endurecido (18/12/2026)
+**Decisión:** el plugin envía en el front CSP, HSTS (un año, sin preload), X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy y COOP; quita la versión de WordPress, XML-RPC, el pingback, el listado de usuarios (`?author=` y REST para quien no edita) y el editor de archivos. `config/htaccess-seguridad.conf` cubre lo que no pasa por WordPress (sin listado de carpetas, xmlrpc.php y archivos sensibles bloqueados).
+**Por qué:** pedido de Juan Pablo: el sitio tiene que ser seguro «como corresponde», sin plugins de seguridad de terceros.
+**Costo / ojo:** la CSP permite scripts solo de Google (GA4, GTM, Ads) y Meta. **Si Leo suma en GTM una herramienta de otro dominio, hay que agregarlo en `urgencias_core_csp()`**, si no el navegador la bloquea. GTM y GA4 solo cargan en producción: la CSP con medición se comprueba el día del lanzamiento con Tag Assistant.
+
+## D-027 · Dominio a nombre de Leo, hosting en el plan de Juan Pablo (18/12/2026)
+**Decisión:** opción B. El dominio se transfiere a una cuenta de Hostinger de Leo (él paga el dominio); el sitio queda en el plan Business de Juan Pablo, que le cobra hosting y mantenimiento.
+**Por qué:** el dominio es la identidad del negocio y tiene que ser del titular; no hace falta que Leo pague otro plan. Si algún día se independiza, se muda solo el hosting.
+**Riesgo:** el plan se comparte con otro sitio (ver migracion.md).

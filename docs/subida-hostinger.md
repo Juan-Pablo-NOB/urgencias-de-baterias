@@ -58,8 +58,8 @@ Tiene que terminar con `Success: Contenido cargado.` y listar 5 patrones sincron
 
 Las imágenes vienen dentro del tema y el contenido las llama con rutas relativas (`/wp-content/themes/urgencias/…`), así que sirven igual con la URL temporal y con el dominio real, sin search-replace.
 
-## 5 bis · Caché de archivos estáticos
-Agregar el contenido de `config/htaccess-cache.conf` al principio de `public_html/.htaccess` (antes de `# BEGIN WordPress`). Después de cambiar imágenes o reglas de caché: hPanel › Rendimiento › **CDN › Vaciar caché**, si no la CDN sigue sirviendo lo viejo.
+## 5 bis · Caché y seguridad en .htaccess
+Agregar el contenido de `config/htaccess-seguridad.conf` y de `config/htaccess-cache.conf` al principio de `public_html/.htaccess` (antes de `# BEGIN WordPress`). Después de cambiar imágenes o reglas de caché: hPanel › Rendimiento › **CDN › Vaciar caché**, si no la CDN sigue sirviendo lo viejo.
 
 Las imágenes del tema se preparan en local con `node bin/imagenes.js` (recomprime y genera variantes para el srcset) y se commitean.
 
