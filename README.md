@@ -67,6 +67,7 @@ Sin constructores visuales, sin temas comerciales, sin jQuery en el front y con 
 3. **Paquete de producción** ([docs/produccion.md](docs/produccion.md)): traducción del diseño a `theme.json`, patrones de bloques y responsabilidades entre tema y plugin.
 4. **Desarrollo** en local con un commit por paso (ver el historial de Git).
 5. **Migración** con URL temporal, cambio de DNS a Cloudflare, SSL y transferencia del dominio ([docs/migracion.md](docs/migracion.md)). Los paquetes salen de Git con `bin/empaquetar` ([docs/subida-hostinger.md](docs/subida-hostinger.md)).
+6. **Mantenimiento**: caché de páginas, límite de login y medios en WebP dentro del plugin propio, sin plugins de terceros (D-032). Manual para editar el sitio: [docs/manual-de-uso.md](docs/manual-de-uso.md).
 
 ## Cómo correrlo en local
 
