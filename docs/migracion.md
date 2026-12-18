@@ -50,6 +50,7 @@ Así los nameservers ya son los de Cloudflare cuando cambia el registrador y el 
 - [ ] Copias de seguridad en Hostinger, actualizaciones en WordPress y usuario Editor para el cliente.
 
 ## Fuera del sitio (tareas del cliente)
+- [ ] (Recomendado) Registrar `urgenciasdebaterias.com.ar` en nic.ar a nombre de Leo, con su clave fiscal, y redirigirlo al `.com` con Cloudflare (301). El `.com` sigue siendo el principal. Al 18/12/2026 el RDAP de NIC Argentina lo da como no registrado.
 - [ ] Renombrar el Perfil de Empresa de Google de «GarriBat» a **Urgencias de Baterías**.
 - [ ] Mismo nombre y teléfono en Instagram, Facebook y directorios.
 
