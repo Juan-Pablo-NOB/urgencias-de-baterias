@@ -59,7 +59,7 @@ Tiene que terminar con `Success: Contenido cargado.` y listar 5 patrones sincron
 Las imágenes vienen dentro del tema y el contenido las llama con rutas relativas (`/wp-content/themes/urgencias/…`), así que sirven igual con la URL temporal y con el dominio real, sin search-replace.
 
 ## 5 bis · Caché y seguridad en .htaccess
-Agregar el contenido de `config/htaccess-seguridad.conf` y de `config/htaccess-cache.conf` al principio de `public_html/.htaccess` (antes de `# BEGIN WordPress`). `htaccess-cache.conf` también activa la caché de páginas de LiteSpeed (D-032); el plugin la vacía sola al guardar. La CDN de Hostinger está apagada desde que se conectó el dominio (visto el 22/12/2026). Si se activa, después de cambiar imágenes hay que vaciarla en hPanel › Rendimiento › **CDN › Vaciar caché**.
+Agregar el contenido de `config/htaccess-seguridad.conf` y de `config/htaccess-cache.conf` al principio de `public_html/.htaccess` (antes de `# BEGIN WordPress`). `htaccess-cache.conf` también activa la caché de páginas de LiteSpeed (D-032); el plugin la vacía sola al guardar. Al subir código hay que vaciarla a mano, unos segundos después de descomprimir: PHP tarda 2 s en tomar los archivos nuevos y, si no, se guarda la versión vieja. La CDN de Hostinger está apagada desde que se conectó el dominio (visto el 22/12/2026). Si se activa, después de cambiar imágenes hay que vaciarla en hPanel › Rendimiento › **CDN › Vaciar caché**.
 
 Las imágenes del tema se preparan en local con `node bin/imagenes.js` (recomprime y genera variantes para el srcset) y se commitean.
 
