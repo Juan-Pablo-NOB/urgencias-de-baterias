@@ -33,7 +33,8 @@ function urgencias_core_schema_negocio() {
 	$localidades = array( 'Rosario', 'Alvear', 'Capitán Bermúdez', 'Funes', 'Granadero Baigorria', 'Ibarlucea', 'Pueblo Esther', 'Roldán', 'Villa Gobernador Gálvez' );
 
 	return array(
-		'@type'                     => 'AutomotiveBusiness',
+		// Los dos tipos: hay lectores que no saben que AutomotiveBusiness es un LocalBusiness.
+		'@type'                     => array( 'LocalBusiness', 'AutomotiveBusiness' ),
 		'@id'                       => home_url( '/#negocio' ),
 		'name'                      => 'Urgencias de Baterías',
 		'description'               => 'Venta, colocación y auxilio de baterías a domicilio en Rosario y alrededores, con garantía escrita.',

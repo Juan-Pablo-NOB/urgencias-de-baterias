@@ -6,6 +6,7 @@ La entrada más reciente arriba.
 - Hostinger daba 68 en «preparación para la IA». Se agregaron Open Graph, la canónica del Inicio y `llms.txt` (D-035).
 - Manual y guía de subida corregidos: la CDN de Hostinger está apagada.
 - Título del Inicio con la búsqueda principal (D-036).
+- Segundo escaneo de Hostinger: 76. El schema del negocio declara `LocalBusiness` además de `AutomotiveBusiness`, porque el escáner no reconocía el subtipo. WebMCP, MCP Server Card y Content Signals se descartaron: no aportan a un negocio que vende por WhatsApp.
 - Dominio: sigue en «pending transfer» en el registro, con los nameservers de Cloudflare.
 
 ## 18/12/2026 · PageSpeed tras el lanzamiento
