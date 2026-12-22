@@ -168,3 +168,8 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 - **`/llms.txt`** generado al pedirlo, con los datos de contacto y las páginas publicadas (`inc/llms.php`).
 **Por qué:** el negocio vive de WhatsApp y los enlaces se compartían sin vista previa. La canónica evita duplicados con `utm_`. `llms.txt` es barato, aunque su efecto no está demostrado.
 **Descartado:** las correcciones automáticas del panel de Hostinger (cambian el sitio por fuera del repo) y activar su CDN: el sitio da 100 en PageSpeed sin ella. Esto corrige lo que decía D-030: hoy la caché la da LiteSpeed (D-032), no la CDN.
+
+## D-036 · Título del Inicio con la búsqueda principal (22/12/2026)
+**Decisión:** el título del Inicio pasa de «Urgencias de Baterías» a «Baterías a domicilio en Rosario | Urgencias de Baterías» (`inc/seo.php`). El H1 y el diseño no cambian.
+**Por qué:** en Search Console, «baterias a domicilio rosario» tuvo 932 impresiones y 9 clics en 12 meses, y el título no nombraba ni el servicio ni la ciudad.
+**A revisar:** clics y posición de esa búsqueda alrededor del 8/1/2027.

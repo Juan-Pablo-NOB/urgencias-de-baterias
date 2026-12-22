@@ -113,3 +113,15 @@ function urgencias_core_open_graph() {
 	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 }
 add_action( 'wp_head', 'urgencias_core_open_graph', 2 );
+
+/**
+ * Título del Inicio en Google y en la pestaña: primero lo que la gente busca
+ * y después la marca (D-036). Las demás páginas usan el de WordPress.
+ *
+ * @param string $titulo Título propuesto (vacío = el de WordPress).
+ * @return string
+ */
+function urgencias_core_titulo_inicio( $titulo ) {
+	return is_front_page() ? 'Baterías a domicilio en Rosario | Urgencias de Baterías' : $titulo;
+}
+add_filter( 'pre_get_document_title', 'urgencias_core_titulo_inicio' );

@@ -5,6 +5,7 @@ La entrada más reciente arriba.
 ## 22/12/2026 · Vista previa al compartir y preparación para IA
 - Hostinger daba 68 en «preparación para la IA». Se agregaron Open Graph, la canónica del Inicio y `llms.txt` (D-035).
 - Manual y guía de subida corregidos: la CDN de Hostinger está apagada.
+- Título del Inicio con la búsqueda principal (D-036).
 - Dominio: sigue en «pending transfer» en el registro, con los nameservers de Cloudflare.
 
 ## 18/12/2026 · PageSpeed tras el lanzamiento
