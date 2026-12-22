@@ -160,3 +160,11 @@ Cada entrada: contexto, decisión y motivo. La más reciente arriba.
 **Costo aceptado:** una visita que se va antes de 6 s sin tocar nada puede no registrarse en Analytics. Las conversiones no se pierden: WhatsApp abre en otra pestaña y la llamada abre el marcador, así que la página sigue viva cuando GTM procesa el evento.
 **Verificado en producción:** al abrir la página no carga nada de Google; con scroll o a los 6 s entran GTM-MWG8GP4R, G-9F0FPDSXQN y AW-11357880590.
 **Además:** las fotos de Inicio y Auxilio se recomprimieron (-7 KB cada una) y el logo del encabezado usa srcset 88/104 px.
+
+## D-035 · Open Graph, canónica del Inicio y llms.txt (22/12/2026)
+**Decisión:** se agregan en `urgencias-core`:
+- **Open Graph** en todas las páginas: título, bajada y foto JPG de 1200 × 630 (`bin/imagenes-compartir.js`). La foto es la del técnico; en Moura, la batería.
+- **URL canónica del Inicio:** WordPress no la pone cuando la portada es una plantilla del tema (D-014).
+- **`/llms.txt`** generado al pedirlo, con los datos de contacto y las páginas publicadas (`inc/llms.php`).
+**Por qué:** el negocio vive de WhatsApp y los enlaces se compartían sin vista previa. La canónica evita duplicados con `utm_`. `llms.txt` es barato, aunque su efecto no está demostrado.
+**Descartado:** las correcciones automáticas del panel de Hostinger (cambian el sitio por fuera del repo) y activar su CDN: el sitio da 100 en PageSpeed sin ella. Esto corrige lo que decía D-030: hoy la caché la da LiteSpeed (D-032), no la CDN.

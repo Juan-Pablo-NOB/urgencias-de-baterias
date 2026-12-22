@@ -104,7 +104,8 @@ El **encabezado** y el **pie** se editan igual, desde **Apariencia › Editor �
 ## 6 · Ver los cambios y la caché
 
 - El sitio guarda cada página ya armada para que cargue más rápido (caché). **Cada vez que guardás algo, esa caché se vacía sola**: no hay que hacer nada.
-- **Si cambiaste una imagen y se sigue viendo la vieja:** hPanel › Sitios web › urgenciasdebaterias.com › **Rendimiento › CDN › Vaciar caché**.
+- **Si cambiaste una imagen y se sigue viendo la vieja:** es la copia guardada en tu navegador. Miralo en una ventana de incógnito o recargá con **Ctrl + F5**. La CDN de Hostinger está apagada: no hay nada que vaciar ahí.
+- **Al compartir el enlace por WhatsApp** sale una foto con el título y la descripción de la página. WhatsApp guarda esa vista previa un tiempo, así que un cambio puede tardar en verse. La foto está en el código: si querés otra, pedímela.
 - Revisá siempre en una **ventana de incógnito** y en el **celular**.
 
 ---

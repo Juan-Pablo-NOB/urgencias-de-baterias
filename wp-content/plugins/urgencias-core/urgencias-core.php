@@ -22,6 +22,7 @@ require_once URGENCIAS_CORE_DIR . 'inc/cookies.php';
 require_once URGENCIAS_CORE_DIR . 'inc/schema.php';
 require_once URGENCIAS_CORE_DIR . 'inc/redirecciones.php';
 require_once URGENCIAS_CORE_DIR . 'inc/seo.php';
+require_once URGENCIAS_CORE_DIR . 'inc/llms.php';
 require_once URGENCIAS_CORE_DIR . 'inc/seguridad.php';
 require_once URGENCIAS_CORE_DIR . 'inc/rendimiento.php';
 

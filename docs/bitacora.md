@@ -2,6 +2,11 @@
 
 La entrada más reciente arriba.
 
+## 22/12/2026 · Vista previa al compartir y preparación para IA
+- Hostinger daba 68 en «preparación para la IA». Se agregaron Open Graph, la canónica del Inicio y `llms.txt` (D-035).
+- Manual y guía de subida corregidos: la CDN de Hostinger está apagada.
+- Dominio: sigue en «pending transfer» en el registro, con los nameservers de Cloudflare.
+
 ## 18/12/2026 · PageSpeed tras el lanzamiento
 - Celular 100/100/96/100 y compu 95 (TBT 190 ms). El 96 de Recomendaciones venía de los 404 del GA4 G-ZFBBB3CQZB, que ya no existe: se sacó (D-033).
 - Después: Recomendaciones 100, compu 99, celular 94 (TBT 280 ms de GTM y Ads). GTM pasó a carga diferida y se ajustaron 3 imágenes (D-034). Lighthouse local en celular: de 78 a 99. PageSpeed final: 100/100/100/100 en celular y en compu.
