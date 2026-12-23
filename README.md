@@ -25,6 +25,36 @@ El sitio original era una sola página armada con un constructor:
 - **Datos estructurados:** `AutomotiveBusiness` con área de servicio y horario, `FAQPage` generado desde los bloques Detalles y `BreadcrumbList`.
 - **Privacidad:** banner de cookies propio con Google Consent Mode v2, sin plugins de terceros.
 
+## Arquitectura
+
+```mermaid
+flowchart TD
+    V["Visitante<br/>(navegador)"]
+    CF["Cloudflare<br/>solo DNS"]
+    WA["WhatsApp o llamada"]
+    GA["GTM + GA4<br/>Consent Mode v2"]
+
+    subgraph H["Hostinger"]
+        LS["LiteSpeed<br/>caché de páginas"]
+        W["WordPress"]
+        T["Tema urgencias (diseño)<br/>theme.json<br/>plantillas<br/>patrones"]
+        P["Plugin urgencias-core (funciones)<br/>formulario de WhatsApp<br/>SEO y datos estructurados<br/>cookies y medición<br/>seguridad y caché"]
+        LS -->|"si no está en caché"| W
+        W --> T
+        W --> P
+    end
+
+    V -.->|"1. busca el dominio"| CF
+    V -->|"2. pide la página"| LS
+    V ==>|"3. contacto directo"| WA
+    V -->|"eventos de clic"| GA
+```
+
+- **El tema se ocupa del diseño y el plugin, de las funciones:** si se cambia el tema, la medición, los datos estructurados y las redirecciones siguen andando.
+- **El contacto sale directo del navegador:** el mensaje del formulario se arma ahí y se abre en WhatsApp, sin pasar por el servidor.
+- **La caché se vacía sola:** cada vez que se guarda un cambio, el plugin le avisa a LiteSpeed.
+- El porqué de la caché y del DNS está en [docs/decisiones.md](docs/decisiones.md) (D-030 y D-032).
+
 ## Stack
 
 | Capa | Tecnología |
@@ -34,7 +64,7 @@ El sitio original era una sola página armada con un constructor:
 | Funcionalidad | Plugin propio `urgencias-core` (PHP + JS vanilla) |
 | Calidad | PHPCS + WordPress Coding Standards, WCAG 2.1 AA |
 | Entorno local | LocalWP |
-| Hosting | Hostinger + Cloudflare (DNS, SSL y caché) |
+| Hosting | Hostinger (SSL y caché LiteSpeed) + Cloudflare (DNS) |
 | Medición | Google Tag Manager + GA4 con Consent Mode v2 |
 
 Sin constructores visuales, sin temas comerciales, sin jQuery en el front y con fuentes autoalojadas.

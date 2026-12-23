@@ -2,6 +2,10 @@
 
 La entrada más reciente arriba.
 
+## 23/12/2026 · Diagrama de arquitectura en el README
+- Diagrama en Mermaid: GitHub lo dibuja desde el texto, sin instalar herramientas ni guardar imágenes.
+- Corregida la tabla «Stack»: Cloudflare solo resuelve el DNS; el SSL y la caché los da Hostinger (D-030 y D-032).
+
 ## 23/12/2026 · Revisión de seguridad
 - Código del plugin y del tema leído completo: sin consultas SQL propias, subidas de archivos ni datos guardados; salidas escapadas; PHPCS en 0. Los 116 archivos publicados son idénticos a los de Git.
 - WordPress al día y con checksums correctos, un solo administrador, registro cerrado, sin secretos en el historial de Git.
