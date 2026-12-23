@@ -82,3 +82,7 @@ Se hace al cambiar los DNS (Fase 3 de [migracion.md](migracion.md)):
 1. Commit de los cambios y `bin/empaquetar`.
 2. Subir el zip del tema o del plugin: WordPress ofrece **Reemplazar el actual por el subido**.
 3. Si cambió el contenido de `contenido/`: subir el zip de contenido y correr el seed con `actualizar` (`wp eval-file ~/urgencias-contenido/bin/seed-paginas.php actualizar`). **Ojo:** `actualizar` pisa las páginas; si Leo editó alguna desde el escritorio, esos cambios se pierden. Sin `actualizar` solo crea lo que falta.
+
+## Permisos
+
+`wp-config.php` va con permisos 600 (`chmod 600 wp-config.php`): tiene la clave de la base de datos y solo lo lee la propia cuenta. No dejar copias en el servidor.

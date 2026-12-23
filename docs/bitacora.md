@@ -2,6 +2,12 @@
 
 La entrada más reciente arriba.
 
+## 23/12/2026 · Revisión de seguridad
+- Código del plugin y del tema leído completo: sin consultas SQL propias, subidas de archivos ni datos guardados; salidas escapadas; PHPCS en 0. Los 116 archivos publicados son idénticos a los de Git.
+- WordPress al día y con checksums correctos, un solo administrador, registro cerrado, sin secretos en el historial de Git.
+- Ajustes: `wp-config.php` pasó de 644 a 600 y se borró del servidor la copia que había quedado del lanzamiento.
+- Pendiente: verificación en dos pasos en las cuentas, y al terminar la transferencia, bloqueo del dominio y registros contra correo falso.
+
 ## 22/12/2026 · Vista previa al compartir y preparación para IA
 - Hostinger daba 68 en «preparación para la IA». Se agregaron Open Graph, la canónica del Inicio y `llms.txt` (D-035).
 - Manual y guía de subida corregidos: la CDN de Hostinger está apagada.
