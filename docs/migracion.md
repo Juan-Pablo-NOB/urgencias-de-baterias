@@ -30,7 +30,7 @@ Así los nameservers ya son los de Cloudflare cuando cambia el registrador y el 
 
 ## Fase 3 · Lanzamiento, cambio de DNS
 - [x] Cloudflare: registro `A @` a 92.113.28.10 y `CNAME www` (18/12/2026). Proxy apagado por ahora (D-030).
-- [x] Los registros de correo de DonWeb se copiaron tal cual en «Solo DNS». Leo no usa correo con el dominio: reemplazarlos por «null MX» y SPF `-all` antes de que venza SitioSimple (28/02/2027).
+- [x] Los registros de correo de DonWeb se copiaron tal cual en «Solo DNS». Leo no usa correo con el dominio: el 28/12/2026 se reemplazaron por «null MX» (`0 .`), SPF `-all` y DMARC `p=reject`, y se borraron `mail`, `mx1`, `ftp`, `autodiscover`, `autoconfig` y la clave DKIM. Si algún día quiere correo propio, hay que cambiar estos registros primero.
 - [x] **Revisar los TXT de verificación** de la zona de DonWeb (`google-site-verification` y otros) y copiarlos a Cloudflare. Recomendado: verificar Search Console como propiedad de dominio por TXT; la meta del sitio viejo se pierde con la migración.
 - [x] Cambiar en DonWeb los nameservers a los de Cloudflare.
 - [x] Verificar la propagación en dnschecker.org.
@@ -43,7 +43,7 @@ Así los nameservers ya son los de Cloudflare cuando cambia el registrador y el 
 - [x] DonWeb: desactivar el bloqueo y pedir el código EPP (**no se guarda en el repo**). 18/12/2026.
 - [x] Hostinger (cuenta de Juan Pablo, D-029): transferencia iniciada el 18/12/2026 (AR$ 20.699, incluye un año: vence 03/03/2028), manteniendo los nameservers de Cloudflare.
 - [x] Transferencia completada el 24/12/2026 (registro oficial: registrador HOSTINGER operations, UAB).
-- [ ] Verificar el email de contacto desde el correo de Hostinger del 24/12 (plazo de ICANN: 15 días, si no se suspende el dominio).
+- [x] Email de contacto del dominio verificado (28/12/2026, confirmado por Juan Pablo).
 - [x] Nameservers de Cloudflare sin cambios, bloqueo de transferencia activo y vencimiento 03/03/2028 (comprobado el 28/12/2026).
 - [ ] Activar la renovación automática en hPanel.
 
