@@ -45,7 +45,7 @@ Así los nameservers ya son los de Cloudflare cuando cambia el registrador y el 
 - [x] Transferencia completada el 24/12/2026 (registro oficial: registrador HOSTINGER operations, UAB).
 - [x] Email de contacto del dominio verificado (28/12/2026, confirmado por Juan Pablo).
 - [x] Nameservers de Cloudflare sin cambios, bloqueo de transferencia activo y vencimiento 03/03/2028 (comprobado el 28/12/2026).
-- [x] Renovación automática activada en hPanel (28/12/2026, confirmado por Juan Pablo).
+- [ ] Activar la renovación automática en hPanel: el 28/12/2026 la lista de suscripciones muestra «Expira 2028-03-03», no «Renovación automática».
 
 ## Fase 5 · Cierre (finales de febrero)
 - [ ] No renovar SitioSimple ni el dominio en DonWeb.
