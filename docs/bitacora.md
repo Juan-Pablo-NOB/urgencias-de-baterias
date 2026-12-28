@@ -6,7 +6,7 @@ La entrada más reciente arriba.
 - Transferencia completada el 24/12: registrador Hostinger, vence el 03/03/2028, bloqueo activo y nameservers de Cloudflare sin cambios. El sitio siguió en línea.
 - Email de contacto verificado.
 - Cloudflare: fuera los registros de correo y FTP de DonWeb. El dominio declara que no envía ni recibe correo (null MX, SPF `-all`, DMARC `reject`), así nadie puede hacerse pasar por Leo. Quedan 6 registros, comprobados en el servidor de Cloudflare.
-- Falta confirmar la renovación automática.
+- Renovación automática activada: la Fase 4 (dominio) queda cerrada.
 
 ## 23/12/2026 · Diagrama de arquitectura en el README
 - Diagrama en Mermaid: GitHub lo dibuja desde el texto, sin instalar herramientas ni guardar imágenes.
