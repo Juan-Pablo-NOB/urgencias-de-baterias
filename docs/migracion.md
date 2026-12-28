@@ -42,8 +42,10 @@ Así los nameservers ya son los de Cloudflare cuando cambia el registrador y el 
 ## Fase 4 · Transferencia del dominio (primera quincena de febrero, al menos 2 semanas antes del 03/03)
 - [x] DonWeb: desactivar el bloqueo y pedir el código EPP (**no se guarda en el repo**). 18/12/2026.
 - [x] Hostinger (cuenta de Juan Pablo, D-029): transferencia iniciada el 18/12/2026 (AR$ 20.699, incluye un año: vence 03/03/2028), manteniendo los nameservers de Cloudflare.
-- [ ] Confirmar los correos de aprobación y esperar de 5 a 7 días.
-- [ ] Comprobar el dominio en la cuenta del titular, los nameservers sin cambios y la renovación automática.
+- [x] Transferencia completada el 24/12/2026 (registro oficial: registrador HOSTINGER operations, UAB).
+- [ ] Verificar el email de contacto desde el correo de Hostinger del 24/12 (plazo de ICANN: 15 días, si no se suspende el dominio).
+- [x] Nameservers de Cloudflare sin cambios, bloqueo de transferencia activo y vencimiento 03/03/2028 (comprobado el 28/12/2026).
+- [ ] Activar la renovación automática en hPanel.
 
 ## Fase 5 · Cierre (finales de febrero)
 - [ ] No renovar SitioSimple ni el dominio en DonWeb.

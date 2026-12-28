@@ -2,6 +2,10 @@
 
 La entrada más reciente arriba.
 
+## 28/12/2026 · Dominio en Hostinger
+- Transferencia completada el 24/12: registrador Hostinger, vence el 03/03/2028, bloqueo activo y nameservers de Cloudflare sin cambios. El sitio siguió en línea.
+- Falta verificar el email de contacto, activar la renovación automática y reemplazar los registros de correo viejos en Cloudflare.
+
 ## 23/12/2026 · Diagrama de arquitectura en el README
 - Diagrama en Mermaid: GitHub lo dibuja desde el texto, sin instalar herramientas ni guardar imágenes.
 - Corregida la tabla «Stack»: Cloudflare solo resuelve el DNS; el SSL y la caché los da Hostinger (D-030 y D-032).
